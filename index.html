@@ -450,7 +450,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span class="pill">Criado por Riuler (@1921riuler)</span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-07T00:05-03:00"><b>segunda-feira, 07/12/2026, às 00h05</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-07T00:30-03:00"><b>segunda-feira, 07/12/2026, às 00h30</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -479,12 +479,12 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     </div>
     <div class="sim-row">
       <label class="tog sel"><span>Campeão do Clausura argentino</span><select id="s-arg"><option value="base">Rosario Central (já classificado)</option><option value="RIV">River Plate (finalista, ≈55%)</option></select></label>
-      <label class="tog sel"><span>Campeão do Finalización colombiano</span><select id="s-col"><option value="NAC">Atlético Nacional</option><option value="AME">América de Cali</option><option value="MIL">Millonarios</option><option value="SFE">Santa Fe</option><option value="DIM">Independiente Medellín</option><option value="ONC">Once Caldas</option><option value="CAL">Deportivo Cali</option><option value="BUC">Bucaramanga</option></select></label>
+      <label class="tog sel"><span>Campeão do Finalización colombiano</span><select id="s-col"><option value="TBD">A definir (Medellín, líder do Grupo A)</option><option value="DIM">Independiente Medellín</option><option value="SFE">Santa Fe</option><option value="MIL">Millonarios</option><option value="BUC">Bucaramanga</option><option value="AME">América de Cali</option></select></label>
     </div>
     <div class="sim-row">
-      <label class="tog"><input type="checkbox" id="t-gr"> Grêmio rebaixado no Brasileirão <small data-p="gr"></small></label>
-      <label class="tog"><input type="checkbox" id="t-per"> Sport Huancayo elimina o Universitario (Peru)</label>
-      <label class="tog"><input type="checkbox" id="t-bah"> Bahia passa o Athletico-PR e termina em 5º <small>≈ 33%</small></label>
+      <label class="tog" hidden><input type="checkbox" id="t-gr"> Grêmio rebaixado no Brasileirão <small data-p="gr"></small></label>
+      <label class="tog" hidden><input type="checkbox" id="t-per"> Sport Huancayo elimina o Universitario (Peru)</label>
+      <label class="tog" hidden><input type="checkbox" id="t-bah"> Bahia passa o Athletico-PR e termina em 5º <small>≈ 33%</small></label>
     </div>
     <div class="scen-line"><span>Cenário <span class="code" id="scode"></span> de 2 · chance estimada <b id="sprob"></b>.</span><span id="snote"></span></div>
     <div class="changes" id="changes"></div>
@@ -521,7 +521,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 </section>
 <section id="lib-chances" data-toc="Chances por clube">
   <div class="sh"><div><span class="tag">Probabilidades</span><h2>Onde cada clube entra</h2></div>
-    <p>Chance de cada clube cair em cada pote: os 4 cenários do simulador somados, cada um com o peso da sua probabilidade estimada. Bege: começa na pré-Libertadores. Cinza: fica fora da Libertadores.</p></div>
+    <p>Chance de cada clube cair em cada pote: os cenários do simulador somados, cada um com o peso da sua probabilidade estimada. Bege: começa na pré-Libertadores. Cinza: fica fora da Libertadores.</p></div>
   <div class="panel odds" id="odds"></div>
   <div class="legend"><span><i class="st" style="background:var(--p1)"></i>Pote 1</span><span><i class="st" style="background:var(--p2)"></i>Pote 2</span><span><i class="st" style="background:var(--p3)"></i>Pote 3</span><span><i class="st" style="background:var(--p4)"></i>Pote 4</span><span><i class="st" style="background:var(--pre)"></i>Pré-Libertadores</span><span><i class="st" style="background:var(--out)"></i>Fora da Libertadores</span></div>
 </section>
@@ -621,6 +621,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Revisão de informações desatualizadas (7/12, 00h30).</b> Saíram do simulador de potes as opções que já foram decididas em campo: "Grêmio rebaixado" (o Grêmio escapou em 2/12 e, como vice da Copa do Brasil, herda a vaga direta do campeão Palmeiras), "Bahia passa o Athletico-PR" (o Bahia terminou em 5º) e "Huancayo elimina o Universitario" (o Universitario venceu a semifinal). Os textos dos potes deixaram de dizer "se não cair" e "seus placares" para os resultados do Brasileirão, que agora aparecem como definitivos. A chance do cenário volta a ser calculada (antes aparecia "não estimada" por causa da opção do Bahia). <b>Colômbia:</b> o Atlético Nacional, eliminado da disputa do Finalización, saiu da vaga do campeão: ele entra na Fase 2 da pré como 1º da tabela agregada, ao lado do América. Até o título ser decidido, a vaga do campeão fica com o Medellín (líder do Grupo A), sem o bônus. Na opção "Campeão do Finalización", ficaram só os cinco clubes que ainda podem ser campeões (Medellín, Santa Fe, Millonarios, Bucaramanga e América). <b>Outros textos:</b> Universitario e Alianza aparecem como finalistas do Peruano, Liverpool como vice uruguaio, U. de Chile como vice chileno e Sport Huancayo como Peru 3. <b>Correção:</b> o Libertad (Paraguai 3) aparecia na pré com 15 pontos, os do Libertad do Equador, que tem o mesmo nome no ranking; o certo é 3.515.</li>
     <li><b>Atualização de 7/12, 00h05 (Argentina).</b> <b>Clausura, semifinal 2:</b> Rosario Central 2×0 Boca no Gigante de Arroyito: Ángel Di María, de pênalti, aos 10 minutos (depois de revisão do VAR), e Vicente Pizarro, no começo do segundo tempo (El Doce, El Once e Minuto Uno concordam no placar). O Boca está eliminado, e a final é River × Rosario Central, prevista para sábado, 12/12, em La Plata (horário e estádio sem confirmação). A opção do simulador "Boca ou Rosario Central" virou "Rosario Central (já classificado)". Os potes só mudam se o River for campeão, como antes. <b>Conferência dos outros campeonatos, sem novidade:</b> Paraguai (não achei os resultados de 5/12; o Clausura fechou com Olimpia campeão e a tabela anterior à última rodada: Nacional 41, Libertad 40, Guaraní 36, Trinidense 35, Cerro 31), Chile (a final da Copa Chile segue sem data nem campeão nas fontes), Equador (última rodada do hexagonal ainda por jogar), Venezuela (volta da final em 11 ou 12/12), Bolívia (última rodada no fim de semana) e Peru (ida da final em 8/12).</li>
     <li><b>Atualização de 6/12, noite (Colômbia e correção dos cenários).</b> <b>Colômbia, Grupo A, rodada 5:</b> Independiente Medellín 2×0 Atlético Nacional (Quintero e Simarra) e Once Caldas 0×1 Santa Fe (Omar Fernández, aos 39 minutos). Medellín tem 9 pontos, Santa Fe 8, Nacional 6 e Once Caldas 4: Nacional e Once Caldas saíram da disputa, e Medellín × Santa Fe, na quarta, 9/12, no El Campín, decide o finalista do Grupo A. As fontes concordam nos placares e na tabela (365Scores, El Deportivo, Infobae, Minuto30). O Grupo B tem a rodada 6 em 8/12. <b>Correção dos cenários dos potes:</b> a lista de cenários ainda tratava "Grêmio rebaixado" como possível (60%), embora o Grêmio tenha escapado em 2/12. Os cenários com o Grêmio rebaixado saíram da lista: restam dois, base e "River campeão do Clausura" (55%).</li>
     <li><b>Peru e Venezuela (conferência de 6/12, 23h).</b> <b>Peru:</b> faltava registrar a volta da semifinal, de 4/12: Universitario 3×1 Sport Huancayo no Monumental (Alex Valera 2, Jairo Concha; Sanguinetti descontou), depois do 0×0 da ida. O Universitario está na final contra o Alianza Lima, e o Sport Huancayo é o Peru 3 (Fase 2). A opção "Huancayo elimina o Universitario" saiu do simulador. A ida da final é em 8/12 (data e estádio ainda sem segunda fonte). <b>Venezuela:</b> nada novo em campo desde a ida (Táchira 0×1 Carabobo, gol de Ezequiel Neira aos 38'); a volta é em 12/12 segundo uma fonte e em 11/12 segundo outra, então a data segue a confirmar. <b>Equador:</b> a última rodada do hexagonal final ainda não foi jogada (Liga de Quito × U. Católica e Aucas × Macará); Aucas (61) e Liga de Quito (60) disputam a vaga de Equador 3 na Libertadores, e o Independiente del Valle e o Macará já têm as vagas de Equador 1 e 2. <b>Paraguai:</b> a tabela do Clausura que consegui ler é de antes da última rodada (5/12): Olimpia 51, Nacional 41, Libertad 40, Guaraní 36, Trinidense 35 e Cerro Porteño 31; não achei os resultados de 5/12, então nada mudou.</li>
@@ -699,7 +700,7 @@ function crest(n, c, lg){
   const fs = k.length > 3 ? 8.5 : 10.5;
   return `<svg class="crest${lg?' lg':''}" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 3.5 15 1l13 2.5V16c0 8-5.6 13.6-13 16.8C7.6 29.6 2 24 2 16z" fill="${p}" stroke="${stroke}" stroke-width="1.4"/><path d="M5 6.2 15 4.3l10 1.9V9H5z" fill="${s}" opacity=".9"/><text x="15" y="21.5" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="${fs}" fill="${txt}">${esc(k)}</text></svg>`;
 }
-const byName = Object.fromEntries(DATA.ranking.map(r => [r.n, r]));
+const byName = Object.fromEntries(DATA.ranking.slice().reverse().map(r => [r.n, r])); // nome repetido (Libertad PAR × EQU): vale o de mais pontos
 // Atualização 29/11 (noite): U. de Chile garante o Chile 2; Santos (53) passa o Atlético-MG (52) e vira o 7º do Brasileirão
 Object.values(DATA.pots.scen).forEach(p => p.flat().forEach(t => { if (t.n === 'U. de Chile') Object.assign(t, {st: 'C', via: 'Vice chileno (garantido a uma rodada do fim)'}); }));
 Object.values(DATA.pots.pre).forEach(P => {
@@ -711,6 +712,20 @@ Object.values(DATA.pots.pre).forEach(P => {
 // Paraguai (29/11): Libertad 3×1 2 de Mayo garante o Paraguai 3 (Fase 2); Nacional já tinha garantido o Paraguai 2 em 23/11
 Object.values(DATA.pots.scen).forEach(p => p.flat().forEach(t => { if (t.n === 'Nacional (PAR)') Object.assign(t, {st: 'C', via: 'Paraguai 2: 2º da tabela acumulada (garantido em 23/11)'}); }));
 Object.values(DATA.pots.pre).forEach(P => { const tr = P.find(t => t.n === 'Sportivo Trinidense'); if (tr) Object.assign(tr, {n: 'Libertad', id: byName['Libertad'].id, pts: byName['Libertad'].b, st: 'C', via: 'Paraguai 3: 3º da tabela acumulada (garantido em 29/11)'}); });
+// Colômbia (6/12): Nacional fora da disputa do Finalización; entra pela tabela agregada (1º, pré) e o Medellín, líder do Grupo A, ocupa a vaga do campeão até o título ser decidido
+Object.values(DATA.pots.scen).forEach(pots => pots.forEach(pot => pot.forEach(t => {
+  if (t.n === 'Atlético Nacional') Object.assign(t, {n: 'Independiente Medellín', id: byName['Independiente Medellín'].id, c: 'COL', st: 'P', via: 'Líder do Grupo A do Finalización (título a definir)', pts: byName['Independiente Medellín'].b});
+  if (t.n === 'Universitario') Object.assign(t, {st: 'C', via: 'Finalista do Peruano (final com o Alianza, 8 e 13/12)'});
+  if (t.n === 'Alianza Lima') Object.assign(t, {st: 'C', via: 'Finalista do Peruano (final com o Universitario, 8 e 13/12)'});
+  if (t.n === 'Liverpool (URU)') Object.assign(t, {st: 'C', via: 'Vice uruguaio (perdeu a final para o Peñarol)'});
+  if (t.n === 'U. de Chile') Object.assign(t, {st: 'C', via: 'Vice chileno'});
+  if (t.n === 'Libertad' && t.c === 'PAR') Object.assign(t, {id: 1179});
+})));
+Object.values(DATA.pots.pre).forEach(P => P.forEach(t => {
+  if (t.n === 'Santa Fe' && t.c === 'COL') Object.assign(t, {n: 'Atlético Nacional', id: byName['Atlético Nacional'].id, st: 'C', via: '1º da tabela agregada (fora da disputa do título)', pts: byName['Atlético Nacional'].b});
+  if (t.n === 'Sport Huancayo') Object.assign(t, {st: 'C', via: 'Peru 3: perdeu a semifinal para o Universitario'});
+  if (t.n === 'Libertad' && t.c === 'PAR') Object.assign(t, {id: 1179, pts: 3515});
+}));
 // Pontuação atual nos potes (4/12): nenhum bônus de título em aberto entra nos pontos salvos; o bônus só é somado quando o campeão estiver definido (resultado real ou placares simulados)
 Object.values(DATA.pots.scen).forEach(pots => {
   const flat = pots.flat();
@@ -733,7 +748,7 @@ Object.values(DATA.pots.pre).forEach(P => P.forEach(t => { const r = byName[t.n]
   Object.keys(S).forEach(k => { if (!k.startsWith('PAL-')) { delete S[k]; delete P[k]; } });
   Object.values(S).forEach(pots => pots.forEach(pot => pot.forEach(t => {
     if (t.n === 'Palmeiras') t.st = 'C';
-    if (t.n === 'Racing (URU)') Object.assign(t, {n:'Liverpool (URU)', id:2358, pts:423.5, st:'C', via:'Finalista do Uruguaio (venceu o Racing nos pênaltis)'});
+    if (t.n === 'Racing (URU)') Object.assign(t, {n:'Liverpool (URU)', id:2358, pts:423.5, st:'C', via:'Vice uruguaio (perdeu a final para o Peñarol)'});
   })));
   const keys = Object.keys(S), seen = new Set(), names = [];
   keys.forEach(k => { S[k].forEach(pot => pot.forEach(t => { if (!seen.has(t.n)) { seen.add(t.n); names.push(t.n); } })); P[k].forEach(t => { if (t.n !== 'A definir' && !seen.has(t.n)) { seen.add(t.n); names.push(t.n); } }); });
@@ -776,7 +791,7 @@ side('m1a','Palmeiras','Campeão · 10.804,6 pts'); side('m1b','Estudiantes','Vi
 side('m2a','Atlético-MG','Vice · 6.202,7 pts'); side('m2b','Boca Juniors','Campeão · 8.074,3 pts');
 
 // simulator
-const state = {lib:'PAL', sud:'BOC', rv:0, fl:0, gr:0, arg:'base', col:'NAC', per:0, chi:0, bah:0};
+const state = {lib:'PAL', sud:'BOC', rv:0, fl:0, gr:0, arg:'base', col:'TBD', per:0, chi:0, bah:0};
 const LIB = [['PAL','Palmeiras']], SUD = [['BOC','Boca Juniors']];
 function seg(id, opts, key){
   const el = document.getElementById(id);
@@ -792,7 +807,7 @@ const keyOf = s => `${s.lib}-${s.sud}-${s.rv}${s.fl}${s.gr}`;
 // (pote 1 = campeão da Libertadores + 7 melhores; depois 8, 8 e 4), a mesma regra que gerou os cenários salvos
 const ARGB = {IND:'Independiente', BAR:'Barracas Central', GIM:'Gimnasia La Plata'};
 const COLB = {AME:'América de Cali', MIL:'Millonarios', SFE:'Santa Fe', DIM:'Independiente Medellín', ONC:'Once Caldas', CAL:'Deportivo Cali', BUC:'Bucaramanga'};
-const extrasOn = () => state.arg in ARGB || state.col !== 'NAC' || !!state.per || !!state.chi || !!state.bah;
+const extrasOn = () => state.arg in ARGB || state.col !== 'TBD' || !!state.per || !!state.chi;
 function mkT(n, via, bonus){ const r = byName[n]; return {n, id: r.id, c: r.c, st: 'P', via, pts: Math.round((r.b + (bonus || 0)) * 10) / 10}; }
 function buildScenario(k){
   let all = DATA.pots.scen[k].flat().map(t => ({...t}));
@@ -805,10 +820,10 @@ function buildScenario(k){
     if (ir) pre.push({stage: 2, c: 'ARG', n: ir.n, st: 'P', via: 'Próximo da tabela anual (a definir)', pts: ir.pts});
     all.push(mkT(n, 'Campeão do Clausura (hipótese)', 25));
   }
-  if (state.col !== 'NAC') {
+  if (state.col !== 'TBD') {
     const n = COLB[state.col];
-    drop('Atlético Nacional');
-    swapPre(n === 'América de Cali' || n === 'Santa Fe' ? n : 'Santa Fe', {c: 'COL', n: 'Atlético Nacional', st: 'C', via: '1º da reclassificação (vaga já garantida)', pts: byName['Atlético Nacional'].b});
+    drop('Independiente Medellín');
+    if (n === 'América de Cali') swapPre('América de Cali', {c: 'COL', n: 'Santa Fe', st: 'P', via: '3º da tabela agregada', pts: byName['Santa Fe'].b});
     all.push(mkT(n, 'Campeão do Finalización (hipótese)', 25));
   }
   if (state.per) {
@@ -906,7 +921,7 @@ function renderScenList(cur){
     document.getElementById('s-arg').value = state.arg; document.getElementById('t-gr').checked = !!gr;
     renderPots();
   }));
-  document.getElementById('pnote').innerHTML = 'Como as chances foram estimadas: ' + Object.values(PROB).map(x => `<b>${esc(x.nm)}, ${pct(x.p)}</b> (${esc(x.src)})`).join('; ') + '. O Grêmio já escapou do rebaixamento, então só o título do River separa os dois cenários. As outras opções (Colômbia, Peru e Bahia em 5º) entram só como hipóteses, sem estimativa de chance no cálculo.';
+  document.getElementById('pnote').innerHTML = 'Como as chances foram estimadas: ' + Object.entries(PROB).filter(([k]) => k !== 'gr').map(([, x]) => `<b>${esc(x.nm)}, ${pct(x.p)}</b> (${esc(x.src)})`).join('; ') + '. Só o título do River separa os dois cenários. A opção da Colômbia entra só como hipótese, sem estimativa de chance no cálculo.';
 }
 renderPots();
 
@@ -1433,16 +1448,16 @@ window.sulSim.refresh();
     const champ = all.find(t => t.c === 'BRA' && t.via.startsWith('Campeão da Libertadores'));
     all = all.filter(t => t.c !== 'BRA' || t === champ);
     pre = pre.filter(t => t.c !== 'BRA');
-    const sim = BID.some(one);
+    const sim = false; // 38ª rodada encerrada: resultados reais
     direct.forEach(n => {
       const r = byName[n], p = posIn(T, n);
       let via, st = 'P';
       if (n === 'Flamengo') { via = 'Campeão brasileiro 2026'; st = 'C'; }
-      else if (n === 'Grêmio') via = o.bra.gr === 0 ? 'Finalista da Copa do Brasil (escapa da queda nos seus placares)' : 'Finalista da Copa do Brasil (se não cair)';
-      else { via = `Brasileirão (${p}º)` + (p >= 5 ? ', herda vaga liberada' : '') + (sim ? ' · seus placares' : ''); if (n === 'Cruzeiro' || n === 'Fluminense') st = 'C'; }
+      else if (n === 'Grêmio') { via = 'Vice da Copa do Brasil (herda a vaga do campeão Palmeiras)'; st = 'C'; }
+      else { via = `Brasileirão (${p}º)` + (p >= 5 ? ', herda vaga liberada' : ''); st = 'C'; }
       all.push({n, id: r.id, c: 'BRA', st, via, pts: r.b});
     });
-    preB.forEach(n => { const r = byName[n]; pre.push({stage: 2, c: 'BRA', n, id: r.id, st: 'P', via: `Brasileirão (${posIn(T, n)}º)` + (sim ? ' · seus placares' : ''), pts: r.b}); });
+    preB.forEach(n => { const r = byName[n]; pre.push({stage: 2, c: 'BRA', n, id: r.id, st: 'C', via: `Brasileirão (${posIn(T, n)}º)`, pts: r.b}); });
     if (o.chiPO === 'Campeão da Copa Chile') {
       const i = pre.findIndex(x => x.c === 'CHI' && x.n === 'U. Católica (CHI)');
       if (i >= 0) pre[i] = {stage: pre[i].stage, c: 'CHI', n: 'A definir', st: 'P', via: 'Chile 4: campeão da Copa Chile (seus placares)', pts: null};
@@ -1513,17 +1528,13 @@ window.sulSim.refresh();
   }
   function summary(o){
     const out = [];
-    if (o.bra.quintoDone) out.push(o.bra.bah ? 'Bahia termina à frente do Athletico-PR' : 'Athletico-PR segura o 5º lugar');
-    if (o.bra.relDone) out.push(o.bra.gr ? 'Grêmio rebaixado: perde a vaga da Copa do Brasil' : 'Grêmio escapa e mantém a vaga');
     if (o.argC) out.push(o.argC + ' campeão do Clausura');
-    if (o.per) out.push(o.per + ' vai à final no Peru');
     if (o.perC) out.push(o.perC + ' campeão peruano');
     if (o.ven) out.push(o.ven + ' campeão venezuelano');
-    if (o.uru) out.push(o.uru + ' campeão uruguaio');
     if (o.col.champ) out.push(o.col.champ + ' campeão do Finalización');
     if (o.colC) out.push(o.colC + ' campeão da Copa Colombia');
     if (o.chiPO) out.push(o.chiPO === 'U. Católica (CHI)' ? 'U. Católica vence o play-off e é o Chile 4' : 'Campeão da Copa Chile vence o play-off; a UC vai à Sul-Americana');
-    return out.length ? '<b>Valendo nos potes:</b> ' + out.map(esc).join(' · ') + ' <a href="#potes">ver os potes</a>' : 'Nenhum resultado definido ainda: os potes seguem as opções do simulador.';
+    return out.length ? '<b>Seus placares valendo nos potes:</b> ' + out.map(esc).join(' · ') + ' <a href="#potes">ver os potes</a>' : 'Nenhum placar simulado define campeão ainda: os potes seguem os resultados reais e as opções do simulador.';
   }
   function render(){
     const o = outcomes();
@@ -1592,7 +1603,7 @@ window.sulSim.refresh();
     const saveRes = res, saveState = {...state};
     res = Object.fromEntries(Object.entries(saveRes).filter(([k]) => k.startsWith('BRA-') || k in OFI));
     window.__JG = outcomes();
-    Object.assign(state, {lib: 'PAL', sud: 'BOC', rv: 0, fl: 0, gr: window.__JG.bra.gr ?? 0, arg: 'base', col: 'NAC', per: 0, chi: 0, bah: window.__JG.bra.bah ?? 0});
+    Object.assign(state, {lib: 'PAL', sud: 'BOC', rv: 0, fl: 0, gr: window.__JG.bra.gr ?? 0, arg: 'base', col: 'TBD', per: 0, chi: 0, bah: window.__JG.bra.bah ?? 0});
     const m = potMapOf(buildScenario(keyOf(state)).pots);
     Object.keys(BASE).forEach(x => delete BASE[x]); Object.assign(BASE, m);
     res = saveRes; Object.assign(state, saveState); window.__JG = null;
