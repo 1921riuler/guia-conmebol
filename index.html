@@ -257,6 +257,20 @@ img.crest{object-fit:contain}
 .ms-tie .ms-t.ph:hover{background:none}
 .ms-tie.fin{border:2px solid var(--gold-bright)}
 .view .pj-z div b{font-size:1.6rem}
+/* abas internas de cada competição */
+section[data-tab][hidden]{display:none!important}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 26px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.subtabs button{flex:1 1 170px;font:inherit;text-align:left;border:0;border-radius:10px;background:transparent;padding:9px 14px;cursor:pointer;color:var(--fg);display:grid;gap:1px;min-height:48px}
+.subtabs button b{font-family:var(--display);font-size:1.2rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.subtabs button small{font-size:.75rem;color:var(--muted)}
+.subtabs button:hover{background:var(--gold-soft)}
+.subtabs button[aria-current="true"]{background:var(--night);color:var(--on-night)}
+.subtabs button[aria-current="true"] small{color:var(--gold-bright)}
+.subtabs button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.subnext{display:flex;justify-content:flex-end;margin:-8px 0 34px}
+@media (max-width:640px){.subtabs{flex-wrap:nowrap}.subtabs button{flex:1 1 0;min-width:0;padding:8px 6px;text-align:center}.subtabs button small{display:none}.subtabs button b{font-size:1rem}}
+.subnext button{font:inherit;font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+.subnext button:hover{border-color:var(--gold-bright)}
 /* sorteio dos grupos */
 .sg{padding:16px;display:grid;gap:14px}
 .sg-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -596,10 +610,10 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <div class="topbar"><button type="button" id="menu-btn" aria-controls="side" aria-expanded="false">Menu</button><div class="logo"><i></i>Guia Conmebol 2027</div></div>
 <div class="app">
 <aside class="sidebar" id="side">
-  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Projeção não oficial · 12/12/2026</small></div></div>
+  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Projeção não oficial · 13/12/2026</small></div></div>
   <nav class="comps" aria-label="Competições">
-    <button type="button" class="comp" data-go="lib" style="--c:#d4a62a"><span class="dot ic ic-lib"></span><b>Libertadores</b><small>Potes, pré e simuladores</small></button>
-    <button type="button" class="comp" data-go="sul" style="--c:#2f7bff"><span class="dot ic ic-sul"></span><b>Sul-Americana</b><small>Classificados, Fase 1 e potes</small></button>
+    <button type="button" class="comp" data-go="lib" style="--c:#d4a62a"><span class="dot ic ic-lib"></span><b>Libertadores</b><small>Potes, sorteios e projeção</small></button>
+    <button type="button" class="comp" data-go="sul" style="--c:#2f7bff"><span class="dot ic ic-sul"></span><b>Sul-Americana</b><small>Classificados, potes e projeção</small></button>
     <button type="button" class="comp" data-go="rank" style="--c:#3aa17e"><span class="dot"></span><b>Ranking Conmebol</b><small>307 clubes, regras de cálculo</small></button>
   </nav>
   <div><p class="nav-h">Nesta página</p><nav class="toc" id="toc" aria-label="Seções"></nav></div>
@@ -607,7 +621,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span class="pill">Criado por Riuler (@1921riuler)</span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-12T22:05-03:00"><b>sábado, 12/12/2026, às 22h05</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-13T16:50-03:00"><b>domingo, 13/12/2026, às 16h50</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -615,7 +629,8 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
       <div class="prize"><b>Palmeiras tetracampeão</b> (gol de Ramón Sosa no 2º tempo): +580 pts no ranking e vaga no <b>pote 1</b> como campeão. O Estudiantes fica com o vice e, pelos critérios argentinos, sem vaga em 2027.</div>
     </div>
 </div></header>
-<section id="lib-jogos" data-toc="Jogos que faltam">
+<nav class="subtabs" data-for="lib" aria-label="Partes da página da Libertadores"></nav>
+<section id="lib-jogos" data-tab="vagas" data-toc="Jogos que faltam">
   <div class="sh"><div><span class="tag">Simulador de jogos</span><h2>Jogos que faltam</h2></div>
     <p>Marque os placares das decisões nacionais que ainda mexem na Libertadores. Quando um resultado fica definido, ele passa a valer nos potes, na pré e na Sul-Americana, e a opção correspondente do simulador abaixo fica travada.</p></div>
   <div class="panel psim" id="jg">
@@ -626,7 +641,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <p id="jg-out" aria-live="polite"></p>
   </div>
 </section>
-<section id="lib-meu" data-toc="Meu clube">
+<section id="lib-meu" data-tab="vagas" data-toc="Meu clube">
   <div class="sh"><div><span class="tag">Torcedor</span><h2>Meu clube</h2></div>
     <p>Escolha um clube e veja em que pote ele está, a chance de cair em cada pote e quem pode cair no grupo dele. Acompanha o que você marcar no simulador e em "Jogos que faltam".</p></div>
   <div class="panel mc" id="mc">
@@ -635,7 +650,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <p class="mc-note" id="mc-proj"></p>
   </div>
 </section>
-<section id="lib-potes" data-toc="Potes do sorteio">
+<section id="lib-potes" data-tab="vagas" data-toc="Potes do sorteio">
   <div class="sh"><div><span class="tag">Simulador</span><h2>Potes do sorteio</h2></div>
     <p>Marque os resultados ainda em aberto (ou simule os placares em "Jogos que faltam") e veja como os potes mudam. Pote 1 = campeão da Libertadores + 7 melhores do ranking. Pote 4 recebe os 4 classificados da fase preliminar.</p></div>
   <div class="panel sim">
@@ -660,7 +675,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
   <div class="legend"><span><i class="st H"></i>Entra como campeão continental</span><span><i class="st C"></i>Vaga direta já garantida</span><span><i class="st P"></i>Vaga provável, depende de jogos</span></div>
   <details class="sec-notes"><summary>Como os cenários foram montados</summary><ul><li><b>Pontuação usada nos potes (4/12).</b> Os potes usam a pontuação atual do ranking (coluna "Hoje"). O bônus de um título ainda em disputa (+50 para campeão nacional, +25 para campeão de Apertura/Clausura) só é somado quando o campeão estiver definido: pelo resultado real ou pelos seus placares em "Jogos que faltam" ou nas opções do simulador. Antes, Bolívar, Atlético Nacional e Alianza Lima apareciam com o bônus já somado.</li><li><b>Simulador, opções fora do Brasil (29/11).</b> Argentina: se o Independiente ganhar o Clausura, entram direto (+25 pts) e a tabela anual perde uma vaga: o Independiente Rivadavia vai para a pré e o Gimnasia sai (a menos que seja ele o campeão). Boca e Rosario já estão classificados, então o título deles não abre vaga nova. Colômbia: o Atlético Nacional terminou em 1º na reclassificação (95 pts) e já tem vaga garantida. Se outro clube ganhar o Finalización, esse clube entra direto (+25) e o Nacional vai para a Fase 2 no lugar do Santa Fe, ou no lugar do próprio campeão, se for o América ou o Santa Fe. Peru: se o Huancayo eliminar o Universitario, o Huancayo vai à final e entra direto, e o Universitario vira Peru 3 (Fase 2). Brasil: Athletico-PR e Bahia têm 57 pontos, e o Athletico leva vantagem no número de vitórias (16 a 15). O Bahia só termina em 5º se fizer mais pontos que o Athletico na última rodada (Bahia × Atlético-MG e Athletico-PR × São Paulo, em 2/12); nesse caso ele vai direto à fase de grupos e o Athletico vai para a Fase 2 da pré. Se o Grêmio cair, os dois ficam na fase de grupos e nada muda nos potes. Chance estimada de cerca de 1 em 3 (estimativa própria). Chile: definido em 29/11, o U. de Chile é o vice. Em todos os casos os potes são remontados pelos pontos, com a mesma regra dos cenários salvos (pote 1 = campeão da Libertadores + 7 melhores; depois 8, 8 e 4). Bolívia, Uruguai, Venezuela e Paraguai não têm decisão pendente que mude os potes. As vagas do Equador que faltam (Equador 3 e a vaga da Copa Ecuador) saem da aba Equador de "Jogos que faltam".</li></ul></details>
 </section>
-<section id="lib-grupos" data-toc="Sorteio dos grupos">
+<section id="lib-grupos" data-tab="sorteios" data-toc="Sorteio dos grupos">
   <div class="sh"><div><span class="tag">Simulador</span><h2>Sorteio dos grupos</h2></div>
     <p>Sorteie os 8 grupos com os potes atuais: um clube de cada pote por grupo e nunca dois clubes do mesmo país, com exceção dos 4 que vêm da pré. O campeão (Palmeiras) abre o Grupo A. Os vencedores da pré vêm do seu "Simulador da pré"; enquanto ele não estiver completo, aparecem como vagas.</p></div>
   <div class="panel sg" id="sg">
@@ -669,9 +684,9 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <p class="mc-note">Simulação não oficial. O regulamento do sorteio de 2027 ainda não foi publicado; a página usa as regras dos últimos sorteios.</p>
   </div>
 </section>
-<section id="lib-proj" data-toc="Projeção até a final">
+<section id="lib-proj" data-tab="projecao" data-toc="Projeção até a final">
   <div class="sh"><div><span class="tag">Projeção</span><h2>Projeção até a final</h2></div>
-    <p>10 mil Libertadores simuladas do começo ao fim: pré, sorteio, grupos, mata-mata e final. A força de cada clube junta o elenco atual (notas do scout do "Monte seu time") e o desempenho em Libertadores e Sul-Americana de 2022 a 2026, com peso para mando de campo e altitude. Cada clube ainda recebe, em cada edição, um sorteio de "fase boa ou ruim": é o que gera as zebras. Segue os potes do cenário escolhido acima.</p></div>
+    <p>10 mil Libertadores simuladas do começo ao fim: pré, sorteio, grupos, mata-mata e final. A força de cada clube junta o elenco atual (notas do scout do "Monte seu time") e o desempenho em Libertadores e Sul-Americana de 2022 a 2026, com peso para mando de campo e altitude. Cada clube ainda recebe, em cada edição, um sorteio de "fase boa ou ruim": é o que gera as zebras. Segue os potes do cenário escolhido na aba "Vagas e potes".</p></div>
   <div class="panel pj" id="pj">
     <div class="pj-top"><button type="button" class="btn pri" id="pj-one-b">Simular uma edição</button><button type="button" class="btn" id="pj-run">Rodar as 10 mil de novo</button><span class="pj-st" id="pj-st" aria-live="polite"></span></div>
     <div class="pj-z" id="pj-z"></div>
@@ -693,7 +708,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <li><b>Atualização.</b> A força dos elencos será atualizada com as contratações da janela; a data da base aparece abaixo da tabela.</li>
   </ul></details>
 </section>
-<section id="lib-monte" data-toc="Monte sua Libertadores">
+<section id="lib-monte" data-tab="projecao" data-toc="Monte sua Libertadores">
   <div class="sh"><div><span class="tag">Simulador</span><h2>Monte sua Libertadores</h2></div>
     <p>Você decide: escolha o 1º e o 2º de cada grupo e quem passa em cada mata-mata, até o campeão. Ao lado de cada clube aparece a chance que o modelo da projeção dá. Os 4 da pré vêm do seu "Simulador da pré" quando ele estiver completo; senão, o modelo decide quem passa. Suas escolhas ficam salvas neste navegador.</p></div>
   <div class="panel ms" id="ms">
@@ -701,15 +716,15 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <div id="ms-body"></div>
   </div>
 </section>
-<section id="lib-pre" data-toc="Pré-Libertadores">
+<section id="lib-pre" data-tab="vagas" data-toc="Pré-Libertadores">
 <div class="sh"><div><span class="tag">Fevereiro e março</span><h2>Pré-Libertadores</h2></div>
     <p>Os 19 clubes que começam nas fases preliminares neste cenário. Quem passa pelas três fases cai no pote 4, mesmo que tenha muitos pontos no ranking.</p></div>
   <div class="flow"><span class="step"><b>Fase 1</b> · 6 clubes → 3 avançam</span>→<span class="step"><b>Fase 2</b> · 13 + 3 = 16 → 8 avançam</span>→<span class="step"><b>Fase 3</b> · 8 → 4 vão ao pote 4</span><span>Perdedores da Fase 3 vão para a Sul-Americana.</span></div>
   <div class="pre" id="pre"></div>
   </section>
-<section id="lib-sorteio" data-toc="Simulador da pré">
+<section id="lib-sorteio" data-tab="sorteios" data-toc="Simulador da pré">
 <div class="sh"><div><span class="tag">Simulador da prévia</span><h2>Sorteio e placares</h2></div>
-    <p>Sorteie os confrontos (ou troque os adversários no menu), marque os placares de ida e volta e veja quem chega ao pote 4. Os clubes seguem o cenário escolhido acima.</p></div>
+    <p>Sorteie os confrontos (ou troque os adversários no menu), marque os placares de ida e volta e veja quem chega ao pote 4. Os clubes seguem o cenário escolhido na aba "Vagas e potes".</p></div>
   <div class="panel psim" id="psim">
     <div class="ps-top">
       <div class="ps-tabs" id="ps-tabs" role="group" aria-label="Fase da pré-Libertadores"></div>
@@ -726,14 +741,14 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
   </div>
 <details class="sec-notes"><summary>Regras usadas no simulador</summary><ul><li><b>Simulador da pré-Libertadores.</b> O sorteio segue uma versão simplificada do regulamento: bombos pelo ranking (na Fase 1, os 3 melhores; na Fase 2, os 8 melhores entre os 13 que entram nela), sem confronto entre clubes do mesmo país e com chaveamento fixo na Fase 3. Os placares aleatórios pesam a pontuação no ranking e o mando de campo. O sorteio e os placares ficam salvos só neste navegador. A Conmebol divulga o regulamento do sorteio em dezembro.</li></ul></details>
 </section>
-<section id="lib-chances" data-toc="Chances por clube">
+<section id="lib-chances" data-tab="vagas" data-toc="Chances por clube">
   <div class="sh"><div><span class="tag">Probabilidades</span><h2>Onde cada clube entra</h2></div>
     <p>Só os clubes que ainda podem mudar de pote (ou entrar e sair da Libertadores), com a chance de cada destino. Parte só dos resultados oficiais e soma as decisões que faltam, cada uma com uma chance estimada; não muda com o que você marca. Quem já tem o destino certo não aparece. Bege: pré-Libertadores. Cinza: fora da Libertadores.</p></div>
   <div class="panel odds" id="odds"></div>
   <p class="mc-note" id="odds-note" style="margin-top:8px"></p>
   <div class="legend"><span><i class="st" style="background:var(--p1)"></i>Pote 1</span><span><i class="st" style="background:var(--p2)"></i>Pote 2</span><span><i class="st" style="background:var(--p3)"></i>Pote 3</span><span><i class="st" style="background:var(--p4)"></i>Pote 4</span><span><i class="st" style="background:var(--pre)"></i>Pré-Libertadores</span><span><i class="st" style="background:var(--out)"></i>Fora da Libertadores</span></div>
 </section>
-<section id="lib-regras" data-toc="Como são os potes">
+<section id="lib-regras" data-tab="vagas" data-toc="Como são os potes">
   <div class="sh"><div><span class="tag">Regulamento</span><h2>Como são os potes</h2></div><p>O ranking da Conmebol decide a ordem; a origem da vaga decide se o clube começa na fase de grupos ou na pré.</p></div>
   <div class="rules"><div class="panel card">
       <h3>Bônus nacional e potes</h3>
@@ -753,7 +768,8 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
       <div class="prize"><b>Boca tricampeão</b> (Ascacíbar e Merentiel): +348 pts no ranking e vaga no <b>pote 1 da Libertadores 2027</b>. O Atlético-MG ficou com o vice.</div>
     </div>
 </div></header>
-<section id="sul-classificados" data-toc="Classificados por país">
+<nav class="subtabs" data-for="sul" aria-label="Partes da página da Sul-Americana"></nav>
+<section id="sul-classificados" data-tab="vagas" data-toc="Classificados por país">
   <div class="sh"><h2>Classificados por país</h2><p>Argentina e Brasil entram direto na fase de grupos; os outros oito países mandam quatro clubes cada para a Fase 1. A lista de argentinos, brasileiros e colombianos acompanha o cenário escolhido na Libertadores: quem sobe para a Libertadores sai daqui e abre vaga para o próximo da tabela.</p></div>
   <div class="cty-grid" id="sul-class"></div>
   <div class="legend"><span><i class="st C"></i>Vaga garantida</span><span><i class="st P"></i>Vaga provável, depende de jogos</span><span><i class="st T"></i>A definir</span></div>
@@ -764,19 +780,19 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <li>Colômbia: três melhores da reclassificação fora da Libertadores, mais o campeão da Copa Colombia (final Once Caldas × América em ida e volta, com datas previstas para 19/12 no Pascual Guerrero e 22/12 no Palogrande; se o América vencer, a vaga passa ao próximo da reclassificação). Bolívia: Nacional Potosí e Oriente Petrolero (garantidos), Aurora (provável; 5º a 7º da Liga) e a vaga do vice da Copa Bolívia, que ficou aberta porque o Real Potosí foi à Libertadores como Bolivia 4; a página a dá ao 8º, o Guabirá (regra a confirmar). Chile: Everton, Limache e La Serena (melhores da tabela fora da Libertadores, já definidos) e o perdedor do play-off Chile 4, entre a U. Católica e o campeão da Copa Chile. Paraguai: Cerro Porteño, Sportivo Trinidense, Guaraní e Sportivo Ameliano, pela tabela acumulada (fechada em 5/12). Uruguai: próximos da tabela anual; o Nacional, campeão da Copa AUF Uruguay, foi para a Libertadores e deixou uma vaga a mais na tabela.</li>
   </ul></details>
 </section>
-<section id="sul-fase1" data-toc="Fase 1 (simulador)">
+<section id="sul-fase1" data-tab="vagas" data-toc="Fase 1 (simulador)">
   <div class="sh"><h2>Fase 1: confrontos e placares</h2><p>A partir de 2027 a Fase 1 tem ida e volta. Os quatro clubes de cada país se enfrentam em dois confrontos, e os vencedores vão à fase de grupos. Sorteie, troque os adversários no menu e marque os placares.</p></div>
   <div class="panel psim">
     <div class="ps-top"><p class="ps-note" id="sul-f1n"></p><div class="ps-act"><button type="button" class="btn" id="sul-draw">Novo sorteio</button><button type="button" class="btn pri" id="sul-rand">Placares aleatórios</button><button type="button" class="btn" id="sul-clear">Limpar placares</button></div></div>
     <div class="ties" id="sul-ties"></div>
   </div>
 </section>
-<section id="sul-potes" data-toc="Potes do sorteio">
+<section id="sul-potes" data-tab="vagas" data-toc="Potes do sorteio">
   <div class="sh"><h2>Potes da fase de grupos</h2><p>Os 28 classificados diretos e os vencedores da Fase 1 são ordenados pelo ranking: os 24 melhores formam os potes 1 a 3; os 4 últimos vão ao pote 4, junto com os 4 eliminados na Fase 3 da pré-Libertadores do seu simulador.</p></div>
   <div class="board" id="sul-board"></div>
   <div class="legend"><span><i class="st C"></i>Vaga garantida</span><span><i class="st P"></i>Vaga provável</span><span><i class="st T"></i>Favorito na Fase 1, ainda sem placar</span></div>
 </section>
-<section id="sul-proj" data-toc="Projeção até a final">
+<section id="sul-proj" data-tab="projecao" data-toc="Projeção até a final">
   <div class="sh"><div><span class="tag">Projeção</span><h2>Projeção até a final</h2></div>
     <p>10 mil Sul-Americanas simuladas: Fase 1, potes, sorteio, grupos, play-offs contra os terceiros da Libertadores, mata-mata e final. Cada edição roda junto uma Libertadores, que define quem cai para a Sul-Americana (os eliminados na Fase 3 da pré e os terceiros dos grupos). Mesmo modelo da projeção da Libertadores: força do elenco, desempenho continental 2022-2026, mando, altitude e as "fases boas ou ruins" que geram as zebras.</p></div>
   <div class="panel pj" id="sp">
@@ -797,7 +813,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <li><b>Artilheiro, garçom e seleção.</b> Como na Libertadores; contam os jogos da fase de grupos em diante, inclusive dos clubes que vêm da Libertadores (só os jogos da Sul-Americana).</li>
   </ul></details>
 </section>
-<section id="sul-monte" data-toc="Monte sua Sul-Americana">
+<section id="sul-monte" data-tab="projecao" data-toc="Monte sua Sul-Americana">
   <div class="sh"><div><span class="tag">Simulador</span><h2>Monte sua Sul-Americana</h2></div>
     <p>Você decide: quem passa na Fase 1, o 1º e o 2º de cada grupo e quem vence cada mata-mata, até o campeão. Ao lado de cada clube, a chance do modelo. Os 4 eliminados na pré-Libertadores vêm do seu "Simulador da pré" quando ele estiver completo; os 8 terceiros da Libertadores, de uma Libertadores simulada pelo modelo. Suas escolhas ficam salvas neste navegador.</p></div>
   <div class="panel ms" id="sm">
@@ -805,7 +821,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <div id="sm-body"></div>
   </div>
 </section>
-<section id="sul-regras" data-toc="Como funciona">
+<section id="sul-regras" data-tab="vagas" data-toc="Como funciona">
   <div class="sh"><h2>Como funciona</h2><p>Formato de 2027, com base no regulamento de 2026 e na mudança da Fase 1 para ida e volta anunciada pela Conmebol.</p></div>
   <div class="rules"><div class="panel card"><h3>Do início à final</h3><ul>
     <li><b>Fase 1:</b> 32 clubes de oito países, em confrontos de ida e volta entre clubes do mesmo país; 16 avançam.</li>
@@ -858,6 +874,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 13/12/2026, 16h50 (projeção até a final e página reorganizada).</b> <b>Projeção até a final</b> na Libertadores e na Sul-Americana: 10 mil edições simuladas com a força do elenco (notas do scout do "Monte seu time") e um Elo dos 1.557 jogos de Libertadores e Sul-Americana de 2022 a 2026 (Sofascore), mais mando, altitude e um desvio de força por edição para as zebras. Inclui artilheiro, garçom (com o cobrador de pênaltis de cada clube, pelos dados de 2026 do Sofascore) e seleção projetada. <b>Monte sua Libertadores</b> e <b>Monte sua Sul-Americana</b>: você escolhe quem passa em cada fase, com a chance do modelo ao lado. <b>Organização:</b> cada competição ganhou abas (Vagas e potes, Sorteios, Projeção) para a página ficar mais curta.</li>
     <li><b>Atualização de 12/12/2026, 22h05 (finais da Argentina e da Venezuela).</b> <b>Argentina, final do Clausura (12/12):</b> Rosario Central 0×0 River Plate, também 0×0 na prorrogação, e o River campeão nos pênaltis (4×2). O VAR anulou um gol de cada lado: Copetti (55 minutos) e Almada (77) (Sofascore). O placar entrou fixo, a opção do simulador de potes travou no River campeão (+25 pontos), e o cenário do River campeão passou a 100%. <b>Venezuela, volta da Final Absoluta (12/12):</b> Carabobo 1×1 Deportivo Táchira, com gols de José Agustín Pérez (22 minutos) e Joshuan Berríos (26) (Sofascore). Com o 1×0 da ida, o Carabobo é campeão (2×1 no agregado) e vai à fase de grupos com +50; o Táchira joga a pré. <b>Conferência dos outros:</b> nada mais foi disputado desde a atualização das 20h25. Em 13/12: 10ª rodada do hexagonal do Equador, volta da final do Peru, final da Copa Chile, última rodada da Bolívia (Bolívar e Always Ready) e Santa Fe × Bucaramanga na Colômbia. Uruguai, Paraguai e Brasil já terminaram.</li>
     <li><b>Atualização de 12/12/2026, 20h25 (Copa Chile, Copa Ecuador e Bolívia).</b> <b>Copa Chile, voltas das semifinais (10/12):</b> Colo-Colo 3×0 O'Higgins (agregado 8×2) e U. de Chile 3×0 Coquimbo Unido (agregado 5×0) (Sofascore). A final, Colo-Colo × U. de Chile, é em 13/12, às 18h. Como os dois já estão na Libertadores, o adversário da U. Católica no play-off do Chile 4 passa a ser o Everton em qualquer resultado (regra não confirmada). <b>Copa Ecuador, final (10/12):</b> Independiente del Valle 1×1 U. Católica, com o IDV campeão nos pênaltis (4×3) (Sofascore). Como o IDV já está na Libertadores, o Equador 4 vai ao 4º do hexagonal (regra não confirmada), e Aucas e LDU decidem em 13/12 quem é o Equador 3 e quem é o 4; U. Católica e Barcelona vão à Sul-Americana. <b>Bolívia, 30ª rodada (11 e 12/12):</b> The Strongest 1×2 Guabirá, Aurora 2×1 Blooming, Oriente Petrolero 2×1 Real Oruro, ABB 1×0 Nacional Potosí, GV San José 3×6 Independiente Petrolero e Real Tomayapo 2×1 Universitario de Vinto (Sofascore). Ficam definidos na Sul-Americana Oriente Petrolero, Aurora, Nacional Potosí e Guabirá. O título (Bolívar ou Always Ready) se decide em 13/12. <b>Em andamento no fechamento:</b> as finais da Argentina (Rosario Central × River Plate, 0×0 no 2º tempo) e da Venezuela (Carabobo 1×1 Táchira no 2º tempo; agregado 2×1 para o Carabobo) seguem abertas no simulador e entram como placares oficiais quando terminarem. <b>Conferência dos outros:</b> Equador (10ª rodada do hexagonal), volta da final do Peru e final da Copa Chile são em 13/12; a final da Colômbia, Santa Fe × Bucaramanga, também em 13/12. Uruguai, Paraguai e Brasil já terminaram.</li>
     <li><b>Atualização de 10/12/2026, 00h09 (Colômbia).</b> <b>Colômbia, Grupo A, rodada 6 (9/12):</b> Santa Fe 2×0 Independiente Medellín, no El Campín, e Atlético Nacional 2×2 Once Caldas (Sofascore). Tabela final: Santa Fe 11 pontos, Medellín 9, Nacional 7 e Once Caldas 5. A final do Finalización é Santa Fe × Bucaramanga. Até o título ser decidido, a vaga do campeão nos potes fica com o Santa Fe, sem o bônus, e o Medellín saiu da opção "Campeão do Finalización" do simulador. Se o Bucaramanga for campeão, o Santa Fe passa a disputar vaga na Sul-Americana pela reclassificação. <b>Conferência dos outros:</b> nenhum outro jogo pendente foi disputado desde a última atualização. Copa Chile (voltas das semifinais) e Copa Ecuador são em 10/12; Bolívia de 11 a 13/12; Argentina e Venezuela em 12/12; Equador e a volta da final do Peru em 13/12. Uruguai, Paraguai e Brasil já terminaram.</li>
@@ -1990,15 +2007,31 @@ window.sulSim.refresh();
 {
   const VIEWS = {lib: 'libertadores', sul: 'sul-americana', rank: 'ranking', log: 'atualizacoes'};
   const BACK = Object.fromEntries(Object.entries(VIEWS).map(([k, v]) => [v, k]));
+  const TABS = {
+    lib: [['vagas', 'Vagas e potes', 'Jogos que faltam, Meu clube, potes e pré'], ['sorteios', 'Sorteios', 'Grupos e simulador da pré'], ['projecao', 'Projeção', 'Chances até a final e Monte sua Libertadores']],
+    sul: [['vagas', 'Vagas e potes', 'Classificados, Fase 1 e potes'], ['projecao', 'Projeção', 'Chances até a final e Monte sua Sul-Americana']]
+  };
+  const curTab = {lib: 'vagas', sul: 'vagas'};
+  const parseHash = () => { const [v, t] = location.hash.slice(1).split('/'); return [BACK[v] || 'lib', t]; };
+  function drawTabs(v){
+    const nav = document.querySelector(`.subtabs[data-for="${v}"]`); if (!nav) return;
+    nav.innerHTML = TABS[v].map(([k, t, d]) => `<button type="button" data-tab="${k}" aria-current="${k === curTab[v]}"><b>${t}</b><small>${d}</small></button>`).join('');
+    const view = nav.closest('.view');
+    view.querySelectorAll('section[data-tab]').forEach(s => { s.hidden = s.dataset.tab !== curTab[v]; });
+    view.querySelectorAll('.subnext').forEach(x => x.remove());
+    const i = TABS[v].findIndex(x => x[0] === curTab[v]), nx = TABS[v][i + 1];
+    if (nx) { const secs = view.querySelectorAll(`section[data-tab="${curTab[v]}"]`), last = secs[secs.length - 1]; last.insertAdjacentHTML('afterend', `<div class="subnext"><button type="button" data-tab="${nx[0]}" data-v="${v}">Próximo: ${nx[1]} →</button></div>`); }
+  }
   const toc = document.getElementById('toc'), body = document.body;
   let spy = null;
   function setMenu(open){ body.classList.toggle('menu-open', open); document.getElementById('menu-btn').setAttribute('aria-expanded', open); }
-  function show(v, scroll){
+  function show(v, scroll, fromHash){
     if (!VIEWS[v]) v = 'lib';
     document.querySelectorAll('.view').forEach(el => el.hidden = el.dataset.view !== v);
     body.dataset.comp = v === 'log' ? 'lib' : v;
     document.querySelectorAll('.comp').forEach(b => b.setAttribute('aria-current', b.dataset.go === v));
-    const secs = [...document.querySelectorAll(`.view[data-view="${v}"] section[data-toc]`)];
+    if (TABS[v]) { if (fromHash) { const t = parseHash()[1]; if (t && TABS[v].some(x => x[0] === t)) curTab[v] = t; } drawTabs(v); }
+    const secs = [...document.querySelectorAll(`.view[data-view="${v}"] section[data-toc]`)].filter(s => !s.hidden);
     toc.innerHTML = secs.map(s => `<button type="button" data-sec="${s.id}">${s.dataset.toc}</button>`).join('');
     if (spy) spy.disconnect();
     spy = new IntersectionObserver(es => {
@@ -2006,10 +2039,31 @@ window.sulSim.refresh();
     }, {rootMargin: '-20% 0px -70% 0px'});
     secs.forEach(s => spy.observe(s));
     if (secs[0]) toc.querySelector('button').setAttribute('aria-current', 'true');
-    if (location.hash.slice(1) !== VIEWS[v]) history.replaceState(null, '', '#' + VIEWS[v]);
+    const hv = VIEWS[v] + (TABS[v] && curTab[v] !== TABS[v][0][0] ? '/' + curTab[v] : '');
+    if (location.hash.slice(1) !== hv) history.replaceState(null, '', '#' + hv);
     if (scroll) window.scrollTo({top: 0});
   }
+  // abre a vista e a aba de uma seção e rola até ela
+  function goSec(id){
+    const el = document.getElementById(id); if (!el) return;
+    const view = el.closest('.view'); if (!view) return;
+    const v = view.dataset.view;
+    if (el.dataset.tab) curTab[v] = el.dataset.tab;
+    if (view.hidden || el.hidden) show(v, false);
+    el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  window.goSec = goSec;
   document.addEventListener('click', e => {
+    const tb = e.target.closest('.subtabs button, .subnext button');
+    if (tb) {
+      const v = tb.dataset.v || tb.closest('.view').dataset.view;
+      curTab[v] = tb.dataset.tab; show(v, false);
+      const nav = document.querySelector(`.subtabs[data-for="${v}"]`);
+      if (tb.closest('.subnext') || nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block: 'start'});
+      return;
+    }
+    const a = e.target.closest('a[href^="#"]');
+    if (a) { const h = a.getAttribute('href').slice(1), id = h === 'potes' ? 'lib-potes' : h, el = document.getElementById(id); if (el && el.closest('.view') && el.tagName === 'SECTION') { e.preventDefault(); goSec(id); return; } }
     const g = e.target.closest('[data-go]'); if (g) { show(g.dataset.go, true); setMenu(false); return; }
     const s = e.target.closest('[data-sec]'); if (s) { document.getElementById(s.dataset.sec).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); setMenu(false); return; }
   });
@@ -2018,8 +2072,8 @@ window.sulSim.refresh();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   // links internos antigos (#potes) levam à seção certa
   document.querySelectorAll('a[href="#potes"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById('lib-potes').scrollIntoView(); }));
-  window.addEventListener('hashchange', () => show(BACK[location.hash.slice(1)] || 'lib', true));
-  show(BACK[location.hash.slice(1)] || 'lib', false);
+  window.addEventListener('hashchange', () => show(parseHash()[0], true, true));
+  show(parseHash()[0], false, true);
 }
 </script>
 <script>{
@@ -3015,7 +3069,7 @@ window.sulSim.refresh();
   })();
   const sulKick = () => { if (window.sulProj) window.sulProj.refresh(); if (window.monteSul) window.monteSul.sync(); };
   sulKick();
-  if (fromUrl) setTimeout(() => { const el = document.getElementById('lib-meu'); if (el) el.scrollIntoView({block: 'start'}); }, 300);
+  if (fromUrl) setTimeout(() => { if (window.goSec) window.goSec('lib-meu'); }, 300);
 })();
 </script>
 <script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
