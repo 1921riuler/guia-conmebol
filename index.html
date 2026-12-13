@@ -2038,11 +2038,21 @@ window.sulSim.refresh();
     cv.toBlob(async blob => {
       if (!blob) return;
       const file = new File([blob], `guia-conmebol-${slug}.png`, {type: 'image/png'});
+      if (dl) { try { await dl.save({filename: file.name, data: blob}); } catch (e) {} return; } // dentro do claude.ai
       try { if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'Guia Conmebol 2027 · ' + me.n}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }, 'image/png');
     return cv;
   }
+  // dentro do claude.ai o download passa pela permissão da plataforma; sem ela, o botão leva ao site
+  let dl = null, imgLink = null;
+  const siteUrl = () => 'https://1921riuler.github.io/guia-conmebol/?clube=' + encodeURIComponent(cur || '') + '#libertadores';
+  if (window.claude && typeof window.claude.use === 'function') {
+    const b0 = document.getElementById('mc-img'); b0.hidden = true;
+    const toLink = () => { imgLink = document.createElement('a'); imgLink.className = 'mc-share mc-img'; imgLink.target = '_blank'; imgLink.rel = 'noopener'; imgLink.textContent = 'Gerar imagem no site'; imgLink.href = siteUrl(); b0.replaceWith(imgLink); };
+    window.claude.use('downloads').then(d => { if (d) { dl = d; b0.hidden = false; } else toLink(); }, toLink);
+  }
+  sel.addEventListener('change', () => { if (imgLink) imgLink.href = siteUrl(); });
   document.getElementById('mc-img').addEventListener('click', async e => {
     const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = 'Gerando…';
     try { await makeImage(); } finally { b.disabled = false; b.textContent = t; }
