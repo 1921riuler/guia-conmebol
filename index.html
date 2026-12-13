@@ -1868,9 +1868,14 @@ window.sulSim.refresh();
       : `Cada grupo tem um clube de cada pote, e clubes do mesmo país não caem no mesmo grupo (riscados abaixo). A exceção são os 4 vencedores da pré, que entram no Pote 4 e podem ser do mesmo país.`;
     html += `<div><h4 class="mc-h">Quem pode cair no grupo ${me.n === 'A definir' ? '' : 'do ' + esc(me.n)}</h4><p class="mc-note" style="margin-bottom:10px">${rule}</p><div class="mc-grid">${cols.map(c => c.html).join('')}</div></div>`;
     // grupo mais duro e mais leve (pela pontuação no ranking)
-    const pick = (arr, hard) => arr.slice().sort((a, b) => hard ? (b.pts ?? -1) - (a.pts ?? -1) : (a.pts ?? 1e9) - (b.pts ?? 1e9))[0];
-    const hard = cols.map(c => pick(c.ok, true)).filter(Boolean), easy = cols.map(c => pick(c.ok, false)).filter(Boolean);
-    if (hard.length) html += `<div class="mc-ex"><div><h4 class="mc-h">Grupo mais pesado</h4><p class="mc-note">O adversário com mais pontos no ranking em cada pote.</p><div class="row">${hard.map(chip).join('')}</div></div><div><h4 class="mc-h">Grupo mais leve</h4><p class="mc-note">O adversário com menos pontos no ranking em cada pote${fromPre ? '' : ' (sem contar os vencedores da pré)'}.</p><div class="row">${easy.map(chip).join('')}</div></div></div>`;
+    // testa todas as combinações (um por pote) e só aceita grupos sem dois clubes do mesmo país entre os adversários
+    let hard = [], easy = [], hi = -Infinity, lo = Infinity;
+    const walk = (i, acc, used, sum) => {
+      if (i === cols.length) { if (sum > hi) { hi = sum; hard = acc; } if (sum < lo) { lo = sum; easy = acc; } return; }
+      cols[i].ok.forEach(t => { if (!used.has(t.c)) walk(i + 1, acc.concat(t), new Set(used).add(t.c), sum + (t.pts || 0)); });
+    };
+    if (cols.every(c => c.ok.length)) walk(0, [], new Set(), 0);
+    if (hard.length) html += `<div class="mc-ex"><div><h4 class="mc-h">Grupo mais pesado</h4><p class="mc-note">A combinação possível com mais pontos no ranking, sem dois clubes do mesmo país.</p><div class="row">${hard.map(chip).join('')}</div></div><div><h4 class="mc-h">Grupo mais leve</h4><p class="mc-note">A combinação possível com menos pontos no ranking, sem dois clubes do mesmo país${fromPre ? '' : ' (sem contar os vencedores da pré)'}.</p><div class="row">${easy.map(chip).join('')}</div></div></div>`;
     body.innerHTML = html;
   }
   sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem(LS, cur); } catch (e) {} render(); });
