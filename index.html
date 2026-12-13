@@ -169,6 +169,27 @@ img.crest{object-fit:contain}
 .mc-ex .row span{display:flex;align-items:center;gap:6px;font-size:.84rem;padding:4px 8px 4px 4px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
 .mc-ex .row .crest{width:22px;height:25px}
 .mc-note{font-size:.82rem;color:var(--muted);margin:0}
+.mc-img{background:var(--night);color:var(--on-night);border-color:var(--night)}
+.mc-img:hover{border-color:var(--gold-bright)}
+/* sorteio dos grupos */
+.sg{padding:16px;display:grid;gap:14px}
+.sg-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sg-top .sg-me{font-size:.9rem;color:var(--muted)}
+.sg-top .sg-me b{color:var(--fg)}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sg-g{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);overflow:hidden}
+.sg-g h4{margin:0;padding:8px 12px;font-family:var(--display);font-size:1.15rem;text-transform:uppercase;background:var(--night);color:var(--on-night);display:flex;justify-content:space-between;align-items:center}
+.sg-g h4 small{font-family:var(--body);font-size:.7rem;color:var(--gold-bright);text-transform:none;font-weight:600}
+.sg-g ol{list-style:none;margin:0;padding:4px 0}
+.sg-g li{display:flex;align-items:center;gap:9px;padding:6px 12px;font-size:.9rem;opacity:0;animation:sgIn .35s ease forwards;animation-delay:var(--d,0s)}
+.sg-g li .crest{width:24px;height:27px}
+.sg-g li i{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:700;padding:2px 6px;border-radius:6px;color:#fff;background:var(--c)}
+.sg-g li.ph{color:var(--muted);font-style:italic}
+.sg-g li.ph .crest{border:1.5px dashed var(--line);border-radius:4px 4px 12px 12px}
+.sg-g.me{border:2px solid var(--gold-bright);box-shadow:0 0 0 3px var(--gold-soft)}
+.sg-g li.me{font-weight:700}
+@keyframes sgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sg-g li{animation:none;opacity:1}}
 @media (max-width:560px){.mc-hero{grid-template-columns:auto 1fr}.mc-pot{grid-column:1/-1}}
 /* odds */
 .odds{padding:6px 0}
@@ -523,7 +544,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
   <div class="sh"><div><span class="tag">Torcedor</span><h2>Meu clube</h2></div>
     <p>Escolha um clube e veja em que pote ele está, a chance de cair em cada pote e quem pode cair no grupo dele. Acompanha o que você marcar no simulador e em "Jogos que faltam".</p></div>
   <div class="panel mc" id="mc">
-    <div class="mc-top"><label class="tog sel"><span>Clube</span><select id="mc-club" aria-label="Escolha o clube"></select></label><button type="button" class="mc-share" id="mc-share">Copiar link deste clube</button></div>
+    <div class="mc-top"><label class="tog sel"><span>Clube</span><select id="mc-club" aria-label="Escolha o clube"></select></label><button type="button" class="mc-share" id="mc-share">Copiar link deste clube</button><button type="button" class="mc-share mc-img" id="mc-img">Baixar imagem para post</button></div>
     <div id="mc-body"></div>
   </div>
 </section>
@@ -551,6 +572,15 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
   <div class="board" id="board"></div>
   <div class="legend"><span><i class="st H"></i>Entra como campeão continental</span><span><i class="st C"></i>Vaga direta já garantida</span><span><i class="st P"></i>Vaga provável, depende de jogos</span></div>
   <details class="sec-notes"><summary>Como os cenários foram montados</summary><ul><li><b>Pontuação usada nos potes (4/12).</b> Os potes usam a pontuação atual do ranking (coluna "Hoje"). O bônus de um título ainda em disputa (+50 para campeão nacional, +25 para campeão de Apertura/Clausura) só é somado quando o campeão estiver definido: pelo resultado real ou pelos seus placares em "Jogos que faltam" ou nas opções do simulador. Antes, Bolívar, Atlético Nacional e Alianza Lima apareciam com o bônus já somado.</li><li><b>Simulador, opções fora do Brasil (29/11).</b> Argentina: se o Independiente ganhar o Clausura, entram direto (+25 pts) e a tabela anual perde uma vaga: o Independiente Rivadavia vai para a pré e o Gimnasia sai (a menos que seja ele o campeão). Boca e Rosario já estão classificados, então o título deles não abre vaga nova. Colômbia: o Atlético Nacional terminou em 1º na reclassificação (95 pts) e já tem vaga garantida. Se outro clube ganhar o Finalización, esse clube entra direto (+25) e o Nacional vai para a Fase 2 no lugar do Santa Fe, ou no lugar do próprio campeão, se for o América ou o Santa Fe. Peru: se o Huancayo eliminar o Universitario, o Huancayo vai à final e entra direto, e o Universitario vira Peru 3 (Fase 2). Brasil: Athletico-PR e Bahia têm 57 pontos, e o Athletico leva vantagem no número de vitórias (16 a 15). O Bahia só termina em 5º se fizer mais pontos que o Athletico na última rodada (Bahia × Atlético-MG e Athletico-PR × São Paulo, em 2/12); nesse caso ele vai direto à fase de grupos e o Athletico vai para a Fase 2 da pré. Se o Grêmio cair, os dois ficam na fase de grupos e nada muda nos potes. Chance estimada de cerca de 1 em 3 (estimativa própria). Chile: definido em 29/11, o U. de Chile é o vice. Em todos os casos os potes são remontados pelos pontos, com a mesma regra dos cenários salvos (pote 1 = campeão da Libertadores + 7 melhores; depois 8, 8 e 4). Bolívia, Uruguai, Venezuela e Paraguai não têm decisão pendente que mude os potes. As vagas do Equador que faltam (Equador 3 e a vaga da Copa Ecuador) saem da aba Equador de "Jogos que faltam".</li></ul></details>
+</section>
+<section id="lib-grupos" data-toc="Sorteio dos grupos">
+  <div class="sh"><div><span class="tag">Simulador</span><h2>Sorteio dos grupos</h2></div>
+    <p>Sorteie os 8 grupos com os potes atuais: um clube de cada pote por grupo e nunca dois clubes do mesmo país, com exceção dos 4 que vêm da pré. O campeão (Palmeiras) abre o Grupo A. Os vencedores da pré vêm do seu "Simulador da pré"; enquanto ele não estiver completo, aparecem como vagas.</p></div>
+  <div class="panel sg" id="sg">
+    <div class="sg-top"><button type="button" class="btn pri" id="sg-draw">Sortear de novo</button><span class="sg-me" id="sg-me"></span></div>
+    <div class="sg-grid" id="sg-grid"></div>
+    <p class="mc-note">Simulação não oficial. O regulamento do sorteio de 2027 ainda não foi publicado; a página usa as regras dos últimos sorteios.</p>
+  </div>
 </section>
 <section id="lib-pre" data-toc="Pré-Libertadores">
 <div class="sh"><div><span class="tag">Fevereiro e março</span><h2>Pré-Libertadores</h2></div>
@@ -952,7 +982,7 @@ function renderPots(){
     return `<div class="pot" data-p="pre${stage}"><div class="pot-h"><h3>${title}</h3><small>${sub}</small></div><ol>${items}</ol></div>`;
   };
   document.getElementById('pre').innerHTML = preCol(2, 'Fase 2', '13 clubes entram aqui') + preCol(1, 'Fase 1', '6 clubes');
-  window.__POTS = pots; window.__PRE = PRE; if (window.meuClube) setTimeout(window.meuClube.refresh, 0); window.__LIB = pots.flat().map(t => t.n).concat(PRE.map(t => t.n)); if (window.preSim) window.preSim.sync(PRE); if (window.sulSim) window.sulSim.refresh();
+  window.__POTS = pots; window.__PRE = PRE; if (window.meuClube) setTimeout(window.meuClube.refresh, 0); if (window.sorteioGrupos) setTimeout(window.sorteioGrupos.refresh, 0); window.__LIB = pots.flat().map(t => t.n).concat(PRE.map(t => t.n)); if (window.preSim) window.preSim.sync(PRE); if (window.sulSim) window.sulSim.refresh();
   const cur = potMapOf(pots), names = new Set([...Object.keys(BASE), ...Object.keys(cur)]);
   const ch = [];
   names.forEach(n => { const a = BASE[n] || 0, b = cur[n] || 0; if (a !== b) ch.push({n, a, b}); });
@@ -1132,7 +1162,7 @@ window.preSim = (() => {
   function fill(){
     for (let j = 0; j < 4; j++) {
       const li = document.getElementById('pslot' + (j + 1)); if (!li) continue;
-      const w = draw && draw[3] && draw[3][j] ? winner(3, j) : null;
+      const w = draw && draw[3] && draw[3][j] ? winner(3, j) : null; (window.__PREWIN = window.__PREWIN || [])[j] = w;
       li.className = w ? 'team' : 'slot';
       li.innerHTML = w ? `${crest(w.n, w.c)}<span class="nm">${esc(label(w))}<i class="st P"></i><small>Vencedor da Fase 3 · jogo ${j + 1} (sua simulação)</small></span><span class="pt">${w.pts == null ? '–' : fmt(w.pts)}</span>` : `<i></i>Vencedor da 3ª fase preliminar ${j + 1}`;
     }
@@ -1934,7 +1964,7 @@ window.sulSim.refresh();
     if (hard.length) html += `<div class="mc-ex"><div><h4 class="mc-h">Grupo mais pesado</h4><p class="mc-note">A combinação possível com mais pontos no ranking, sem dois clubes do mesmo país.</p><div class="row">${hard.map(chip).join('')}</div></div><div><h4 class="mc-h">Grupo mais leve</h4><p class="mc-note">A combinação possível com menos pontos no ranking, sem dois clubes do mesmo país${fromPre ? '' : ' (sem contar os vencedores da pré)'}.</p><div class="row">${easy.map(chip).join('')}</div></div></div>`;
     body.innerHTML = html;
   }
-  sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem(LS, cur); } catch (e) {} render(); });
+  sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem(LS, cur); } catch (e) {} render(); if (window.sorteioGrupos) window.sorteioGrupos.refresh(); });
   document.getElementById('mc-share').addEventListener('click', async e => {
     const b = e.currentTarget, url = location.origin + location.pathname + '?clube=' + encodeURIComponent(cur) + '#libertadores';
     try {
@@ -1942,8 +1972,147 @@ window.sulSim.refresh();
       else { await navigator.clipboard.writeText(url); b.textContent = 'Link copiado!'; setTimeout(() => b.textContent = 'Copiar link deste clube', 1800); }
     } catch (err) {}
   });
-  window.meuClube = {refresh: render};
+  // ---------- imagem para post (1080×1350) ----------
+  const srcOf = (n, c) => {
+    const h = crest(n, c, true);
+    const m = h.match(/src="([^"]+)"/);
+    if (m) return m[1];
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" '));
+  };
+  const loadImg = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+  const mix = (hex, k) => { const n = parseInt((hex || '#333333').slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return `rgb(${Math.round(r * k + 11 * (1 - k))},${Math.round(g * k + 11 * (1 - k))},${Math.round(b * k + 11 * (1 - k))})`; };
+  const POTC = ['#d4a62a', '#8f8f8f', '#7d8a99', '#b88446', '#c9bfa8'];
+  async function makeImage(noSave){
+    const L = clubs(), me = L.find(t => t.n === cur); if (!me) return;
+    try { await Promise.all(['800 90px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 28px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
+    const pots = window.__POTS || [], fromPre = !me.pot;
+    const rows = [1, 2, 3, 4].filter(q => q !== (me.pot || 4)).map(q => ({q, list: (pots[q - 1] || []).map(t => ({n: t.n, c: ccOf(t)})).filter(t => fromPre || t.c !== me.c)}));
+    const imgs = {};
+    await Promise.all([me].concat(...rows.map(r => r.list)).map(async t => { imgs[t.n] = await loadImg(srcOf(t.n, t.c)); }));
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d');
+    const prim = (CLUB[me.n] || CFALL[me.c] || ['#333333'])[0];
+    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mix(prim, .55)); g.addColorStop(.45, mix(prim, .22)); g.addColorStop(1, '#0b0b0b');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // feixes dourados
+    x.save(); x.globalAlpha = .07; x.fillStyle = '#d4a62a';
+    for (let i = -7; i <= 7; i++) { x.beginPath(); x.moveTo(540, 300); x.lineTo(540 + i * 170 - 34, H); x.lineTo(540 + i * 170 + 34, H); x.closePath(); x.fill(); }
+    x.restore();
+    const rg = x.createRadialGradient(540, 330, 20, 540, 330, 300); rg.addColorStop(0, 'rgba(255,255,255,.22)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = rg; x.fillRect(200, 0, 680, 680);
+    const T = (txt, X, Y, font, color, align, ls) => { x.font = font; x.fillStyle = color; x.textAlign = align || 'center'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(txt, X, Y); };
+    T('GUIA CONMEBOL 2027 · LIBERTADORES', 540, 92, '600 28px Inter, sans-serif', '#d4a62a', 'center', '5px');
+    const fit = (im, cx, cy, bw, bh) => { if (!im) return; const r = Math.min(bw / im.width, bh / im.height), w = im.width * r, h = im.height * r; x.drawImage(im, cx - w / 2, cy - h / 2, w, h); };
+    x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 30; x.shadowOffsetY = 14; fit(imgs[me.n], 540, 330, 330, 330); x.restore();
+    // nome
+    let fs = 96; x.font = `800 ${fs}px "Barlow Condensed", sans-serif`;
+    try { x.letterSpacing = '1px'; } catch (e) {}
+    while (x.measureText(me.n.toUpperCase()).width > 960 && fs > 50) { fs -= 4; x.font = `800 ${fs}px "Barlow Condensed", sans-serif`; }
+    T(me.n.toUpperCase(), 540, 600, `800 ${fs}px "Barlow Condensed", sans-serif`, '#f4efe2', 'center', '1px');
+    // selo
+    const badge = me.pot ? 'POTE ' + me.pot : 'PRÉ · FASE ' + me.stage;
+    x.font = '700 50px "Barlow Condensed", sans-serif'; try { x.letterSpacing = '4px'; } catch (e) {}
+    const bw = x.measureText(badge).width + 80;
+    const bg = x.createLinearGradient(0, 632, 0, 712); bg.addColorStop(0, '#f6e2a0'); bg.addColorStop(.5, '#d4a62a'); bg.addColorStop(1, '#9c7414');
+    x.fillStyle = bg; x.beginPath(); x.roundRect(540 - bw / 2, 632, bw, 78, 39); x.fill();
+    T(badge, 540, 689, '700 50px "Barlow Condensed", sans-serif', '#141414', 'center', '4px');
+    // adversários possíveis
+    T(fromPre ? 'SE PASSAR DA PRÉ, PODE CAIR COM' : 'QUEM PODE CAIR NO GRUPO', 540, 790, '700 40px "Barlow Condensed", sans-serif', '#d4a62a', 'center', '3px');
+    rows.forEach((r, i) => {
+      const y = 840 + i * 132;
+      x.fillStyle = 'rgba(255,255,255,.06)'; x.beginPath(); x.roundRect(40, y, 1000, 116, 18); x.fill();
+      x.fillStyle = POTC[r.q - 1]; x.beginPath(); x.roundRect(40, y, 12, 116, [18, 0, 0, 18]); x.fill();
+      T('POTE ' + r.q, 120, y + 70, '700 38px "Barlow Condensed", sans-serif', '#f4efe2', 'center', '1px');
+      const n = r.list.length, extra = r.q === 4 && !fromPre, slots = n + (extra ? 1 : 0), size = Math.min(84, Math.floor(830 / Math.max(slots, 1)) - 10), step = size + 10;
+      r.list.forEach((t, j) => fit(imgs[t.n], 210 + j * step + size / 2, y + 58, size, size));
+      if (extra) T('+4 da pré', 210 + n * step + 10, y + 68, '600 26px Inter, sans-serif', 'rgba(244,239,226,.75)', 'left');
+    });
+    // rodapé
+    const upd = (document.getElementById('last-upd') || {}).getAttribute ? document.getElementById('last-upd').getAttribute('datetime') : '';
+    const dt = upd ? upd.slice(8, 10) + '/' + upd.slice(5, 7) + '/' + upd.slice(0, 4) : '';
+    T('Projeção não oficial' + (dt ? ' · ' + dt : '') + ' · 1921riuler.github.io/guia-conmebol', 40, 1306, '500 22px Inter, sans-serif', 'rgba(244,239,226,.6)', 'left');
+    T('@1921riuler', 1040, 1308, '700 32px Inter, sans-serif', '#f4efe2', 'right');
+    x.fillStyle = '#d4a62a'; x.fillRect(0, H - 6, W, 6);
+    if (noSave) return cv;
+    const slug = norm(me.n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    cv.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], `guia-conmebol-${slug}.png`, {type: 'image/png'});
+      try { if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'Guia Conmebol 2027 · ' + me.n}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, 'image/png');
+    return cv;
+  }
+  document.getElementById('mc-img').addEventListener('click', async e => {
+    const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = 'Gerando…';
+    try { await makeImage(); } finally { b.disabled = false; b.textContent = t; }
+  });
+  window.meuClube = {refresh: render, get: () => cur, image: makeImage};
   render();
+  // ---------- Sorteio dos grupos ----------
+  (function(){
+    const grid = document.getElementById('sg-grid'), meEl = document.getElementById('sg-me');
+    if (!grid) return;
+    const GL = 'ABCDEFGH', PC = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p4)'];
+    let groups = null, sig = '';
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    function pools(){
+      const pots = window.__POTS || []; if (pots.length < 4) return null;
+      const P = pots.map((pot, i) => pot.map(t => ({n: t.n, c: ccOf(t), pot: i + 1, champ: /^Campeão da Libertadores/.test(t.via || '')})));
+      const W = window.__PREWIN || [];
+      for (let j = 0; j < 4; j++) {
+        const w = W[j];
+        P[3].push(w ? {n: w.n === 'A definir' ? 'A definir (' + (COUNTRIES[w.c] || w.c) + ')' : w.n, c: w.c, pot: 4, ex: 1} : {n: 'Vencedor da pré ' + (j + 1), c: '', pot: 4, ex: 1, ph: 1});
+      }
+      return P;
+    }
+    function draw(){
+      const P = pools(); if (!P) return;
+      for (let tries = 0; tries < 50; tries++) {
+        const G = Array.from({length: 8}, () => []);
+        const champ = P[0].find(t => t.champ) || P[0][0];
+        G[0].push(champ); shuffle(P[0].filter(t => t !== champ)).forEach((t, i) => G[i + 1].push(t));
+        let ok = true;
+        for (let q = 1; q < 4 && ok; q++) {
+          const list = shuffle(P[q]);
+          const place = i => {
+            if (i === list.length) return true;
+            const t = list[i];
+            for (const gi of shuffle([0, 1, 2, 3, 4, 5, 6, 7])) {
+              const g = G[gi];
+              if (g.length !== q) continue;
+              if (!t.ex && g.some(o => !o.ex && o.c === t.c)) continue;
+              g.push(t); if (place(i + 1)) return true; g.pop();
+            }
+            return false;
+          };
+          ok = list.length === 8 && place(0);
+        }
+        if (ok) { groups = G; return; }
+      }
+      groups = null;
+    }
+    function show(){
+      if (!groups) { grid.innerHTML = '<p class="mc-note">Não foi possível montar os grupos com os potes atuais.</p>'; meEl.textContent = ''; return; }
+      const me = window.meuClube ? window.meuClube.get() : null;
+      let mine = -1;
+      grid.innerHTML = groups.map((g, gi) => {
+        const has = g.some(t => t.n === me); if (has) mine = gi;
+        return `<div class="sg-g${has ? ' me' : ''}"><h4>Grupo ${GL[gi]}${has ? `<small>${esc(me)}</small>` : ''}</h4><ol>` + g.map((t, k) =>
+          `<li class="${t.ph ? 'ph' : ''}${t.n === me ? ' me' : ''}" style="--d:${(k * 8 + gi) * 0.03}s">${t.ph ? '<span class="crest"></span>' : crest(t.n, t.c)}<span>${esc(t.n)}</span><i style="--c:${PC[t.pot - 1]}">${t.ex ? 'Pré' : 'P' + t.pot}</i></li>`).join('') + '</ol></div>';
+      }).join('');
+      meEl.innerHTML = me ? (mine >= 0 ? `Neste sorteio, o <b>${esc(me)}</b> caiu no <b>Grupo ${GL[mine]}</b>.` : `O <b>${esc(me)}</b> (do "Meu clube") não está nos grupos neste cenário.`) : '';
+    }
+    function refresh(){
+      const P = pools(); if (!P) return;
+      const s = P.map(p => p.map(t => t.n).sort().join(',')).join('|');
+      if (s !== sig || !groups) { sig = s; draw(); }
+      show();
+    }
+    document.getElementById('sg-draw').addEventListener('click', () => { draw(); show(); });
+    window.sorteioGrupos = {refresh, draw: () => { draw(); show(); }};
+    refresh();
+  })();
   if (fromUrl) setTimeout(() => { const el = document.getElementById('lib-meu'); if (el) el.scrollIntoView({block: 'start'}); }, 300);
 })();
 </script>
