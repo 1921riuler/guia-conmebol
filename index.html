@@ -225,6 +225,37 @@ img.crest{object-fit:contain}
 .pj-xi .pl.me b{color:var(--gold-bright)}
 .pj-ed{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
 #mc-proj:empty{display:none}
+/* monte sua libertadores */
+.ms{padding:16px;display:grid;gap:14px}
+.ms-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ms-top .pj-st{font-size:.85rem;color:var(--muted)}
+.ms-g li{padding:0;opacity:1;animation:none;border-bottom:1px solid var(--line)}
+.ms-g li:last-child{border-bottom:0}
+.ms-t{font:inherit;color:inherit;background:none;border:0;text-align:left;box-sizing:border-box;display:flex;align-items:center;gap:9px;width:100%;padding:7px 12px;cursor:pointer;font-size:.9rem;min-height:44px}
+.ms-t:hover{background:var(--gold-soft)}
+.ms-t:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px}
+.ms-t .crest{width:24px;height:27px;flex:none}
+.ms-t span{min-width:0;flex:1}
+.ms-t span small{display:block;color:var(--muted);font-size:.72rem;font-weight:400}
+.ms-t i{font-style:normal;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:6px;visibility:hidden}
+.ms-t.p1 i,.ms-t.p2 i{visibility:visible}
+.ms-t.p1 i{background:var(--gold-bright);color:#0d0d0d}
+.ms-t.p2 i{background:var(--night);color:var(--on-night)}
+.ms-t.p1,.ms-t.p2{font-weight:700}
+.ms-r h4{margin:4px 0 8px;font-family:var(--display);font-size:1.15rem;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ms-r h4 .btn{font-family:var(--body);text-transform:none;font-size:.8rem;min-height:34px;padding:5px 10px}
+.ms-r h4 small{font-family:var(--body);font-size:.78rem;text-transform:none;color:var(--muted);font-weight:500}
+.ms-ties{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ms-tie{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);overflow:hidden}
+.ms-tie .ms-t{border-bottom:1px solid var(--line)}
+.ms-tie .ms-t:last-child{border-bottom:0}
+.ms-tie .ms-t b{font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted)}
+.ms-tie .ms-t.sel{background:var(--night);color:var(--on-night);font-weight:700}
+.ms-tie .ms-t.sel b{color:var(--gold-bright)}
+.ms-tie .ms-t.lose{opacity:.5}
+.ms-tie .ms-t.ph{cursor:default;color:var(--muted);font-style:italic}
+.ms-tie .ms-t.ph:hover{background:none}
+.ms-tie.fin{border:2px solid var(--gold-bright)}
 /* sorteio dos grupos */
 .sg{padding:16px;display:grid;gap:14px}
 .sg-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -660,6 +691,14 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <li><b>Seleção projetada.</b> Para cada vaga do 4-3-3, o jogador com maior nota ajustada por liga (scout) multiplicada pelo número esperado de jogos do clube na competição e pela regularidade dele no elenco. Favorece quem joga muito e vai longe, como costuma ser a seleção da Conmebol.</li>
     <li><b>Atualização.</b> A força dos elencos será atualizada com as contratações da janela; a data da base aparece abaixo da tabela.</li>
   </ul></details>
+</section>
+<section id="lib-monte" data-toc="Monte sua Libertadores">
+  <div class="sh"><div><span class="tag">Simulador</span><h2>Monte sua Libertadores</h2></div>
+    <p>Você decide: escolha o 1º e o 2º de cada grupo e quem passa em cada mata-mata, até o campeão. Ao lado de cada clube aparece a chance que o modelo da projeção dá. Os 4 da pré vêm do seu "Simulador da pré" quando ele estiver completo; senão, o modelo decide quem passa. Suas escolhas ficam salvas neste navegador.</p></div>
+  <div class="panel ms" id="ms">
+    <div class="ms-top"><button type="button" class="btn" id="ms-new">Novo sorteio dos grupos</button><button type="button" class="btn pri" id="ms-auto">O modelo decide o que falta</button><button type="button" class="btn" id="ms-clear">Limpar escolhas</button><span class="pj-st" id="ms-st" aria-live="polite"></span></div>
+    <div id="ms-body"></div>
+  </div>
 </section>
 <section id="lib-pre" data-toc="Pré-Libertadores">
 <div class="sh"><div><span class="tag">Fevereiro e março</span><h2>Pré-Libertadores</h2></div>
@@ -2485,9 +2524,161 @@ window.sulSim.refresh();
     document.getElementById('pj-more').addEventListener('click', () => { showAll = !showAll; show(); });
     document.getElementById('pj-acc').textContent = Math.round(PJ.bt['elo+alt+elenco'][2] * 100) + '%';
     document.getElementById('pj-acc0').textContent = Math.round(PJ.bt['so_mando'][2] * 100) + '%';
-    return {refresh, mine, edition, field, run: runAll, get: () => res, players};
+    const tprob = name => { if (!res) return null; const t = base.find(x => x.n === name); return t ? res.cnt.get(t)[6] / (res.z.n || 1) : null; };
+    return {refresh: () => { refresh(); if (window.monteLib) window.monteLib.sync(); }, mine, edition, field, run: runAll, get: () => res, players,
+            api: {pre, groups, tie, final, playGroup, lbl, P100, gauss, sig: PJ.sig, tprob}};
   })();
   if (window.projLib) window.projLib.refresh();
+
+  // ---------- Monte sua Libertadores (a pessoa decide) ----------
+  window.monteLib = (function(){
+    const box = document.getElementById('ms'); if (!box || !window.projLib) return null;
+    const A = window.projLib.api, LS = 'guia27-monte', GL = 'ABCDEFGH', NS = 3000;
+    const body = document.getElementById('ms-body'), stEl = document.getElementById('ms-st');
+    let st = null, T = null, byN = null, cache = {};
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} };
+    const load = () => { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } };
+    const sigOf = T => T.map(t => t.pot + ':' + t.n).join('|');
+    const shock = list => list.forEach(t => { t.s = t.s0 + A.sig * A.gauss(); });
+    function setup(){ T = window.projLib.field(); if (!T) return false; byN = new Map(T.map(t => [t.n, t])); cache = {}; return true; }
+    function start(){
+      if (!setup()) return;
+      T.forEach(t => { t.ex = 0; });
+      const pw = (window.__PREWIN || []).filter(Boolean).map(w => byN.get(w.n === 'A definir' ? 'A definir (' + (COUNTRIES[w.c] || w.c) + ')' : w.n)).filter(Boolean);
+      let W = pw, from = 'pelo seu "Simulador da pré"';
+      if (pw.length !== 4) { shock(T); W = A.pre(T); from = 'pelo modelo (o simulador da pré ainda está incompleto)'; }
+      const G = A.groups(T, W);
+      if (!G) { body.innerHTML = '<p class="mc-note">Não foi possível montar os grupos com os potes atuais.</p>'; return; }
+      st = {sig: sigOf(T), G: G.map(g => g.map(t => t.n)), ex: W.map(t => t.n), from, pick: {}, r16: null, w: {}};
+      save(); render();
+    }
+    function sync(){
+      const T2 = window.projLib.field(); if (!T2) return;
+      if (st && T && sigOf(T2) === st.sig) return;
+      if (!setup()) return;
+      const old = st || load();
+      if (old && old.sig === sigOf(T) && old.G.flat().every(n => byN.has(n))) { st = old; render(); }
+      else start();
+    }
+    const tm = n => byN.get(n);
+    // chances do modelo
+    function gprob(gi){
+      const k = 'G' + gi; if (cache[k]) return cache[k];
+      const g = st.G[gi].map(tm), c = new Map(g.map(t => [t, [0, 0]]));
+      for (let i = 0; i < NS; i++) { shock(g); const tab = A.playGroup(g); c.get(tab[0].t)[0]++; c.get(tab[0].t)[1]++; c.get(tab[1].t)[1]++; }
+      return cache[k] = new Map(g.map(t => [t.n, c.get(t).map(v => v / NS)]));
+    }
+    function kprob(a, b, fin){
+      const k = a + '|' + b + (fin ? '|F' : ''); if (cache[k] != null) return cache[k];
+      const A0 = tm(a), B0 = tm(b); let w = 0;
+      for (let i = 0; i < NS; i++) { shock([A0, B0]); if ((fin ? A.final(A0, B0) : A.tie(A0, B0)) === A0) w++; }
+      return cache[k] = w / NS;
+    }
+    // chaveamento
+    const done8 = () => st.G.every((_, gi) => (st.pick[gi] || []).filter(Boolean).length === 2);
+    function ensureR16(){
+      if (!done8()) { st.r16 = null; return; }
+      const F = st.G.map((_, gi) => st.pick[gi][0]), S = st.G.map((_, gi) => st.pick[gi][1]);
+      const cur = st.r16 ? st.r16.flat().slice().sort().join('|') : '';
+      if (cur !== F.concat(S).sort().join('|')) { const f = shuffle(F), s2 = shuffle(S); st.r16 = f.map((a, i) => [a, s2[i]]); st.w = {}; }
+    }
+    function rounds(){
+      const R = []; if (!st.r16) return R;
+      const w = k => st.w[k] || null;
+      R.push({k: 'R16', nm: 'Oitavas', ties: st.r16});
+      R.push({k: 'QF', nm: 'Quartas', ties: [0, 1, 2, 3].map(i => [w('R16-' + 2 * i), w('R16-' + (2 * i + 1))])});
+      R.push({k: 'SF', nm: 'Semifinais', ties: [0, 1].map(i => [w('QF-' + 2 * i), w('QF-' + (2 * i + 1))])});
+      R.push({k: 'F', nm: 'Final', ties: [[w('SF-0'), w('SF-1')]]});
+      return R;
+    }
+    function clean(){
+      ensureR16();
+      for (const r of rounds()) r.ties.forEach((t, i) => { const k = r.k + '-' + i; if (st.w[k] && !t.includes(st.w[k])) delete st.w[k]; });
+    }
+    function render(){
+      if (!st) return;
+      clean();
+      const me = window.meuClube ? window.meuClube.get() : null;
+      const grp = st.G.map((g, gi) => {
+        const pr = gprob(gi), pk = st.pick[gi] || [];
+        return `<div class="sg-g ms-g${g.includes(me) ? ' me' : ''}"><h4>Grupo ${GL[gi]}<small>${pk.filter(Boolean).length === 2 ? 'definido' : 'escolha o 1º e o 2º'}</small></h4><ol>` + g.map(n => {
+          const t = tm(n), p = pr.get(n), cls = pk[0] === n ? 'p1' : pk[1] === n ? 'p2' : '';
+          return `<li><button type="button" class="ms-t ${cls}" data-g="${gi}" data-n="${esc(n)}" aria-pressed="${!!cls}">${crest(t.raw || t.n, t.c)}<span>${esc(n)}${st.ex.includes(n) ? ' <small style="display:inline">· pré</small>' : ''}<small>modelo: ${A.P100(p[1])} passa · ${A.P100(p[0])} em 1º</small></span><i>${cls === 'p1' ? '1º' : '2º'}</i></button></li>`;
+        }).join('') + '</ol></div>';
+      }).join('');
+      let html = `<p class="mc-note">Vencedores da pré definidos ${esc(st.from)}.</p><div class="sg-grid">${grp}</div>`;
+      const R = rounds();
+      if (!R.length) html += `<p class="mc-note">Escolha o 1º e o 2º de todos os grupos para abrir o mata-mata.</p>`;
+      R.forEach(r => {
+        const fin = r.k === 'F';
+        html += `<div class="ms-r"><h4>${r.nm}${r.k === 'R16' ? ' <small>sorteio: 1º colocados × 2º colocados</small> <button type="button" class="btn" id="ms-r16">Sortear as oitavas de novo</button>' : fin ? ' <small>jogo único em campo neutro</small>' : ''}</h4><div class="ms-ties">` + r.ties.map((t, i) => {
+          const k = r.k + '-' + i, w = st.w[k];
+          const p = t[0] && t[1] ? kprob(t[0], t[1], fin) : null;
+          const side = (n, j) => {
+            if (!n) return `<div class="ms-t ph"><span>A definir</span></div>`;
+            const x = tm(n), cls = w ? (w === n ? 'sel' : 'lose') : '';
+            return `<button type="button" class="ms-t ${cls}" data-k="${k}" data-n="${esc(n)}" ${p == null ? 'disabled' : ''} aria-pressed="${w === n}">${crest(x.raw || x.n, x.c)}<span>${esc(n)}</span><b>${p == null ? '' : A.P100(j ? 1 - p : p)}</b></button>`;
+          };
+          return `<div class="ms-tie${fin ? ' fin' : ''}">${side(t[0], 0)}${side(t[1], 1)}</div>`;
+        }).join('') + '</div></div>';
+      });
+      const ch = st.w['F-0'];
+      if (ch) {
+        const x = tm(ch), tp = A.tprob(ch);
+        html += `<div class="pj-champ">${crest(x.raw || x.n, x.c)}<span>Seu campeão: <b>${esc(ch)}</b>${tp != null ? `<br><small>Na projeção, antes de tudo começar, ele tinha ${A.P100(tp)} de chance de título.</small>` : ''}</span></div>`;
+      }
+      body.innerHTML = html;
+      const nd = st.G.reduce((s, _, gi) => s + ((st.pick[gi] || []).filter(Boolean).length === 2 ? 1 : 0), 0);
+      stEl.textContent = ch ? 'Campeão definido.' : `${nd}/8 grupos definidos` + (R.length ? ` · ${Object.keys(st.w).length}/15 jogos do mata-mata` : '');
+      save();
+    }
+    // o modelo decide o que falta (sorteio com as chances do modelo)
+    function auto(){
+      st.G.forEach((g, gi) => {
+        const cur = (st.pick[gi] || [null, null]).slice();
+        if (cur[0] && cur[1]) return;
+        const L = g.map(tm); shock(L);
+        const tab = A.playGroup(L).map(r => r.t.n);
+        if (cur[0]) cur[1] = tab.find(n => n !== cur[0]);
+        else if (cur[1]) cur[0] = tab.find(n => n !== cur[1]);
+        else { cur[0] = tab[0]; cur[1] = tab[1]; }
+        st.pick[gi] = cur;
+      });
+      clean();
+      for (let pass = 0; pass < 4; pass++) {
+        for (const r of rounds()) r.ties.forEach((t, i) => {
+          const k = r.k + '-' + i; if (st.w[k] || !t[0] || !t[1]) return;
+          const a = tm(t[0]), b = tm(t[1]); shock([a, b]);
+          st.w[k] = (r.k === 'F' ? A.final(a, b) : A.tie(a, b)).n;
+        });
+      }
+      render();
+    }
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || !st) return;
+      if (b.id === 'ms-new') { start(); return; }
+      if (b.id === 'ms-clear') { st.pick = {}; st.r16 = null; st.w = {}; render(); return; }
+      if (b.id === 'ms-auto') { auto(); return; }
+      if (b.id === 'ms-r16') { st.r16 = null; st.w = {}; render(); return; }
+      if (b.dataset.g != null) {
+        const gi = +b.dataset.g, n = b.dataset.n, pk = (st.pick[gi] || [null, null]).slice();
+        if (pk[0] === n) pk[0] = null; else if (pk[1] === n) pk[1] = null;
+        else if (!pk[0]) pk[0] = n; else pk[1] = n;
+        st.pick[gi] = pk; render();
+        const el = box.querySelector(`.ms-t[data-g="${gi}"][data-n="${CSS.escape(n)}"]`); if (el) el.focus();
+        return;
+      }
+      if (b.dataset.k) {
+        const k = b.dataset.k, n = b.dataset.n;
+        if (st.w[k] === n) delete st.w[k]; else st.w[k] = n;
+        render();
+        const el = box.querySelector(`.ms-t[data-k="${k}"][data-n="${CSS.escape(n)}"]`); if (el) el.focus();
+      }
+    });
+    return {sync, start, auto, get: () => st};
+  })();
+  if (window.monteLib) window.monteLib.sync();
   if (fromUrl) setTimeout(() => { const el = document.getElementById('lib-meu'); if (el) el.scrollIntoView({block: 'start'}); }, 300);
 })();
 </script>
