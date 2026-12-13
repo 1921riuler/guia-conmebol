@@ -2234,7 +2234,7 @@ window.sulSim.refresh();
   const loadImg = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
   const mix = (hex, k) => { const n = parseInt((hex || '#333333').slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return `rgb(${Math.round(r * k + 11 * (1 - k))},${Math.round(g * k + 11 * (1 - k))},${Math.round(b * k + 11 * (1 - k))})`; };
   const POTC = ['#d4a62a', '#8f8f8f', '#7d8a99', '#b88446', '#c9bfa8'];
-  const wmTile = (x, y0, y1) => { x.save(); x.globalAlpha = .06; x.fillStyle = '#ffffff'; x.font = '700 30px Inter, sans-serif'; x.textAlign = 'center'; try { x.letterSpacing = '1px'; } catch (e) {} for (let yy = y0, r = 0; yy < y1; yy += 150, r++) for (let xx = (r % 2) * 180 - 90; xx < 1170; xx += 360) { x.save(); x.translate(xx, yy); x.rotate(-0.42); x.fillText('@1921riuler', 0, 0); x.restore(); } x.restore(); };
+  const wmOne = (x, cx, cy) => { x.save(); x.globalAlpha = .1; x.fillStyle = '#ffffff'; x.font = '800 92px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; try { x.letterSpacing = '4px'; } catch (e) {} x.translate(cx, cy); x.rotate(-0.3); x.fillText('@1921riuler', 0, 0); x.restore(); };
   async function makeImage(noSave){
     const L = clubs(), me = L.find(t => t.n === cur); if (!me) return;
     try { await Promise.all(['800 90px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 28px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
@@ -2280,7 +2280,7 @@ window.sulSim.refresh();
       r.list.forEach((t, j) => fit(imgs[t.n], 210 + j * step + size / 2, y + 58, size, size));
       if (extra) T('+4 da pré', 210 + n * step + 10, y + 68, '600 26px Inter, sans-serif', 'rgba(244,239,226,.75)', 'left');
     });
-    wmTile(x, 140, 1260);
+    wmOne(x, 600, 1030);
     // rodapé
     const upd = (document.getElementById('last-upd') || {}).getAttribute ? document.getElementById('last-upd').getAttribute('datetime') : '';
     const dt = upd ? upd.slice(8, 10) + '/' + upd.slice(5, 7) + '/' + upd.slice(0, 4) : '';
@@ -3184,7 +3184,7 @@ window.sulSim.refresh();
   if (window.claude && typeof window.claude.use === 'function') { Object.values(btns).forEach(b => { if (b) b.hidden = true; }); return; }
   const srcOf = (n, c) => { const h = crest(n, c, true), m = h.match(/src="([^"]+)"/); return m ? m[1] : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" ')); };
   const loadImg = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
-  const wmTile = (x, y0, y1) => { x.save(); x.globalAlpha = .06; x.fillStyle = '#ffffff'; x.font = '700 30px Inter, sans-serif'; x.textAlign = 'center'; try { x.letterSpacing = '1px'; } catch (e) {} for (let yy = y0, r = 0; yy < y1; yy += 150, r++) for (let xx = (r % 2) * 180 - 90; xx < 1170; xx += 360) { x.save(); x.translate(xx, yy); x.rotate(-0.42); x.fillText('@1921riuler', 0, 0); x.restore(); } x.restore(); };
+  const wmOne = (x, cx, cy) => { x.save(); x.globalAlpha = .1; x.fillStyle = '#ffffff'; x.font = '800 92px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; try { x.letterSpacing = '4px'; } catch (e) {} x.translate(cx, cy); x.rotate(-0.3); x.fillText('@1921riuler', 0, 0); x.restore(); };
   async function make(kind){
     const P = kind === 'lib' ? window.projLib : window.sulProj, res = P && P.get(); if (!res) return 'nores';
     const A = window.projLib.api, n = res.z.n || 1, me = window.meuClube ? window.meuClube.get() : null;
@@ -3210,7 +3210,7 @@ window.sulSim.refresh();
       x.fillStyle = col; x.beginPath(); x.roundRect(630, y + 34, Math.max(8, 260 * r.ti / mx), 16, 8); x.fill();
       T(A.P100(r.ti), 1018, y + 58, '800 46px "Barlow Condensed", sans-serif', '#f4efe2', 'right');
     });
-    wmTile(x, 330, 1260);
+    wmOne(x, 540, 770);
     const upd = document.getElementById('last-upd'), dt = upd ? upd.getAttribute('datetime') : '';
     T('Projeção não oficial' + (dt ? ' · ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + '/' + dt.slice(0, 4) : '') + ' · 1921riuler.github.io/guia-conmebol', 40, 1306, '500 22px Inter, sans-serif', 'rgba(244,239,226,.6)', 'left');
     T('@1921riuler', 1040, 1308, '700 32px Inter, sans-serif', '#f4efe2', 'right');
