@@ -171,6 +171,37 @@ img.crest{object-fit:contain}
 .mc-note{font-size:.82rem;color:var(--muted);margin:0}
 .mc-img{background:var(--night);color:var(--on-night);border-color:var(--night)}
 .mc-img:hover{border-color:var(--gold-bright)}
+/* projecao ate a final */
+.pj{padding:16px;display:grid;gap:14px}
+.pj-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pj-top .pj-st{font-size:.85rem;color:var(--muted)}
+.pj-z{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.pj-z div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+.pj-z b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--fg)}
+.pj-z span{font-size:.8rem;color:var(--muted)}
+.pj table td .clubcell .crest{width:22px;height:25px}
+.pj td.pt{color:var(--muted);font-size:.78rem;text-align:center}
+.pj td .bar{display:inline-block;min-width:46px}
+.pj td.ti{font-weight:700}
+.pj tr.me td{background:var(--gold-soft)}
+.pj tr.sep td{padding:2px;border-bottom:0;background:transparent}
+.pj-more{justify-self:start}
+.pj-one{display:grid;gap:12px}
+.pj-one h4{margin:6px 0 0;font-family:var(--display);font-size:1.15rem;text-transform:uppercase}
+.pj-ko{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.pj-ko div{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.85rem;background:var(--surface-2);display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.pj-ko div span{display:flex;align-items:center;gap:7px;min-width:0}
+.pj-ko div .crest{width:18px;height:20px;flex:none}
+.pj-ko div b{font-variant-numeric:tabular-nums}
+.pj-ko div.w0 span:first-of-type,.pj-ko div.w1 span:nth-of-type(2){font-weight:700}
+.pj-ko small{grid-column:1/-1;color:var(--muted);font-size:.72rem}
+.pj-champ{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--night);color:var(--on-night);font-size:1rem}
+.pj-champ .crest{width:34px;height:38px}
+.pj-champ b{color:var(--gold-bright);font-family:var(--display);font-size:1.4rem;text-transform:uppercase}
+.sg-g li em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted)}
+.sg-g li.q{font-weight:650}
+#mc-proj{margin:0 16px 14px;font-size:.9rem}
+#mc-proj:empty{display:none}
 /* sorteio dos grupos */
 .sg{padding:16px;display:grid;gap:14px}
 .sg-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -546,6 +577,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
   <div class="panel mc" id="mc">
     <div class="mc-top"><label class="tog sel"><span>Clube</span><select id="mc-club" aria-label="Escolha o clube"></select></label><button type="button" class="mc-share" id="mc-share">Copiar link deste clube</button><button type="button" class="mc-share mc-img" id="mc-img">Baixar imagem para post</button></div>
     <div id="mc-body"></div>
+    <p class="mc-note" id="mc-proj"></p>
   </div>
 </section>
 <section id="lib-potes" data-toc="Potes do sorteio">
@@ -581,6 +613,26 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <div class="sg-grid" id="sg-grid"></div>
     <p class="mc-note">Simulação não oficial. O regulamento do sorteio de 2027 ainda não foi publicado; a página usa as regras dos últimos sorteios.</p>
   </div>
+</section>
+<section id="lib-proj" data-toc="Projeção até a final">
+  <div class="sh"><div><span class="tag">Projeção</span><h2>Projeção até a final</h2></div>
+    <p>10 mil Libertadores simuladas do começo ao fim: pré, sorteio, grupos, mata-mata e final. A força de cada clube junta o elenco atual (notas do scout do "Monte seu time") e o desempenho em Libertadores e Sul-Americana de 2022 a 2026, com peso para mando de campo e altitude. Cada clube ainda recebe, em cada edição, um sorteio de "fase boa ou ruim": é o que gera as zebras. Segue os potes do cenário escolhido acima.</p></div>
+  <div class="panel pj" id="pj">
+    <div class="pj-top"><button type="button" class="btn pri" id="pj-one-b">Simular uma edição</button><button type="button" class="btn" id="pj-run">Rodar as 10 mil de novo</button><span class="pj-st" id="pj-st" aria-live="polite"></span></div>
+    <div class="pj-z" id="pj-z"></div>
+    <div class="tbl" style="max-height:none"><table id="pj-t"><thead><tr><th class="l">Clube</th><th>Entra</th><th>Grupos</th><th>Oitavas</th><th>Quartas</th><th>Semi</th><th>Final</th><th>Título</th></tr></thead><tbody></tbody></table></div>
+    <button type="button" class="btn pj-more" id="pj-more">Mostrar todos</button>
+    <div class="pj-one" id="pj-one" hidden></div>
+    <p class="mc-note" id="pj-note"></p>
+  </div>
+  <details class="sec-notes"><summary>Como a projeção funciona</summary><ul>
+    <li><b>Força do clube.</b> Soma de duas partes: um Elo calculado com os 1.557 jogos de Libertadores e Sul-Americana de 2022 a 2026 (Sofascore) e a força do elenco atual, a média das notas ajustadas por liga dos jogadores do clube (scout do "Monte seu time"). O peso de cada parte foi estimado nos jogos: em 2026, o elenco pesou um pouco mais que o histórico. Clubes sem elenco no scout (os bolivianos) recebem a força do elenco estimada pelo Elo; vagas "A definir" e estreantes, a média de um estreante do país.</li>
+    <li><b>Placar.</b> Gols de cada lado sorteados por uma distribuição de Poisson, com mando de campo e um bônus para quem joga em casa acima de 2.000 m (La Paz, El Alto, Potosí, Quito, Bogotá, Cusco…). A final é em jogo único, em campo neutro, com prorrogação; empate no agregado ou na prorrogação vai aos pênaltis (50%).</li>
+    <li><b>Zebras.</b> Em cada edição, cada clube recebe um desvio aleatório de força, como se fosse uma fase boa ou ruim (lesões, técnico, calendário). O tamanho desse desvio vem do quanto os clubes fugiram do esperado nas copas de 2022 a 2026. Testado nos mata-matas: com ele, o modelo erra menos do que sem ele.</li>
+    <li><b>Acerto (teste fora da amostra).</b> Nos jogos de 2023 a 2026, cada temporada prevista só com os dados anteriores, o modelo acertou o resultado (vitória, empate ou derrota) em <span id="pj-acc"></span> dos jogos, contra <span id="pj-acc0"></span> de quem aposta sempre no mandante. Nos mata-matas de ida e volta, o favorito do modelo passou em 64% dos confrontos.</li>
+    <li><b>Formato.</b> O de 2026: pré em três fases (bombos pelo ranking, sem clubes do mesmo país na Fase 1 e 2), 8 grupos de 4 com o mesmo sorteio da seção "Sorteio dos grupos", os 2 primeiros às oitavas, oitavas sorteadas entre primeiros e segundos colocados e chaveamento fixo até a final. Critérios de desempate nos grupos: pontos, saldo, gols marcados e sorteio.</li>
+    <li><b>Atualização.</b> A força dos elencos será atualizada com as contratações da janela; a data da base aparece abaixo da tabela.</li>
+  </ul></details>
 </section>
 <section id="lib-pre" data-toc="Pré-Libertadores">
 <div class="sh"><div><span class="tag">Fevereiro e março</span><h2>Pré-Libertadores</h2></div>
@@ -982,7 +1034,7 @@ function renderPots(){
     return `<div class="pot" data-p="pre${stage}"><div class="pot-h"><h3>${title}</h3><small>${sub}</small></div><ol>${items}</ol></div>`;
   };
   document.getElementById('pre').innerHTML = preCol(2, 'Fase 2', '13 clubes entram aqui') + preCol(1, 'Fase 1', '6 clubes');
-  window.__POTS = pots; window.__PRE = PRE; if (window.meuClube) setTimeout(window.meuClube.refresh, 0); if (window.sorteioGrupos) setTimeout(window.sorteioGrupos.refresh, 0); window.__LIB = pots.flat().map(t => t.n).concat(PRE.map(t => t.n)); if (window.preSim) window.preSim.sync(PRE); if (window.sulSim) window.sulSim.refresh();
+  window.__POTS = pots; window.__PRE = PRE; if (window.meuClube) setTimeout(window.meuClube.refresh, 0); if (window.sorteioGrupos) setTimeout(window.sorteioGrupos.refresh, 0); window.__LIB = pots.flat().map(t => t.n).concat(PRE.map(t => t.n)); if (window.preSim) window.preSim.sync(PRE); if (window.sulSim) window.sulSim.refresh(); if (window.projLib) window.projLib.refresh();
   const cur = potMapOf(pots), names = new Set([...Object.keys(BASE), ...Object.keys(cur)]);
   const ch = [];
   names.forEach(n => { const a = BASE[n] || 0, b = cur[n] || 0; if (a !== b) ch.push({n, a, b}); });
@@ -1964,7 +2016,7 @@ window.sulSim.refresh();
     if (hard.length) html += `<div class="mc-ex"><div><h4 class="mc-h">Grupo mais pesado</h4><p class="mc-note">A combinação possível com mais pontos no ranking, sem dois clubes do mesmo país.</p><div class="row">${hard.map(chip).join('')}</div></div><div><h4 class="mc-h">Grupo mais leve</h4><p class="mc-note">A combinação possível com menos pontos no ranking, sem dois clubes do mesmo país${fromPre ? '' : ' (sem contar os vencedores da pré)'}.</p><div class="row">${easy.map(chip).join('')}</div></div></div>`;
     body.innerHTML = html;
   }
-  sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem(LS, cur); } catch (e) {} render(); if (window.sorteioGrupos) window.sorteioGrupos.refresh(); });
+  sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem(LS, cur); } catch (e) {} render(); if (window.sorteioGrupos) window.sorteioGrupos.refresh(); if (window.projLib) window.projLib.mine(); });
   document.getElementById('mc-share').addEventListener('click', async e => {
     const b = e.currentTarget, url = location.origin + location.pathname + '?clube=' + encodeURIComponent(cur) + '#libertadores';
     try {
@@ -2123,6 +2175,216 @@ window.sulSim.refresh();
     window.sorteioGrupos = {refresh, draw: () => { draw(); show(); }};
     refresh();
   })();
+
+  // ---------- Projeção até a final ----------
+  window.projLib = (function(){
+    const PJ = {"mu":-0.0554,"casa":0.3233,"alt":0.1529,"sig":0.2759,"t":{"Palmeiras":[4.2219,0],"Flamengo":[4.2673,0],"Boca Juniors":[3.9515,0],"Peñarol":[3.3194,0],"Fluminense":[3.8437,0],"Independiente del Valle":[3.5768,2500],"Olimpia":[3.4314,0],"Grêmio":[3.5966,0],"Athletico-PR":[3.7109,0],"Bolívar":[3.4269,3640],"Cruzeiro":[3.8441,0],"Colo-Colo":[3.4031,0],"Atlético Nacional":[3.2451,0],"Universitario":[3.0832,0],"Junior":[3.0267,0],"Rosario Central":[3.6952,0],"Alianza Lima":[3.3063,0],"U. de Chile":[3.4756,0],"Argentinos Juniors":[3.4519,0],"Deportivo Táchira":[2.8268,0],"Always Ready":[2.9798,4090],"Platense":[3.3096,0],"Independiente Rivadavia":[3.3907,0],"Racing (URU)":[3.125,0],"Nacional (PAR)":[3.2317,0],"Macará":[3.1959,2580],"Metropolitanos":[2.6141,0],"Belgrano":[3.5182,0],"Bahia":[3.6866,0],"River Plate":[3.9043,0],"Estudiantes":[3.7397,0],"Atlético-MG":[3.6944,0],"Coquimbo Unido":[3.1976,0],"U. Católica (CHI)":[3.16,0],"América de Cali":[3.4656,0],"Santa Fe":[3.1914,2640],"The Strongest":[2.9792,3640],"U. Católica (EQU)":[3.3211,2850],"LDU Quito":[3.4515,2850],"Sportivo Trinidense":[2.939,0],"Recoleta":[2.9453,0],"Sport Huancayo":[2.9208,3250],"Melgar":[3.0797,2335],"Montevideo City Torque":[3.336,0],"Carabobo":[2.9945,0],"Deportivo La Guaira":[2.7381,0],"Gimnasia La Plata":[3.416,0],"Bragantino":[3.6846,0],"São Paulo":[3.7669,0],"Nacional (URU)":[3.2035,0],"Racing":[3.4671,0],"Corinthians":[3.7454,0],"Internacional":[3.5042,0],"Cerro Porteño":[3.2259,0],"Botafogo":[3.6202,0],"Lanús":[3.4789,0],"Libertad":[3.0518,0],"Santos":[3.685,0],"Independiente":[3.4032,0],"Barcelona (EQU)":[3.0107,0],"Vélez Sarsfield":[3.703,0],"Sporting Cristal":[3.0748,0],"San Lorenzo":[3.3788,0],"Fortaleza":[3.4851,0],"Defensa y Justicia":[3.409,0],"Independiente Medellín":[3.1649,0],"Vasco da Gama":[3.6298,0],"Emelec":[3.0474,0],"Deportes Tolima":[3.0435,0],"Guaraní":[3.1206,0],"Talleres":[3.4511,0],"Millonarios":[3.2677,2640],"Palestino":[2.9152,0],"Caracas":[2.5431,0],"Deportivo Cali":[3.1931,0],"Cienciano":[3.0007,3400],"Once Caldas":[3.2203,2150],"Newell's Old Boys":[3.3893,0],"Jorge Wilstermann":[2.7338,2550],"Huracán":[3.3713,0],"Tigre":[3.279,0],"El Nacional":[3.1399,2850],"Cobreloa":[2.9854,0],"Mirassol":[3.6969,0],"Huachipato":[3.0023,0],"Deportivo Pereira":[2.8424,0],"Godoy Cruz":[3.3037,0],"Defensor Sporting Club":[2.957,0],"Audax Italiano":[2.9179,0],"Danubio":[2.9887,0],"O'Higgins":[3.0286,0],"Universidad Central":[2.5952,0],"Puerto Cabello":[2.6899,0],"Liverpool (URU)":[3.0247,0],"Bucaramanga":[3.1582,0],"Unión La Calera":[2.8777,0],"Mushuc Runa":[3.0438,2580],"Oriente Petrolero":[2.5218,0],"Nacional Potosí":[2.9969,3900],"Blooming":[2.6454,0],"Deportivo Cuenca":[2.9632,2550],"Montevideo Wanderers":[3.0406,0],"Sportivo Ameliano":[2.9708,0],"Ñublense":[2.9361,0],"Boston River":[2.9124,0],"Aucas":[3.0163,2850],"Estudiantes de Mérida":[2.7436,0],"San Antonio Bulo Bulo":[2.6551,0],"Cerro Largo":[2.9173,0],"Monagas":[2.5868,0],"Cusco":[2.7966,3400],"Banfield":[3.2221,0],"Patronato":[3.1204,0],"Everton de Viña del Mar":[3.1735,0],"Portuguesa FC (Venezuela)":[2.7547,0],"Juventud de Las Piedras":[3.0367,0],"River Plate (Montevideo)":[2.987,0],"La Equidad":[3.1241,2640],"Deportes Iquique":[2.8744,0],"Independiente Petrolero":[2.4795,2800],"Cobresal":[2.8944,0],"Deportivo Lara":[2.7386,0],"Deportivo Garcilaso":[2.9984,3400],"Vitória":[3.4986,0],"Deportivo Riestra":[2.9475,0],"Chapecoense":[3.3791,0],"Magallanes":[3.0442,0],"Guarani FC":[3.5213,0],"Alianza":[2.8222,0],"Bella Vista":[2.9813,0],"Barracas Central":[3.1959,0],"12 de Octubre":[2.9694,0],"Zamora FC":[2.5357,0],"Trinidense":[2.939,0],"9 de Octubre":[3.11,0],"Tacuary":[2.9367,0],"Rentistas":[2.9813,0],"Universidad de Concepción":[2.8152,0],"Deportivo Binacional":[2.9579,0],"Ayacucho":[2.9111,2760],"Deportivo Galicia":[2.6598,0],"Guabirá":[2.8564,0],"General Caballero":[3.0067,0],"Sport":[3.5213,0],"Ponte Preta":[3.5213,0],"Santiago Wanderers":[2.9854,0],"Rayo Zuliano":[2.2326,0],"Real Tomayapo":[2.7065,1850],"Juan Aurich":[2.838,0],"Progreso":[2.9361,0],"Defensor Lima":[2.838,0],"Sport Boys":[2.949,0],"Olmedo":[3.0113,0],"Coritiba":[3.5331,0],"Mineros de Guayana":[2.6598,0],"Ferro Carril Oeste":[3.2841,0],"Real Potosí":[2.7987,3900],"Deportes Concepción":[3.0704,0],"Paysandu":[3.5213,0],"Royal Pari":[2.8052,0],"Universitario de Sucre":[2.7702,2800],"Club Aurora":[2.8692,2550],"2 de Mayo":[2.9823,0],"Orense":[2.9115,0],"Universitario de Vinto":[2.7987,2550],"Alfonso Ugarte":[2.838,0],"Pepeganga":[2.6598,0],"Quilmes":[3.2841,0],"Plaza Colonia":[3.0413,0],"Chaco Petrolero":[2.7987,0],"Juventude":[3.5213,0],"Paulista":[3.5213,0],"Deportivo Pasto":[2.9408,0],"Sport Boys Warnes":[2.7987,0],"Deportivo Maldonado":[3.1108,0],"Espoli":[3.0113,0],"Trujillanos":[2.6598,0],"Rangers de Talca":[2.9854,0],"LDU Loja":[3.0113,0],"Bangu":[3.5213,0],"Coronel Bolognesi":[2.838,0],"Universitario de La Paz":[2.7987,0],"Carlos A. Mannucci":[2.838,0],"Guayaquil City":[3.1374,0],"Deportivo Municipal":[2.838,0],"Santa Cruz":[3.5213,0],"Independiente FBC":[2.9694,0],"Rampla Juniors":[2.9813,0],"Sport Ancash":[2.838,0],"Comerciantes Unidos":[2.8311,0],"Fuerza Amarilla":[3.0113,0],"El Tanque Sisley":[2.9813,0],"Envigado":[2.9786,0],"Everest Guayaquil":[3.0113,0],"Figueirense":[3.5213,0],"Joinville":[3.5213,0],"Portuguesa":[3.5213,0],"Yaracuyanos":[2.6598,0]},"pad":{"BRA":3.5213,"ARG":3.2841,"URU":2.9813,"PAR":2.9694,"CHI":2.9854,"EQU":3.0113,"PER":2.838,"COL":2.9786,"VEN":2.6598,"BOL":2.7987},"bt":{"so_mando":[1.0561,0.2197,0.473],"mando+altitude":[1.054,0.219,0.473],"elo+altitude":[1.0094,0.2027,0.516],"elo+alt+elenco":[1.0081,0.2022,0.516]},"gerado":"2026-12-13"};
+    const root = document.getElementById('pj'); if (!root) return null;
+    const N = 10000, GL = 'ABCDEFGH', STG = ['Pré', 'Grupos', 'Oitavas', 'Quartas', 'Semi', 'Final', 'Título'];
+    const tb = root.querySelector('#pj-t tbody'), st = document.getElementById('pj-st'), zEl = document.getElementById('pj-z'), oneEl = document.getElementById('pj-one');
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); };
+    const pois = l => { let k = 0, p = 1; const L = Math.exp(-l); do { k++; p *= Math.random(); } while (p > L); return k - 1; };
+    const lbl = t => t.n === 'A definir' ? 'A definir (' + (COUNTRIES[t.c] || t.c) + ')' : t.n;
+    const P100 = x => { const v = x * 100; return v >= 99.95 ? '100%' : v < 0.05 ? (x > 0 ? '<0,1%' : '–') : (v < 10 ? v.toFixed(1) : v.toFixed(0)).replace('.', ',') + '%'; };
+    let base = [], sig = '', res = null, showAll = false, timer = null, runId = 0;
+
+    // clubes do cenário atual: potes + pré
+    function field(){
+      const pots = window.__POTS || [], pre = window.__PRE || [];
+      if (pots.length < 4) return null;
+      const T = [];
+      pots.forEach((pot, i) => pot.forEach(t => T.push({n: t.n, c: ccOf(t), pot: i + 1, pts: t.pts, champ: /^Campeão da Libertadores/.test(t.via || '')})));
+      pre.forEach(t => T.push({n: t.n === 'A definir' ? 'A definir (' + (COUNTRIES[t.c] || t.c) + ')' : t.n, raw: t.n, c: t.c, pot: 0, stage: t.stage, pts: t.pts}));
+      T.forEach(t => { const v = PJ.t[t.raw || t.n]; t.s0 = v ? v[0] : (PJ.pad[t.c] ?? 0.45); t.alt = v ? v[1] : 0; });
+      return T;
+    }
+    // um jogo: h manda (salvo campo neutro); fator k reduz para a prorrogação
+    function game(h, a, neutral, k){
+      const d = h.s - a.s, al = (!neutral && h.alt >= 2000) ? Math.max(0, h.alt - Math.max(a.alt, 500)) / 1000 : 0;
+      const lh = Math.exp(PJ.mu + (neutral ? 0 : PJ.casa) + PJ.alt * al + d / 2) * (k || 1), la = Math.exp(PJ.mu - d / 2 - 0.5 * PJ.alt * al) * (k || 1);
+      return [pois(lh), pois(la)];
+    }
+    // ida e volta; A decide em casa
+    function tie(A, B, log, fase){
+      const [b1, a1] = game(B, A), [a2, b2] = game(A, B), ga = a1 + a2, gb = b1 + b2;
+      const pen = ga === gb, w = ga > gb ? A : gb > ga ? B : (Math.random() < 0.5 ? A : B);
+      if (log) log.push({fase, A, B, s: `${a1}–${b1} · ${a2}–${b2}`, ag: [ga, gb], pen, w});
+      return w;
+    }
+    function final(A, B, log){
+      let [a, b] = game(A, B, true), et = false, pen = false;
+      if (a === b) { et = true; const [x, y] = game(A, B, true, 1 / 3); a += x; b += y; }
+      if (a === b) pen = true;
+      const w = a > b ? A : b > a ? B : (Math.random() < 0.5 ? A : B);
+      if (log) log.push({fase: 'Final', A, B, s: `${a}–${b}${et ? ' (prorr.)' : ''}`, ag: [a, b], pen, w, one: 1});
+      return w;
+    }
+    // pré: bombos pelo ranking, mesmo país evitado nas Fases 1 e 2, chave fixa na Fase 3
+    function pairUp(A, B){
+      let best = null;
+      for (let n = 0; n < 60; n++) {
+        const b = shuffle(B), clash = A.reduce((s, a, i) => s + (a.c && a.c === b[i].c && !/^A definir/.test(a.n) ? 1 : 0), 0);
+        if (!best || clash < best.clash) best = {b, clash};
+        if (!clash) break;
+      }
+      return A.map((a, i) => [a, best.b[i]]);
+    }
+    const byPts = a => a.slice().sort((x, y) => (y.pts ?? -1) - (x.pts ?? -1));
+    function pre(T, log){
+      const s1 = byPts(T.filter(t => t.stage === 1)), s2 = byPts(T.filter(t => t.stage === 2));
+      const h1 = Math.floor(s1.length / 2), w1 = pairUp(s1.slice(0, h1), s1.slice(h1)).map(([a, b]) => tie(a, b, log, 'Pré · Fase 1'));
+      const n2 = s2.length + w1.length, h2 = Math.floor(n2 / 2);
+      const w2 = pairUp(s2.slice(0, h2), s2.slice(h2).concat(w1)).map(([a, b]) => tie(a, b, log, 'Pré · Fase 2'));
+      const out = [];
+      for (let i = 0; i < w2.length / 2; i++) out.push(tie(w2[i], w2[w2.length - 1 - i], log, 'Pré · Fase 3'));
+      w2.forEach(t => t.r = Math.max(t.r, 0));
+      return out;
+    }
+    // sorteio dos grupos: igual ao da seção "Sorteio dos grupos"
+    function groups(T, W){
+      const P = [1, 2, 3, 4].map(p => T.filter(t => t.pot === p));
+      W.forEach(w => { w.ex = 1; P[3].push(w); });
+      for (let tries = 0; tries < 50; tries++) {
+        const G = Array.from({length: 8}, () => []);
+        const champ = P[0].find(t => t.champ) || P[0][0];
+        G[0].push(champ); shuffle(P[0].filter(t => t !== champ)).forEach((t, i) => G[i + 1].push(t));
+        let ok = true;
+        for (let q = 1; q < 4 && ok; q++) {
+          const list = shuffle(P[q]);
+          const place = i => {
+            if (i === list.length) return true;
+            const t = list[i];
+            for (const gi of shuffle([0, 1, 2, 3, 4, 5, 6, 7])) {
+              const g = G[gi];
+              if (g.length !== q) continue;
+              if (!t.ex && g.some(o => !o.ex && o.c === t.c)) continue;
+              g.push(t); if (place(i + 1)) return true; g.pop();
+            }
+            return false;
+          };
+          ok = list.length === 8 && place(0);
+        }
+        if (ok) return G;
+      }
+      return null;
+    }
+    function playGroup(g){
+      const tab = g.map(t => ({t, p: 0, sg: 0, gp: 0, j: 0}));
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+        if (i === j) continue;
+        const [x, y] = game(g[i], g[j]), A = tab[i], B = tab[j];
+        A.gp += x; B.gp += y; A.sg += x - y; B.sg += y - x; A.j++; B.j++;
+        if (x > y) A.p += 3; else if (y > x) B.p += 3; else { A.p++; B.p++; }
+      }
+      tab.forEach(r => r.rnd = Math.random());
+      return tab.sort((a, b) => b.p - a.p || b.sg - a.sg || b.gp - a.gp || a.rnd - b.rnd);
+    }
+    // uma edição inteira; r = fase alcançada (0 pré, 1 grupos, 2 oitavas, 3 quartas, 4 semi, 5 final, 6 título)
+    function edition(T, log){
+      T.forEach(t => { t.s = t.s0 + PJ.sig * gauss(); t.r = 0; t.ex = 0; });
+      const W = pre(T, log), G = groups(T, W);
+      if (!G) return null;
+      G.flat().forEach(t => t.r = 1);
+      const tabs = G.map(playGroup);
+      const first = shuffle(tabs.map(x => x[0].t)), second = shuffle(tabs.map(x => x[1].t));
+      first.concat(second).forEach(t => t.r = 2);
+      let rnd = first.map((a, i) => tie(a, second[i], log, 'Oitavas'));
+      rnd.forEach(t => t.r = 3);
+      const qf = [];
+      for (let i = 0; i < 8; i += 2) qf.push(tie(rnd[i], rnd[i + 1], log, 'Quartas'));
+      qf.forEach(t => t.r = 4);
+      const sf = [tie(qf[0], qf[1], log, 'Semifinal'), tie(qf[2], qf[3], log, 'Semifinal')];
+      sf.forEach(t => t.r = 5);
+      const ch = final(sf[0], sf[1], log); ch.r = 6;
+      return {ch, G, tabs};
+    }
+    function runAll(){
+      const T = field(); if (!T) return;
+      base = T; const id = ++runId;
+      const cnt = new Map(T.map(t => [t, new Array(7).fill(0)]));
+      const z = {pot: [0, 0, 0, 0, 0], bra: 0, preO: 0, n: 0};
+      let done = 0;
+      st.textContent = 'Simulando…';
+      const step = () => {
+        if (id !== runId) return;
+        const lim = Math.min(N, done + 1000);
+        for (; done < lim; done++) {
+          const e = edition(T); if (!e) continue;
+          z.n++;
+          T.forEach(t => { const c = cnt.get(t); for (let k = 0; k <= t.r; k++) c[k]++; });
+          z.pot[e.ch.pot ? e.ch.pot - 1 : 4]++;
+          if (e.ch.c === 'BRA') z.bra++;
+          if (T.some(t => t.pot === 0 && t.r >= 2)) z.preO++;
+        }
+        st.textContent = done < N ? `Simulando… ${Math.round(done / N * 100)}%` : `${z.n.toLocaleString('pt-BR')} edições simuladas.`;
+        if (done < N) { setTimeout(step, 0); return; }
+        res = {cnt, z};
+        show(); mine();
+      };
+      setTimeout(step, 0);
+    }
+    function show(){
+      if (!res) return;
+      const {cnt, z} = res, n = z.n || 1, me = window.meuClube ? window.meuClube.get() : null;
+      const rows = base.map(t => ({t, c: cnt.get(t).map(x => x / n)})).sort((a, b) => b.c[6] - a.c[6] || b.c[5] - a.c[5] || b.c[2] - a.c[2] || b.c[1] - a.c[1]);
+      const top = rows[0];
+      zEl.innerHTML = [
+        [P100(top.c[6]), `chance do favorito, ${esc(lbl(top.t))}`],
+        [P100(z.bra / n), 'de título brasileiro'],
+        [P100((z.pot[2] + z.pot[3] + z.pot[4]) / n), 'de campeão vindo do pote 3, do pote 4 ou da pré'],
+        [P100(z.preO / n), 'de algum clube da pré chegar às oitavas']
+      ].map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('');
+      const lim = showAll ? rows.length : 16;
+      let list = rows.slice(0, lim);
+      const mi = rows.findIndex(r => r.t.n === me);
+      const tr = r => `<tr class="${r.t.n === me ? 'me' : ''}"><td class="l"><div class="clubcell">${crest(r.t.raw || r.t.n, r.t.c)}<b>${esc(lbl(r.t))}</b></div></td><td class="pt">${r.t.pot ? 'Pote ' + r.t.pot : 'Pré · F' + r.t.stage}</td>` +
+        [1, 2, 3, 4, 5].map(k => `<td>${P100(r.c[k])}</td>`).join('') + `<td class="ti">${P100(r.c[6])}</td></tr>`;
+      let html = list.map(tr).join('');
+      if (mi >= lim) html += `<tr class="sep"><td colspan="8"></td></tr>` + tr(rows[mi]);
+      tb.innerHTML = html;
+      document.getElementById('pj-more').textContent = showAll ? 'Mostrar só os 16 primeiros' : `Mostrar todos (${rows.length})`;
+      document.getElementById('pj-note').textContent = `Projeção não oficial. Força dos elencos de ${PJ.gerado.split('-').reverse().join('/')}; muda com os reforços da janela. "Grupos" é a chance de jogar a fase de grupos (para quem começa na pré).`;
+    }
+    // linha no "Meu clube"
+    function mine(){
+      const el = document.getElementById('mc-proj'); if (!el) return;
+      const me = window.meuClube ? window.meuClube.get() : null;
+      if (!res || !me) { el.textContent = ''; return; }
+      const t = base.find(x => x.n === me);
+      if (!t) { el.textContent = ''; return; }
+      const c = res.cnt.get(t).map(x => x / (res.z.n || 1));
+      el.innerHTML = `<b>Projeção:</b> ${t.pot ? '' : `${P100(c[1])} de chegar aos grupos · `}${P100(c[2])} de chegar às oitavas · ${P100(c[4])} à semifinal · ${P100(c[6])} de título. <a href="#lib-proj">Ver a projeção</a>`;
+      if (res) show();
+    }
+    function one(){
+      const T = field(); if (!T) return;
+      const log = [], e = edition(T, log);
+      if (!e) return;
+      const me = window.meuClube ? window.meuClube.get() : null;
+      const koRow = x => { const wa = x.w === x.A; return `<div class="${wa ? 'w0' : 'w1'}"><span>${crest(x.A.raw || x.A.n, x.A.c)}${esc(lbl(x.A))}</span><b>${x.ag[0]}</b><span>${crest(x.B.raw || x.B.n, x.B.c)}${esc(lbl(x.B))}</span><b>${x.ag[1]}</b><small>${x.one ? '' : 'Ida e volta: '}${x.s}${x.pen ? ' · pênaltis: ' + esc(lbl(x.w)) : ''}</small></div>`; };
+      const sec = f => { const L = log.filter(x => x.fase === f); return L.length ? `<h4>${f}</h4><div class="pj-ko">${L.map(koRow).join('')}</div>` : ''; };
+      const grp = e.tabs.map((tab, gi) => `<div class="sg-g${tab.some(r => r.t.n === me) ? ' me' : ''}"><h4>Grupo ${GL[gi]}</h4><ol>` + tab.map((r, k) =>
+        `<li class="${k < 2 ? 'q' : ''}${r.t.n === me ? ' me' : ''}" style="--d:${(k * 8 + gi) * 0.02}s">${crest(r.t.raw || r.t.n, r.t.c)}<span>${esc(lbl(r.t))}</span><em>${r.p} pts · ${r.sg > 0 ? '+' : ''}${r.sg}</em></li>`).join('') + '</ol></div>').join('');
+      oneEl.hidden = false;
+      oneEl.innerHTML = `<div class="pj-champ">${crest(e.ch.raw || e.ch.n, e.ch.c)}<span>Campeão nesta edição simulada: <b>${esc(lbl(e.ch))}</b></span></div>` +
+        sec('Final') + sec('Semifinal') + sec('Quartas') + sec('Oitavas') + `<h4>Fase de grupos</h4><div class="sg-grid">${grp}</div>` + sec('Pré · Fase 3') + sec('Pré · Fase 2') + sec('Pré · Fase 1');
+      oneEl.querySelectorAll('.crest').forEach(s => { if (!s.closest('.pj-champ') && !s.closest('.sg-g')) { s.style.width = '18px'; s.style.height = '20px'; } });
+    }
+    function refresh(){
+      const T = field(); if (!T) return;
+      const s2 = T.map(t => t.pot + ':' + t.n).join('|');
+      if (s2 === sig) return;
+      sig = s2; clearTimeout(timer); timer = setTimeout(runAll, 500);
+    }
+    document.getElementById('pj-run').addEventListener('click', runAll);
+    document.getElementById('pj-one-b').addEventListener('click', one);
+    document.getElementById('pj-more').addEventListener('click', () => { showAll = !showAll; show(); });
+    document.getElementById('pj-acc').textContent = Math.round(PJ.bt['elo+alt+elenco'][2] * 100) + '%';
+    document.getElementById('pj-acc0').textContent = Math.round(PJ.bt['so_mando'][2] * 100) + '%';
+    return {refresh, mine, edition, field, run: runAll, get: () => res};
+  })();
+  if (window.projLib) window.projLib.refresh();
   if (fromUrl) setTimeout(() => { const el = document.getElementById('lib-meu'); if (el) el.scrollIntoView({block: 'start'}); }, 300);
 })();
 </script>
