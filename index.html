@@ -172,14 +172,15 @@ img.crest{object-fit:contain}
 @media (max-width:560px){.mc-hero{grid-template-columns:auto 1fr}.mc-pot{grid-column:1/-1}}
 /* odds */
 .odds{padding:6px 0}
-.odds-row{display:grid;grid-template-columns:minmax(150px,220px) 1fr 64px;align-items:center;gap:12px;padding:7px 16px;border-bottom:1px solid var(--line)}
+.odds-empty{margin:0;padding:12px 16px;color:var(--muted)}
+.odds-row{display:grid;grid-template-columns:minmax(150px,220px) 1fr 150px;align-items:center;gap:12px;padding:7px 16px;border-bottom:1px solid var(--line)}
 .odds-row:last-child{border-bottom:0}
 .odds-row .who{display:flex;align-items:center;gap:10px;min-width:0;font-weight:600;font-size:.9rem}
 .odds-row .who span{min-width:0;overflow-wrap:anywhere}
 .bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--out)}
 .bar i{display:block;height:100%}
 .odds-row .lbl{font-size:.78rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-@media (max-width:560px){.odds-row{grid-template-columns:1fr 56px;}.odds-row .bar{grid-column:1/-1;grid-row:2}}
+@media (max-width:560px){.odds-row{grid-template-columns:1fr auto;}.odds-row .bar{grid-column:1/-1;grid-row:2}}
 /* table */
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
 .toolbar label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
@@ -578,7 +579,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 </section>
 <section id="lib-chances" data-toc="Chances por clube">
   <div class="sh"><div><span class="tag">Probabilidades</span><h2>Onde cada clube entra</h2></div>
-    <p>Chance de cada clube cair em cada pote, partindo só dos resultados oficiais e somando as decisões que ainda faltam, cada uma com uma chance estimada. Não muda com o que você marca. Bege: começa na pré-Libertadores. Cinza: fica fora da Libertadores.</p></div>
+    <p>Só os clubes que ainda podem mudar de pote (ou entrar e sair da Libertadores), com a chance de cada destino. Parte só dos resultados oficiais e soma as decisões que faltam, cada uma com uma chance estimada; não muda com o que você marca. Quem já tem o destino certo não aparece. Bege: pré-Libertadores. Cinza: fora da Libertadores.</p></div>
   <div class="panel odds" id="odds"></div>
   <p class="mc-note" id="odds-note" style="margin-top:8px"></p>
   <div class="legend"><span><i class="st" style="background:var(--p1)"></i>Pote 1</span><span><i class="st" style="background:var(--p2)"></i>Pote 2</span><span><i class="st" style="background:var(--p3)"></i>Pote 3</span><span><i class="st" style="background:var(--p4)"></i>Pote 4</span><span><i class="st" style="background:var(--pre)"></i>Pré-Libertadores</span><span><i class="st" style="background:var(--out)"></i>Fora da Libertadores</span></div>
@@ -996,11 +997,13 @@ window.renderOdds = (function(){
   const cols = ['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--pre)'];
   const longNm = i => i === 0 ? 'Fora da Libertadores' : i === 5 ? 'Pré-Libertadores' : 'Pote ' + i;
   const shortNm = i => i === 0 ? 'Fora' : i === 5 ? 'Pré' : 'P' + i;
-  return () => { document.getElementById('odds').innerHTML = DATA.pots.summary.map(s => {
+  // só os clubes em dúvida: quem já tem destino certo (pote, pré ou fora) não entra
+  return () => { const L = DATA.pots.summary.filter(s => s.w && Math.max(...s.w) < 0.9995);
+  document.getElementById('odds').innerHTML = !L.length ? '<p class="odds-empty">Todos os clubes já têm o destino definido: nenhum pote está em dúvida.</p>' : L.map(s => {
     const w = s.w, r = byName[s.n] || {};
     const segs = [1,2,3,4,5].map(i => w[i] > 1e-9 ? `<i style="width:${w[i] * 100}%;background:${cols[i-1]}" title="${longNm(i)}: ${pct(w[i])}"></i>` : '').join('');
     const best = [0,5,4,3,2,1].reduce((a, i) => w[i] >= w[a] - 1e-6 ? i : a, 0); // empate: mostra o melhor pote
-    const lbl = w[best] > 0.9995 ? (best === 0 ? 'Fora' : best === 5 ? 'Pré' : 'Pote ' + best) : `${shortNm(best)} ${pct(w[best])}`;
+    const lbl = [1,2,3,4,5,0].filter(i => w[i] > 1e-6).sort((a, b) => Math.abs(w[b] - w[a]) < 1e-6 ? 0 : w[b] - w[a]).map(i => `${shortNm(i)} ${pct(w[i])}`).join(' · ');
     return `<div class="odds-row"><div class="who">${crest(s.n, r.c)}<span>${esc(s.n)}</span></div><div class="bar">${segs}</div><div class="lbl">${lbl}</div></div>`;
   }).join(''); };
 })();
