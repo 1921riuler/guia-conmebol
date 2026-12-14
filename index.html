@@ -195,6 +195,10 @@ img.crest{object-fit:contain}
 .pj-ko div b{font-variant-numeric:tabular-nums}
 .pj-ko div.w0 span:first-of-type,.pj-ko div.w1 span:nth-of-type(2){font-weight:700}
 .pj-ko small{grid-column:1/-1;color:var(--muted);font-size:.72rem}
+.pj-ko .an{grid-column:1/-1;font-size:.74rem;line-height:1.4;border-top:1px dashed var(--line);padding-top:5px;margin-top:3px;font-style:normal;display:grid;gap:2px}
+.pj-ko .an i{font-style:normal;color:var(--muted)}
+.pj-mode{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--gold-bright);border-radius:10px;padding:8px 12px;font-size:.85rem;background:var(--surface-2)}
+.pj-mode[hidden]{display:none}
 .pj-champ{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--night);color:var(--on-night);font-size:1rem}
 .pj-champ .crest{width:34px;height:38px}
 .pj-champ b{color:var(--gold-bright);font-family:var(--display);font-size:1.4rem;text-transform:uppercase}
@@ -647,7 +651,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-13T22:09-03:00"><b>domingo, 13/12/2026, às 22h09</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-13T23:13-03:00"><b>domingo, 13/12/2026, às 23h13</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -719,8 +723,8 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <div class="pj-z" id="pj-z"></div>
     <div class="tbl" style="max-height:none"><table id="pj-t"><thead><tr><th class="l">Clube</th><th>Entra</th><th>Grupos</th><th>Oitavas</th><th>Quartas</th><th>Semi</th><th>Final</th><th>Título</th></tr></thead><tbody></tbody></table></div><p class="pj-tip">Toque no clube para ver a chance em cada fase.</p>
     <button type="button" class="btn pj-more" id="pj-more">Mostrar todos</button>
-    <div class="pj-pl"><div><h4>Artilharia</h4><ol id="pj-art"></ol></div><div><h4>Assistências</h4><ol id="pj-gar"></ol></div></div>
-    <div class="pj-xiw"><h4>Seleção projetada<small>4-3-3 · chance de estar na seleção da edição</small></h4><div class="pj-xi" id="pj-xi"></div></div>
+    <div class="pj-mode" id="pj-mode" hidden><span>Artilharia, assistências e seleção <b>da edição simulada acima</b>.</span><button type="button" class="btn" data-back="pj">Ver a projeção das 10 mil edições</button></div><div class="pj-pl"><div><h4 id="pj-art-h">Artilharia</h4><ol id="pj-art"></ol></div><div><h4 id="pj-gar-h">Assistências</h4><ol id="pj-gar"></ol></div></div>
+    <div class="pj-xiw"><h4 id="pj-xi-h">Seleção projetada<small>4-3-3 · chance de estar na seleção da edição</small></h4><div class="pj-xi" id="pj-xi"></div></div>
     <div class="pj-one" id="pj-one" hidden></div>
     <p class="mc-note" id="pj-note"></p>
   </div>
@@ -731,6 +735,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <li><b>Acerto (teste fora da amostra).</b> Nos jogos de 2023 a 2026, cada temporada prevista só com os dados anteriores, o modelo acertou o resultado (vitória, empate ou derrota) em <span id="pj-acc"></span> dos jogos, contra <span id="pj-acc0"></span> de quem aposta sempre no mandante. Nos mata-matas de ida e volta, o favorito do modelo passou em 64% dos confrontos.</li>
     <li><b>Formato.</b> O de 2026: pré em três fases (bombos pelo ranking, sem clubes do mesmo país na Fase 1 e 2), 8 grupos de 4 com o mesmo sorteio da seção "Sorteio dos grupos", os 2 primeiros às oitavas, oitavas sorteadas entre primeiros e segundos colocados e chaveamento fixo até a final. Critérios de desempate nos grupos: pontos, saldo, gols marcados e sorteio.</li>
     <li><b>Artilheiro e garçom.</b> Em cada edição simulada, cada gol do clube vai para um jogador do elenco atual, com chance proporcional a quanto ele marca por 90 minutos e a quanto joga (dados da temporada 2026 na liga dele, puxados para a média da posição quando há poucos minutos). Cerca de 72% dos gols recebem assistência, sorteada do mesmo jeito. Conta da fase de grupos em diante. Pênaltis: cerca de 6% dos gols nas copas de 2026; vão para o cobrador do clube (quem mais bateu em 2026 na liga e nas copas), com chance ajustada pela conversão dele. Gols contra não entram. Clubes bolivianos: estatísticas da liga boliviana 2026 (Sofascore).</li>
+    <li><b>Edição simulada.</b> Ao clicar em "Simular uma edição", a artilharia, as assistências e a seleção passam a mostrar os números daquela edição (gols de verdade de cada jogador e a fase que o clube alcançou); o botão "Ver a projeção das 10 mil edições" volta à média. Em cada confronto do mata-mata aparece o ponto forte e o fraco de cada clube: o setor do time titular (gol, defesa, meio-campo, ataque: quem mais jogou em cada posição, com as notas do scout ajustadas por liga) comparado com o setor do rival que ele enfrenta, como ataque contra defesa.</li>
     <li><b>Seleção projetada.</b> Em cada edição simulada é montada uma seleção 4-3-3 com os titulares (quem joga ao menos metade dos minutos do mais usado do elenco): nota ajustada por liga (scout) mais um bônus pela fase que o time alcançou naquela edição. O bônus foi calibrado para a seleção simulada ter a mesma composição das seleções oficiais da Conmebol (em 2025, 7 do campeão Flamengo, 2 do vice Palmeiras e 2 do semifinalista Racing). A página mostra, por vaga, quem mais vezes entrou e a chance de cada um.</li>
     <li><b>Calibração com 2022-2026.</b> Quem avança joga mais e por isso tende a marcar, dar assistências e entrar na seleção. A concentração dos gols e das assistências nos principais jogadores e o bônus por fase na seleção foram ajustados para bater com as edições reais. Simulado: artilheiro com 9 gols na Libertadores e 9 na Sul-Americana (real: 9,6 e 8,8 de média, contando a pré); garçom com 5 assistências (real: 5); artilheiro de um dos finalistas em cerca de 4 de cada 10 edições (real: 4,5 em 10); seleção com 52% de jogadores do campeão, 21% do vice e 14% dos semifinalistas (2025 real: 7, 2 e 2 de 11). As listas mostram a artilharia e as assistências projetadas: os jogadores em ordem de gols (ou assistências) esperados, com o número típico de cada posição da tabela em uma edição.</li>
     <li><b>Atualização.</b> A força dos elencos será atualizada com as contratações da janela; a data da base aparece abaixo da tabela.</li>
@@ -829,8 +834,8 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <div class="pj-z" id="sp-z"></div>
     <div class="tbl" style="max-height:none"><table id="sp-t"><thead><tr><th class="l">Clube</th><th>Entra</th><th>Joga a Sula</th><th>Oitavas</th><th>Quartas</th><th>Semi</th><th>Final</th><th>Título</th></tr></thead><tbody></tbody></table></div><p class="pj-tip">Toque no clube para ver a chance em cada fase.</p>
     <button type="button" class="btn pj-more" id="sp-more">Mostrar todos</button>
-    <div class="pj-pl"><div><h4>Artilharia</h4><ol id="sp-art"></ol></div><div><h4>Assistências</h4><ol id="sp-gar"></ol></div></div>
-    <div class="pj-xiw"><h4>Seleção projetada<small>4-3-3 · chance de estar na seleção da edição</small></h4><div class="pj-xi" id="sp-xi"></div></div>
+    <div class="pj-mode" id="sp-mode" hidden><span>Artilharia, assistências e seleção <b>da edição simulada acima</b>.</span><button type="button" class="btn" data-back="sp">Ver a projeção das 10 mil edições</button></div><div class="pj-pl"><div><h4 id="sp-art-h">Artilharia</h4><ol id="sp-art"></ol></div><div><h4 id="sp-gar-h">Assistências</h4><ol id="sp-gar"></ol></div></div>
+    <div class="pj-xiw"><h4 id="sp-xi-h">Seleção projetada<small>4-3-3 · chance de estar na seleção da edição</small></h4><div class="pj-xi" id="sp-xi"></div></div>
     <div class="pj-one" id="sp-one" hidden></div>
     <p class="mc-note" id="sp-note"></p>
   </div>
@@ -903,6 +908,8 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 13/12/2026, 23h13 (Colômbia).</b> Ida da final do Finalización: <b>Santa Fe 0×2 Bucaramanga</b> no El Campín, gols de Fabry Castro (67 minutos) e Emerson Batalla (77) (Sofascore). O placar entrou fixo. A volta é na quarta, 16/12, às 18h, em Bucaramanga; nas chances por clube, o Bucaramanga passou a 85% de chance de título (estimativa própria, com 2 gols de vantagem e a volta em casa). Fim dos jogos de domingo.</li>
+    <li><b>Atualização de 13/12/2026, 23h15 (edição simulada e análise dos confrontos).</b> Na Projeção da Libertadores e da Sul-Americana, "Simular uma edição" agora troca a artilharia, as assistências e a seleção pelos números daquela edição; um botão volta à projeção das 10 mil edições. Cada confronto simulado mostra o ponto forte e o fraco de cada clube (gol, defesa, meio-campo e ataque, comparados com o setor do rival) e avisa quando há altitude.</li>
     <li><b>Atualização de 13/12/2026, 22h09 (Colômbia).</b> Ida da final do Finalización: Santa Fe 0×2 Bucaramanga no 2º tempo, no El Campín. Fonte: Sofascore.</li>
     <li><b>Atualização de 13/12/2026, 21h38 (final do Peru).</b> <b>Peru:</b> Alianza Lima 0×1 Universitario na volta, agregado 1×1, e o <b>Alianza Lima campeão peruano nos pênaltis (6×5)</b>, com +50 no ranking; o placar entrou fixo e a final saiu da lista de decisões em aberto. <b>Colômbia:</b> Santa Fe 0×0 Bucaramanga no 2º tempo da ida. Fonte: Sofascore.</li>
     <li><b>Atualização de 13/12/2026, 20h46 (Equador encerrado, Copa Chile e correção da vaga equatoriana).</b> <b>Equador:</b> Macará 0×3 Aucas e U. Católica 1×2 LDU encerraram o hexagonal (Independiente del Valle 87, Macará 70, Aucas 64, LDU 63). <b>Correção:</b> a vaga Equador 4 (Fase 1) da Copa Ecuador é da <b>U. Católica</b>, vice da Copa, e não do 4º do hexagonal: o artigo 53 do regulamento passa a vaga à vice quando o campeão já tem vaga, e a Conmebol confirmou a U. Católica em 6/11 (El Universo). Com isso, o Aucas é o Equador 3 (Fase 2) e a LDU vai à Sul-Americana. <b>Copa Chile:</b> Colo-Colo 1×1 U. de Chile, e a U. de Chile campeã nos pênaltis (3×2); o play-off do Chile 4 segue U. Católica × Everton em 14/12. <b>Peru:</b> Universitario 1×0 no 2º tempo, agregado 1×1. <b>Colômbia:</b> Santa Fe 0×0 Bucaramanga no 1º tempo da ida. Fonte: Sofascore.</li>
@@ -1619,7 +1626,7 @@ window.sulSim.refresh();
   const CLBM = [['América de Cali','Bucaramanga','Encerrado · 8/12'],['Millonarios','Deportivo Cali','Encerrado · 8/12']];
   const COLCODE = {'Atlético Nacional':'NAC','América de Cali':'AME','Millonarios':'MIL','Santa Fe':'SFE','Independiente Medellín':'DIM','Once Caldas':'ONC','Deportivo Cali':'CAL','Bucaramanga':'BUC'};
   // Final do Finalización em ida e volta (Sofascore): ida 13/12 no El Campín (Santa Fe mandante), volta 16/12 em Bucaramanga
-  const CLFFIX = {};
+  const CLFFIX = {a1: 0, b1: 2};
   function colGroup(base, ms, pre){
     const T = base.map(([n, p, gp, gc, j]) => ({n, p, gp, gc, j}));
     const by = Object.fromEntries(T.map(t => [t.n, t]));
@@ -1694,7 +1701,7 @@ window.sulSim.refresh();
     PER: 'Semifinal encerrada: a ida terminou 0×0 em Huancayo e, na volta, em 4/12, o Universitario venceu o Sport Huancayo por 3×1 no Monumental (Alex Valera fez dois gols, de pênalti e antes do intervalo; Sanguinetti descontou; Jairo Concha fechou). O Universitario vai à final contra o Alianza Lima, e o Huancayo é o Peru 3 (Fase 2 da pré). Final: na ida, em 8/12, no Monumental, Universitario 0×1 Alianza Lima, gol de Paolo Guerrero no fim do jogo; Alex Valera, do Universitario, foi expulso (Sofascore, Jornada, América TV e La República). A volta é no domingo, 13/12, às 19h (horário de Brasília), no Alejandro Villanueva, com o Alianza mandante; a volta terminou Alianza Lima 0×1 Universitario, com o agregado em 1×1, e o Alianza Lima foi campeão peruano nos pênaltis (6×5) (Sofascore); os placares são oficiais e não podem ser alterados. Os dois finalistas já estão na fase de grupos; a final vale o título e os +50 pontos no ranking (a página parte do Alianza campeão). Versão simplificada: empate no agregado vai aos pênaltis.',
     VEN: 'Táchira (Clausura) e Carabobo (Apertura) decidiram o título em ida e volta. A ida, em 5/12, com o Táchira mandante, terminou Táchira 0×1 Carabobo (Ezequiel Neira, de cabeça, aos 38 minutos; fonte única, El Nacional). A volta, em 12/12, com o Carabobo mandante, terminou 1×1 (José Agustín Pérez abriu para o Táchira aos 22 minutos e Joshuan Berríos empatou aos 26; Sofascore). O Carabobo é o campeão venezuelano (2×1 no agregado), vai à fase de grupos com +50 pontos de título, e o Táchira, vice, joga a pré. Os placares são oficiais e não podem ser alterados.',
     CHI: 'A última rodada terminou em 6/12 (fonte única: En Cancha; os placares não puderam ser cruzados com uma segunda fonte): U. de Concepción 0×3 U. Católica, Cobresal 1×0 Colo-Colo, U. de Chile 0×1 Unión La Calera e O\'Higgins 2×1 Coquimbo Unido. A tabela abaixo já soma esses jogos. Regra usada: Colo-Colo e U. de Chile são Chile 1 e 2; o Coquimbo Unido (campeão da Copa de la Liga) é o Chile 3; o 3º do campeonato (a U. Católica) joga um jogo único contra o campeão da Copa Chile, e o vencedor é o Chile 4 na Libertadores e o perdedor vai à Sul-Americana. As outras vagas da Sul-Americana são os melhores da tabela fora da Libertadores. Copa Chile: as semifinais terminaram em 10/12, com Colo-Colo 3×0 O\'Higgins (agregado 8×2) e U. de Chile 3×0 Coquimbo (agregado 5×0) (Sofascore). A final, Colo-Colo × U. de Chile, começou às 18h de Brasília de 13/12; terminou 1×1 e a U. de Chile foi campeã nos pênaltis (3×2) (Sofascore); o placar é oficial. Como os dois finalistas já estão na Libertadores, a página passa a vaga do play-off ao melhor da tabela ainda sem vaga, o Everton, em qualquer resultado da final; o Sofascore já lista U. Católica × Everton para segunda, 14/12, às 20h de Brasília.',
-    COL: 'Finalización, cuadrangulares. Grupo A: a rodada 5 terminou em 6/12 (Medellín 2×0 Nacional, gols de Quintero e Simarra; Once Caldas 0×1 Santa Fe, gol de Omar Fernández aos 39 minutos). Medellín tem 9 pontos (SG +1), Santa Fe 8 (+3), Nacional 6 e Once Caldas 4; Rodada 6, em 9/12: Santa Fe 2×0 Medellín, no El Campín, e Atlético Nacional 2×2 Once Caldas (Sofascore). O Santa Fe (11 pontos) é o finalista do Grupo A; Medellín (9), Nacional (7) e Once Caldas (5) estão eliminados. Grupo B: encerrado em 8/12, com América 1×2 Bucaramanga no Pascual Guerrero e Millonarios 2×2 Deportivo Cali no El Campín (Infobae, GolCaracol, Win Sports e Semana). O Bucaramanga (11 pontos) é o finalista do grupo; Millonarios (9), América (6) e Deportivo Cali (4) estão eliminados. A final é Santa Fe × Bucaramanga em ida e volta (Sofascore): ida no domingo, 13/12, às 20h30 de Brasília, no El Campín, com o Santa Fe mandante (às 22h09, o Bucaramanga vencia por 2×0 no 2º tempo), e volta na quarta, 16/12, às 18h, com o Bucaramanga mandante. Empate no agregado vai aos pênaltis. Critérios: pontos, saldo e gols pró. O campeão marca a opção do simulador de potes e ganha +25 pontos. Abaixo, a final da Copa Colombia em ida e volta: ida em 19/12, no Pascual Guerrero (América de Cali mandante), e volta em 22/12, no Palogrande (Once Caldas mandante); o campeão vai à Sul-Americana (se for o América, que já está na pré, a vaga passa ao próximo da reclassificação). Versão simplificada: empate vai aos pênaltis.',
+    COL: 'Finalización, cuadrangulares. Grupo A: a rodada 5 terminou em 6/12 (Medellín 2×0 Nacional, gols de Quintero e Simarra; Once Caldas 0×1 Santa Fe, gol de Omar Fernández aos 39 minutos). Medellín tem 9 pontos (SG +1), Santa Fe 8 (+3), Nacional 6 e Once Caldas 4; Rodada 6, em 9/12: Santa Fe 2×0 Medellín, no El Campín, e Atlético Nacional 2×2 Once Caldas (Sofascore). O Santa Fe (11 pontos) é o finalista do Grupo A; Medellín (9), Nacional (7) e Once Caldas (5) estão eliminados. Grupo B: encerrado em 8/12, com América 1×2 Bucaramanga no Pascual Guerrero e Millonarios 2×2 Deportivo Cali no El Campín (Infobae, GolCaracol, Win Sports e Semana). O Bucaramanga (11 pontos) é o finalista do grupo; Millonarios (9), América (6) e Deportivo Cali (4) estão eliminados. A final é Santa Fe × Bucaramanga em ida e volta (Sofascore): ida no domingo, 13/12, às 20h30 de Brasília, no El Campín, com o Santa Fe mandante (terminou Santa Fe 0×2 Bucaramanga, gols de Fabry Castro aos 67 e de Emerson Batalla aos 77 minutos; placar oficial, Sofascore), e volta na quarta, 16/12, às 18h, com o Bucaramanga mandante. Empate no agregado vai aos pênaltis. Critérios: pontos, saldo e gols pró. O campeão marca a opção do simulador de potes e ganha +25 pontos. Abaixo, a final da Copa Colombia em ida e volta: ida em 19/12, no Pascual Guerrero (América de Cali mandante), e volta em 22/12, no Palogrande (Once Caldas mandante); o campeão vai à Sul-Americana (se for o América, que já está na pré, a vaga passa ao próximo da reclassificação). Versão simplificada: empate vai aos pênaltis.',
     EQU: 'Hexagonal do título da LigaPro, com a tabela do Sofascore depois da 9ª rodada (5 e 6/12: LDU 2×1 Independiente del Valle, Aucas 0×0 U. Católica e Barcelona 2×1 Macará). O Independiente del Valle (86 pontos) é o campeão e o Macará (70) o vice, os dois na fase de grupos. 10ª e última rodada, domingo, 13/12: Independiente del Valle 1×1 Barcelona, Macará 0×3 Aucas e U. Católica 1×2 LDU (Sofascore; placares oficiais). Classificação final: Independiente del Valle 87, Macará 70, Aucas 64, LDU 63, Barcelona 57 e U. Católica 56. Copa Ecuador: a final, em 10/12, terminou 1×1 e o Independiente del Valle foi campeão nos pênaltis (4×3) sobre a U. Católica (Sofascore). Como o campeão da Copa já estava classificado pela LigaPro, a vaga Equador 4 (Fase 1) vai à vice, a U. Católica, pelo artigo 53 do regulamento da Copa Ecuador; a Conmebol confirmou a U. Católica na Libertadores 2027 em 6/11 (El Universo). Assim, o Aucas (3º) é o Equador 3 (Fase 2), e LDU e Barcelona vão à Sul-Americana, junto com Libertad e Guayaquil City, que já têm vaga pelo outro hexagonal. Critérios usados: pontos, saldo e gols pró.',
     BOL: 'Última rodada da Liga boliviana, de 11 a 13/12 (horário de Brasília, Sofascore). Seis dos oito jogos já foram disputados e entram como placares oficiais: The Strongest 1×2 Guabirá, Aurora 2×1 Blooming e Oriente Petrolero 2×1 Real Oruro (11/12); ABB 1×0 Nacional Potosí, GV San José 3×6 Independiente Petrolero e Real Tomayapo 2×1 Universitario de Vinto (12/12). Com eles, as vagas da Sul-Americana estão definidas: Oriente Petrolero (46 pontos, 13 vitórias), Aurora (46, 11), Nacional Potosí (43, 12, saldo +15) e Guabirá (43, 12, saldo −6); a 4ª vaga, do vice da Copa Bolívia, ficou aberta porque o Real Potosí foi à Libertadores, e a página a dá ao 8º (regra a confirmar). Liga encerrada em 13/12: Real Potosí 1×3 Always Ready e San Antonio Bulo Bulo 1×1 Bolívar (Sofascore). O Always Ready, que chegou à rodada atrás do Bolívar pelo número de vitórias, terminou com 70 pontos contra 68 e é o campeão boliviano (+50 no ranking); também tinha ganhado a Copa Bolivia. Os dois já estavam na fase de grupos. The Strongest (3º, Fase 2) e Real Potosí (4º, Fase 1) já estavam definidos. Os placares são oficiais e não podem ser alterados.',
     URU: 'Final encerrada em 6/12. A ida terminou 1×1 no Parque Viera (Bentancourt para o Liverpool, Arezo empatou para o Peñarol) e, na volta, o Peñarol venceu por 1×0 no Campeón del Siglo, gol de Matías Arezo aos 8 minutos. O Peñarol é o campeão uruguaio e soma +50 pontos no ranking; os dois já estavam na fase de grupos. Os placares são oficiais e não podem ser alterados.'
@@ -1949,7 +1956,7 @@ window.sulSim.refresh();
       const ci = o.col;
       h = `<h3 class="jg-h">Finalización · Grupo A</h3><div class="ties">` + CLAM.map(([a, b, d], i) => oneHTML('CLA-' + i, d, a, b, {h: 'Mandante', a: 'Visitante'})).join('') + `</div>` + colTableHTML(ci.A.T, 'Final') +
         `<h3 class="jg-h">Finalización · Grupo B</h3><div class="ties">` + CLBM.map(([a, b, d], i) => oneHTML('CLB-' + i, d, a, b, {h: 'Mandante', a: 'Visitante'})).join('') + `</div>` + colTableHTML(ci.B.T, 'Final') +
-        `<h3 class="jg-h">Final do Finalización · ida e volta</h3><div class="ties">${twoHTML('CLF-0', 'Final do Finalización', ci.wA, ci.wB, ['Ida 13/12', 'Volta 16/12'], CLFFIX, {A: 'Líder do Grupo A · mandante na ida, em andamento: 0×2 no 2º tempo (22h09)', B: 'Líder do Grupo B · mandante na volta, 16/12, 18h'})}</div>` +
+        `<h3 class="jg-h">Final do Finalización · ida e volta</h3><div class="ties">${twoHTML('CLF-0', 'Final do Finalización', ci.wA, ci.wB, ['Ida 13/12 (jogada)', 'Volta 16/12'], CLFFIX, {A: 'Líder do Grupo A · mandante na ida (0×2, jogada)', B: 'Líder do Grupo B · mandante na volta, 16/12, 18h'})}</div>` +
         `<h3 class="jg-h">Copa Colombia · final</h3><div class="ties">${twoHTML('COL-0', 'Final da Copa Colombia', 'Once Caldas', 'América de Cali', ['Ida 19/12', 'Volta 22/12'], null, {A: 'Mandante na volta · Palogrande, 22/12', B: 'Mandante na ida · Pascual Guerrero, 19/12'})}</div>`;
     } else {
       h = `<div class="ties">${twoHTML('URU-0', 'Final do Uruguaio', 'Peñarol', 'Liverpool (URU)', ['Ida 3/12 (jogada)', 'Volta 6/12 (jogada)'], URUFIX, {A: '1º da Tabela Anual · mandante na volta (1×0, jogada)', B: 'Mandante na ida (1×1 na ida)'})}</div>`;
@@ -2004,7 +2011,7 @@ window.sulSim.refresh();
   // Chances por clube: só resultados oficiais + as decisões que faltam, cada uma com chance estimada.
   // Uma decisão some sozinha da conta quando o placar real entra no OFI.
   const OPEN = [
-    {ids: ['CLF-0'], nm: 'Final da Colômbia', opts: [[{'CLF-0': {a1: '1', b1: '0', a2: '0', b2: '0'}}, 0.5, 'Santa Fe'], [{'CLF-0': {a1: '0', b1: '0', a2: '0', b2: '1'}}, 0.5, 'Bucaramanga']]},
+    {ids: ['CLF-0'], nm: 'Final da Colômbia', opts: [[{'CLF-0': {a2: '3', b2: '0'}}, 0.15, 'Santa Fe'], [{'CLF-0': {a2: '0', b2: '0'}}, 0.85, 'Bucaramanga']]},
     {ids: ['PER-1'], nm: 'Final do Peru', opts: [[{'PER-1': {a2: '0', b2: '0'}}, 0.5, 'Alianza Lima'], [{'PER-1': {a2: '2', b2: '0'}}, 0.5, 'Universitario']]},
     {ids: ['BOL-6', 'BOL-7'], nm: 'Título boliviano', opts: [[{'BOL-6': {h: '0', a: '1'}, 'BOL-7': {h: '0', a: '0'}}, 0.8, 'Bolívar'], [{'BOL-6': {h: '1', a: '1'}, 'BOL-7': {h: '0', a: '1'}}, 0.2, 'Always Ready']]},
     {ids: ['CHI-4'], nm: 'Play-off do Chile 4', opts: [[{'CHI-4': {h: '1', a: '0'}}, 0.55, 'U. Católica'], [{'CHI-4': {h: '0', a: '1'}}, 0.45, 'adversário']]}
@@ -2584,6 +2591,62 @@ window.sulSim.refresh();
       for (const i of touched) { if (arr[i] > mx) { mx = arr[i]; who.length = 0; who.push(i); } else if (arr[i] === mx && mx > 0) who.push(i); }
       return {mx, who};
     }
+    // pontos fortes e fracos de um confronto: cada setor do time titular (notas do scout), em desvios da média dos clubes, contra o setor que ele enfrenta
+    const SEC = {GK: 'g', CB: 'd', RB: 'd', LB: 'd', D: 'd', M: 'm', F: 'a'}, SECK = {g: 1, d: 4, m: 3, a: 3};
+    const SECN = {g: 'no gol', d: 'na defesa', m: 'no meio-campo', a: 'no ataque'};
+    function secOf(L){
+      if (!L || !L.length) return null;
+      if (typeof L[L.length - 1][0] === 'number') L = L.slice(0, -1);
+      // titulares prováveis de cada setor: quem mais jogou na posição
+      const by = {g: [], d: [], m: [], a: []};
+      L.forEach(x => { const k = SEC[x[1]]; if (k) by[k].push(x); });
+      const o = {};
+      for (const k in by) { const S = by[k].sort((a, b) => b[5] - a[5]).slice(0, SECK[k]); if (!S.length) return null; S.sort((a, b) => b[2] - a[2]); o[k] = {v: S.reduce((s, x) => s + x[2], 0) / S.length, top: S[0][0]}; }
+      return o;
+    }
+    const SECZ = (() => { const all = Object.values(PL).map(secOf).filter(Boolean), r = {};
+      for (const k of ['g', 'd', 'm', 'a']) { const v = all.map(o => o[k].v), m = v.reduce((s, x) => s + x, 0) / v.length; r[k] = [m, Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length) || 1]; }
+      return r; })();
+    const secT = t => { if (t._sec === undefined) { const o = secOf(PL[t.raw || t.n]); if (o) for (const k in o) o[k].z = (o[k].v - SECZ[k][0]) / SECZ[k][1]; t._sec = o; } return t._sec; };
+    function scout(A, B, neutral){
+      const a = secT(A), b = secT(B);
+      if (!a || !b) return `<em class="an"><i>Sem elenco no scout para comparar os setores${!a && !b ? '' : ' de ' + esc(lbl(a ? B : A))}.</i></em>`;
+      // duelos: o que A tem de um lado contra o que B tem do outro (positivo = vantagem de A)
+      const D = [['a', 'd'], ['m', 'm'], ['d', 'a'], ['g', 'g']].map(([x, y]) => ({x, y, v: a[x].z - b[y].z}));
+      const hi = D.reduce((m, d) => d.v > m.v ? d : m), lo = D.reduce((m, d) => d.v < m.v ? d : m), LIM = 0.35;
+      const nome = (S, k) => k === 'g' ? '' : ` (${esc(S[k].top.split(' ').slice(-1)[0])})`;
+      const side = (T, S, fk, fv, wk, wv) => `<span><b>${esc(lbl(T))}</b>: ` + (fv > LIM ? `forte ${SECN[fk]}${nome(S, fk)}` : 'sem setor que se destaque') + (wv > LIM ? ` · fraco ${SECN[wk]}` : '') + '</span>';
+      let h = side(A, a, hi.x, hi.v, lo.x, -lo.v) + side(B, b, lo.y, -lo.v, hi.y, hi.v);
+      const alt = neutral ? null : [A, B].find(t => t.alt >= 2000);
+      if (alt) h += `<i>Altitude: ${esc(lbl(alt))} manda o jogo a ${alt.alt.toLocaleString('pt-BR')} m.</i>`;
+      if (Math.max(hi.v, -lo.v) <= LIM) h += '<i>Confronto equilibrado setor a setor.</i>';
+      return `<em class="an">${h}</em>`;
+    }
+    // artilharia, assistências e seleção de UMA edição simulada (números reais daquela edição)
+    const FAS = ['', 'Grupos', 'Oitavas', 'Quartas', 'Semi', 'Vice', 'Campeão'];
+    function setMode(ids, ed){
+      const k = ids.art.split('-')[0], m = document.getElementById(k + '-mode'), H = id => document.getElementById(k + id);
+      if (m) m.hidden = !ed;
+      if (H('-art-h')) H('-art-h').innerHTML = 'Artilharia' + (ed ? '<small>nesta edição</small>' : '');
+      if (H('-gar-h')) H('-gar-h').innerHTML = 'Assistências' + (ed ? '<small>nesta edição</small>' : '');
+      if (H('-xi-h')) H('-xi-h').innerHTML = ed ? 'Seleção da edição<small>4-3-3 · fase que o clube alcançou</small>' : 'Seleção projetada<small>4-3-3 · chance de estar na seleção da edição</small>';
+    }
+    function edPlayers(P, gA, aA, touched, teams, rk, ids){
+      const me = window.meuClube ? window.meuClube.get() : null;
+      const li = (i, k, num, unit) => { const {x, t} = P[i]; return `<li class="${t.n === me ? 'me' : ''}"><span class="k">${k + 1}</span>${crest(t.raw || t.n, t.c)}<span>${esc(x[0])}<small>${esc(lbl(t))}</small></span><b>${num}<small>${num === 1 ? unit[0] : unit[1]}</small></b></li>`; };
+      const top = (ss, tt, el, unit) => {
+        const idx = touched.filter(i => ss[i] > 0).sort((a, b) => ss[b] - ss[a] || tt[b] - tt[a]).slice(0, 10);
+        document.getElementById(el).innerHTML = idx.map((i, k) => li(i, k, ss[i], unit)).join('');
+      };
+      top(gA, aA, ids.art, ['gol', 'gols']); top(aA, gA, ids.gar, ['assistência', 'assistências']);
+      const xi = xiOf(teams, rk), by = s => xi.filter(o => o.slot === s).map(o => o.e);
+      const card = (e, pos) => `<div class="pl${e.t.n === me ? ' me' : ''}">${crest(e.t.raw || e.t.n, e.t.c)}<b>${esc(e.x[0])}</b><small>${esc(lbl(e.t))}</small><i>${pos} · ${FAS[rk(e.t)] || ''}</i></div>`;
+      document.getElementById(ids.xi).innerHTML = [
+        by('F').map(e => card(e, 'ATA')), by('M').map(e => card(e, 'MEI')),
+        [...by('LB').map(e => card(e, 'LE')), ...by('CB').map(e => card(e, 'ZAG')), ...by('RB').map(e => card(e, 'LD'))], by('GK').map(e => card(e, 'GOL'))
+      ].map(r => `<div class="ln">${r.join('')}</div>`).join('');
+      setMode(ids, true);
+    }
     function runAll(){
       const T = field(); if (!T) return;
       base = T; const id = ++runId;
@@ -2643,7 +2706,7 @@ window.sulSim.refresh();
       document.getElementById('pj-note').textContent = `Projeção não oficial. Força dos elencos de ${PJ.gerado.split('-').reverse().join('/')}; muda com os reforços da janela. "Grupos" é a chance de jogar a fase de grupos (para quem começa na pré).`;
     }
     function players(R, ids, ej){
-      R = R || res; ids = ids || {art: 'pj-art', gar: 'pj-gar', xi: 'pj-xi'};
+      R = R || res; ids = ids || {art: 'pj-art', gar: 'pj-gar', xi: 'pj-xi'}; setMode(ids, false);
       const {P, sG, sA, oG, oA, tG, tA, z, cnt} = R, n = z.n || 1, me = window.meuClube ? window.meuClube.get() : null;
       // artilharia projetada: jogadores em ordem de gols esperados; a quantidade é a típica de cada posição da tabela
       const li = (i, k, num, unit) => { const {x, t} = P[i]; return `<li class="${t.n === me ? 'me' : ''}"><span class="k">${k + 1}</span>${crest(t.raw || t.n, t.c)}<span>${esc(x[0])}<small>${esc(lbl(t))}</small></span><b>${num}<small>${num === 1 ? unit[0] : unit[1]}</small></b></li>`; };
@@ -2683,7 +2746,7 @@ window.sulSim.refresh();
       const lg = leaders(gA, touched), la = leaders(aA, touched);
       const nm = L => L.who.map(i => `${esc(T.P[i].x[0])} (${esc(lbl(T.P[i].t))})`).join(', ');
       const me = window.meuClube ? window.meuClube.get() : null;
-      const koRow = x => { const wa = x.w === x.A; return `<div class="${wa ? 'w0' : 'w1'}"><span>${crest(x.A.raw || x.A.n, x.A.c)}${esc(lbl(x.A))}</span><b>${x.ag[0]}</b><span>${crest(x.B.raw || x.B.n, x.B.c)}${esc(lbl(x.B))}</span><b>${x.ag[1]}</b><small>${x.one ? '' : 'Ida e volta: '}${x.s}${x.pen ? ' · pênaltis: ' + esc(lbl(x.w)) : ''}</small></div>`; };
+      const koRow = x => { const wa = x.w === x.A; return `<div class="${wa ? 'w0' : 'w1'}"><span>${crest(x.A.raw || x.A.n, x.A.c)}${esc(lbl(x.A))}</span><b>${x.ag[0]}</b><span>${crest(x.B.raw || x.B.n, x.B.c)}${esc(lbl(x.B))}</span><b>${x.ag[1]}</b><small>${x.one ? '' : 'Ida e volta: '}${x.s}${x.pen ? ' · pênaltis: ' + esc(lbl(x.w)) : ''}</small>${scout(x.A, x.B, x.one)}</div>`; };
       const sec = f => { const L = log.filter(x => x.fase === f); return L.length ? `<h4>${f}</h4><div class="pj-ko">${L.map(koRow).join('')}</div>` : ''; };
       const grp = e.tabs.map((tab, gi) => `<div class="sg-g${tab.some(r => r.t.n === me) ? ' me' : ''}"><h4>Grupo ${GL[gi]}</h4><ol>` + tab.map((r, k) =>
         `<li class="${k < 2 ? 'q' : ''}${r.t.n === me ? ' me' : ''}" style="--d:${(k * 8 + gi) * 0.02}s">${crest(r.t.raw || r.t.n, r.t.c)}<span>${esc(lbl(r.t))}</span><em>${r.p} pts · ${r.sg > 0 ? '+' : ''}${r.sg}</em></li>`).join('') + '</ol></div>').join('');
@@ -2692,6 +2755,7 @@ window.sulSim.refresh();
         `<div class="pj-ed">${lg.mx ? `<span><b>Artilheiro:</b> ${nm(lg)}, ${lg.mx} gols</span>` : ''}${la.mx ? `<span><b>Garçom:</b> ${nm(la)}, ${la.mx} assistências</span>` : ''}</div>` +
         sec('Final') + sec('Semifinal') + sec('Quartas') + sec('Oitavas') + `<h4>Fase de grupos</h4><div class="sg-grid">${grp}</div>` + sec('Pré · Fase 3') + sec('Pré · Fase 2') + sec('Pré · Fase 1');
       oneEl.querySelectorAll('.crest').forEach(s => { if (!s.closest('.pj-champ') && !s.closest('.sg-g')) { s.style.width = '18px'; s.style.height = '20px'; } });
+      edPlayers(T.P, gA, aA, touched, T, t => t.r, {art: 'pj-art', gar: 'pj-gar', xi: 'pj-xi'});
     }
     let pend = false; const hid = id => { const el = document.getElementById(id); return el.hidden || el.closest('.view').hidden; };
     document.addEventListener('guia:tab', () => { if (pend && !hid('lib-proj')) { pend = false; refresh(); } });
@@ -2704,12 +2768,13 @@ window.sulSim.refresh();
     }
     document.getElementById('pj-run').addEventListener('click', runAll);
     document.getElementById('pj-one-b').addEventListener('click', one);
+    document.querySelector('[data-back="pj"]').addEventListener('click', () => { if (res) players(); oneEl.hidden = true; });
     document.getElementById('pj-more').addEventListener('click', () => { showAll = !showAll; show(); });
     document.getElementById('pj-acc').textContent = Math.round(PJ.bt['elo+alt+elenco'][2] * 100) + '%';
     document.getElementById('pj-acc0').textContent = Math.round(PJ.bt['so_mando'][2] * 100) + '%';
     const tprob = name => { if (!res) return null; const t = base.find(x => x.n === name); return t ? res.cnt.get(t)[6] / (res.z.n || 1) : null; };
     return {refresh: () => { refresh(); if (window.monteLib) window.monteLib.sync(); if (window.sulProj) window.sulProj.refresh(); if (window.monteSul) window.monteSul.sync(); }, mine, edition, field, run: runAll, get: () => res, players,
-            api: {pre, groups, tie, final, playGroup, lbl, P100, gauss, sig: PJ.sig, tprob, prep, scorers, leaders, players, shuffle, byPts, setCnt: v => { CNT = v; }, gerado: PJ.gerado, xiOf, PJ}};
+            api: {pre, groups, tie, final, playGroup, lbl, P100, gauss, sig: PJ.sig, tprob, prep, scorers, leaders, players, edPlayers, scout, shuffle, byPts, setCnt: v => { CNT = v; }, gerado: PJ.gerado, xiOf, PJ}};
   })();
   if (window.projLib) window.projLib.refresh();
 
@@ -2978,7 +3043,7 @@ window.sulSim.refresh();
       const lg = A.leaders(gA, touched), la = A.leaders(aA, touched);
       const nm = L => L.who.map(i => `${esc(T.Pall[i].x[0])} (${esc(A.lbl(T.Pall[i].t))})`).join(', ');
       const me = window.meuClube ? window.meuClube.get() : null;
-      const koRow = x => `<div class="${x.w === x.A ? 'w0' : 'w1'}"><span>${crest(x.A.raw || x.A.n, x.A.c)}${esc(A.lbl(x.A))}</span><b>${x.ag[0]}</b><span>${crest(x.B.raw || x.B.n, x.B.c)}${esc(A.lbl(x.B))}</span><b>${x.ag[1]}</b><small>${x.one ? '' : 'Ida e volta: '}${x.s}${x.pen ? ' · pênaltis: ' + esc(A.lbl(x.w)) : ''}</small></div>`;
+      const koRow = x => `<div class="${x.w === x.A ? 'w0' : 'w1'}"><span>${crest(x.A.raw || x.A.n, x.A.c)}${esc(A.lbl(x.A))}</span><b>${x.ag[0]}</b><span>${crest(x.B.raw || x.B.n, x.B.c)}${esc(A.lbl(x.B))}</span><b>${x.ag[1]}</b><small>${x.one ? '' : 'Ida e volta: '}${x.s}${x.pen ? ' · pênaltis: ' + esc(A.lbl(x.w)) : ''}</small>${A.scout(x.A, x.B, x.one)}</div>`;
       const sec = (f, t) => { const L = log.filter(x => x.fase === f); return L.length ? `<h4>${t || f}</h4><div class="pj-ko">${L.map(koRow).join('')}</div>` : ''; };
       const grp = e.tabs.map((tab, gi) => `<div class="sg-g${tab.some(r => r.t.n === me) ? ' me' : ''}"><h4>Grupo ${GL[gi]}</h4><ol>` + tab.map((r, k) =>
         `<li class="${k < 2 ? 'q' : ''}${r.t.n === me ? ' me' : ''}">${crest(r.t.raw || r.t.n, r.t.c)}<span>${esc(A.lbl(r.t))}${r.t.ex ? ' <small>· Lib.</small>' : ''}</span><em>${r.p} pts · ${r.sg > 0 ? '+' : ''}${r.sg}</em></li>`).join('') + '</ol></div>').join('');
@@ -2987,6 +3052,7 @@ window.sulSim.refresh();
         `<div class="pj-ed">${lg.mx ? `<span><b>Artilheiro:</b> ${nm(lg)}, ${lg.mx} gols</span>` : ''}${la.mx ? `<span><b>Garçom:</b> ${nm(la)}, ${la.mx} assistências</span>` : ''}</div>` +
         sec('Final') + sec('Semifinal') + sec('Quartas') + sec('Oitavas') + sec('Play-offs', 'Play-offs (2º da Sula × 3º da Libertadores)') + `<h4>Fase de grupos</h4><div class="sg-grid">${grp}</div>` + sec('Fase 1');
       oneEl.querySelectorAll('.crest').forEach(c => { if (!c.closest('.pj-champ') && !c.closest('.sg-g')) { c.style.width = '18px'; c.style.height = '20px'; } });
+      A.edPlayers(T.Pall, gA, aA, touched, e.part, t => t.sr, {art: 'sp-art', gar: 'sp-gar', xi: 'sp-xi'});
     }
     let pend = false; const hid = id => { const el = document.getElementById(id); return el.hidden || el.closest('.view').hidden; };
     document.addEventListener('guia:tab', () => { if (pend && !hid('sul-proj')) { pend = false; refresh(); } });
@@ -2999,6 +3065,7 @@ window.sulSim.refresh();
     }
     document.getElementById('sp-run').addEventListener('click', runAll);
     document.getElementById('sp-one-b').addEventListener('click', one);
+    document.querySelector('[data-back="sp"]').addEventListener('click', () => { if (res) show(); oneEl.hidden = true; });
     document.getElementById('sp-more').addEventListener('click', () => { showAll = !showAll; show(); });
     const tprob = name => { if (!res) return null; for (const [t, c] of res.cnt) if (t.n === name) return c[6] / (res.z.n || 1); return null; };
     return {refresh, field, edition, run: runAll, get: () => res, tprob, show};
