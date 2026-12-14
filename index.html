@@ -690,7 +690,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     </div>
     <div class="sim-row">
       <label class="tog sel"><span>Campeão do Clausura argentino</span><select id="s-arg"><option value="base">Rosario Central (já classificado)</option><option value="RIV">River Plate (campeão em 12/12)</option></select></label>
-      <label class="tog sel"><span>Campeão do Finalización colombiano</span><select id="s-col"><option value="TBD">A definir (final Santa Fe × Bucaramanga)</option><option value="SFE">Santa Fe (finalista do Grupo A)</option><option value="BUC">Bucaramanga (finalista do Grupo B)</option></select></label>
+      <label class="tog sel"><span>Campeão do Finalización colombiano</span><select id="s-col"><option value="TBD">A definir (Bucaramanga venceu a ida por 2×0; volta em 16/12)</option><option value="SFE">Santa Fe (finalista do Grupo A)</option><option value="BUC">Bucaramanga (finalista do Grupo B)</option></select></label>
     </div>
     <div class="sim-row">
       <label class="tog" hidden><input type="checkbox" id="t-gr"> Grêmio rebaixado no Brasileirão <small data-p="gr"></small></label>
@@ -908,6 +908,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 13/12/2026, 23h20 (Colômbia).</b> Enquanto a final do Finalización não termina, a vaga do campeão colombiano nos potes, no sorteio e na projeção passa a ser do <b>Bucaramanga</b>, que venceu a ida por 2×0 em Bogotá e é o favorito para a volta (16/12, em Bucaramanga). O Santa Fe vai para a Sul-Americana pela reclassificação. Até aqui o Santa Fe ocupava a vaga só por ter sido o primeiro finalista definido. Para ver o cenário do Santa Fe campeão, use a opção "Campeão do Finalización".</li>
     <li><b>Atualização de 13/12/2026, 23h13 (Colômbia).</b> Ida da final do Finalización: <b>Santa Fe 0×2 Bucaramanga</b> no El Campín, gols de Fabry Castro (67 minutos) e Emerson Batalla (77) (Sofascore). O placar entrou fixo. A volta é na quarta, 16/12, às 18h, em Bucaramanga; nas chances por clube, o Bucaramanga passou a 85% de chance de título (estimativa própria, com 2 gols de vantagem e a volta em casa). Fim dos jogos de domingo.</li>
     <li><b>Atualização de 13/12/2026, 23h15 (edição simulada e análise dos confrontos).</b> Na Projeção da Libertadores e da Sul-Americana, "Simular uma edição" agora troca a artilharia, as assistências e a seleção pelos números daquela edição; um botão volta à projeção das 10 mil edições. Cada confronto simulado mostra o ponto forte e o fraco de cada clube (gol, defesa, meio-campo e ataque, comparados com o setor do rival) e avisa quando há altitude.</li>
     <li><b>Atualização de 13/12/2026, 22h09 (Colômbia).</b> Ida da final do Finalización: Santa Fe 0×2 Bucaramanga no 2º tempo, no El Campín. Fonte: Sofascore.</li>
@@ -1018,9 +1019,9 @@ Object.values(DATA.pots.pre).forEach(P => {
 // Paraguai (29/11): Libertad 3×1 2 de Mayo garante o Paraguai 3 (Fase 2); Nacional já tinha garantido o Paraguai 2 em 23/11
 Object.values(DATA.pots.scen).forEach(p => p.flat().forEach(t => { if (t.n === 'Nacional (PAR)') Object.assign(t, {st: 'C', via: 'Paraguai 2: 2º da tabela acumulada (garantido em 23/11)'}); }));
 Object.values(DATA.pots.pre).forEach(P => { const tr = P.find(t => t.n === 'Sportivo Trinidense'); if (tr) Object.assign(tr, {n: 'Libertad', id: byName['Libertad'].id, pts: byName['Libertad'].b, st: 'C', via: 'Paraguai 3: 3º da tabela acumulada (garantido em 29/11)'}); });
-// Colômbia (6/12): Nacional fora da disputa do Finalización; entra pela tabela agregada (1º, pré) e o Santa Fe, finalista (9/12), ocupa a vaga do campeão até o título ser decidido
+// Colômbia (6/12): Nacional fora da disputa do Finalización; entra pela tabela agregada (1º, pré). A vaga do campeão fica com o favorito da final até o título ser decidido: Bucaramanga desde 13/12 (venceu a ida por 2×0 no El Campín)
 Object.values(DATA.pots.scen).forEach(pots => pots.forEach(pot => pot.forEach(t => {
-  if (t.n === 'Atlético Nacional') Object.assign(t, {n: 'Santa Fe', id: byName['Santa Fe'].id, c: 'COL', st: 'P', via: 'Finalista do Finalización (final com o Bucaramanga, título a definir)', pts: byName['Santa Fe'].b});
+  if (t.n === 'Atlético Nacional') Object.assign(t, {n: 'Bucaramanga', id: byName['Bucaramanga'].id, c: 'COL', st: 'P', via: 'Favorito ao Finalización (venceu a ida por 2×0 fora; volta em 16/12)', pts: byName['Bucaramanga'].b});
   if (t.n === 'Universitario') Object.assign(t, {st: 'C', via: 'Finalista do Peruano (final com o Alianza, 8 e 13/12)'});
   if (t.n === 'Alianza Lima') Object.assign(t, {st: 'C', via: 'Finalista do Peruano (final com o Universitario, 8 e 13/12)'});
   if (t.n === 'Liverpool (URU)') Object.assign(t, {st: 'C', via: 'Vice uruguaio (perdeu a final para o Peñarol)'});
@@ -1128,7 +1129,7 @@ function buildScenario(k){
   }
   if (state.col !== 'TBD') {
     const n = COLB[state.col];
-    drop('Santa Fe');
+    drop('Bucaramanga');
     if (n === 'América de Cali') swapPre('América de Cali', {c: 'COL', n: 'Santa Fe', st: 'P', via: '3º da tabela agregada', pts: byName['Santa Fe'].b});
     all.push(mkT(n, 'Campeão do Finalización (hipótese)', 25));
   }
