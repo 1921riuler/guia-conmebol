@@ -199,6 +199,10 @@ img.crest{object-fit:contain}
 .pj-ko .an i{font-style:normal;color:var(--muted)}
 .pj-mode{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--gold-bright);border-radius:10px;padding:8px 12px;font-size:.85rem;background:var(--surface-2)}
 .pj-mode[hidden]{display:none}
+.pj-edh{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:10px 12px;display:grid;gap:8px}
+.pj-edh p{margin:0;font-size:.86rem;line-height:1.45}
+.pj-edimg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pj-edimg small{color:var(--muted);font-size:.74rem}
 .pj-champ{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--night);color:var(--on-night);font-size:1rem}
 .pj-champ .crest{width:34px;height:38px}
 .pj-champ b{color:var(--gold-bright);font-family:var(--display);font-size:1.4rem;text-transform:uppercase}
@@ -651,7 +655,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-13T23:13-03:00"><b>domingo, 13/12/2026, às 23h13</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-13T23:56-03:00"><b>domingo, 13/12/2026, às 23h56</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -735,7 +739,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <li><b>Acerto (teste fora da amostra).</b> Nos jogos de 2023 a 2026, cada temporada prevista só com os dados anteriores, o modelo acertou o resultado (vitória, empate ou derrota) em <span id="pj-acc"></span> dos jogos, contra <span id="pj-acc0"></span> de quem aposta sempre no mandante. Nos mata-matas de ida e volta, o favorito do modelo passou em 64% dos confrontos.</li>
     <li><b>Formato.</b> O de 2026: pré em três fases (bombos pelo ranking, sem clubes do mesmo país na Fase 1 e 2), 8 grupos de 4 com o mesmo sorteio da seção "Sorteio dos grupos", os 2 primeiros às oitavas, oitavas sorteadas entre primeiros e segundos colocados e chaveamento fixo até a final. Critérios de desempate nos grupos: pontos, saldo, gols marcados e sorteio.</li>
     <li><b>Artilheiro e garçom.</b> Em cada edição simulada, cada gol do clube vai para um jogador do elenco atual, com chance proporcional a quanto ele marca por 90 minutos e a quanto joga (dados da temporada 2026 na liga dele, puxados para a média da posição quando há poucos minutos). Cerca de 72% dos gols recebem assistência, sorteada do mesmo jeito. Conta da fase de grupos em diante. Pênaltis: cerca de 6% dos gols nas copas de 2026; vão para o cobrador do clube (quem mais bateu em 2026 na liga e nas copas), com chance ajustada pela conversão dele. Gols contra não entram. Clubes bolivianos: estatísticas da liga boliviana 2026 (Sofascore).</li>
-    <li><b>Edição simulada.</b> Ao clicar em "Simular uma edição", a artilharia, as assistências e a seleção passam a mostrar os números daquela edição (gols de verdade de cada jogador e a fase que o clube alcançou); o botão "Ver a projeção das 10 mil edições" volta à média. Em cada confronto do mata-mata aparece o ponto forte e o fraco de cada clube: o setor do time titular (gol, defesa, meio-campo, ataque: quem mais jogou em cada posição, com as notas do scout ajustadas por liga) comparado com o setor do rival que ele enfrenta, como ataque contra defesa.</li>
+    <li><b>Edição simulada.</b> A Libertadores e a Sul-Americana são simuladas juntas: o botão de qualquer uma das duas sorteia a mesma edição para as duas copas, e os terceiros colocados dos grupos da Libertadores seguem na Sul-Americana daquela edição. Assim os dois resultados nunca se contradizem. "Rodar as 10 mil de novo" também refaz as duas projeções. Na edição sorteada há botões para baixar a imagem do campeão (campanha, artilheiro, garçom e seleção) e a da Recopa 2028, que junta o campeão da Libertadores e o da Sul-Americana. Ao clicar em "Simular uma edição", a artilharia, as assistências e a seleção passam a mostrar os números daquela edição (gols de verdade de cada jogador e a fase que o clube alcançou); o botão "Ver a projeção das 10 mil edições" volta à média. Em cada confronto do mata-mata aparece o ponto forte e o fraco de cada clube: o setor do time titular (gol, defesa, meio-campo, ataque: quem mais jogou em cada posição, com as notas do scout ajustadas por liga) comparado com o setor do rival que ele enfrenta, como ataque contra defesa.</li>
     <li><b>Seleção projetada.</b> Em cada edição simulada é montada uma seleção 4-3-3 com os titulares (quem joga ao menos metade dos minutos do mais usado do elenco): nota ajustada por liga (scout) mais um bônus pela fase que o time alcançou naquela edição. O bônus foi calibrado para a seleção simulada ter a mesma composição das seleções oficiais da Conmebol (em 2025, 7 do campeão Flamengo, 2 do vice Palmeiras e 2 do semifinalista Racing). A página mostra, por vaga, quem mais vezes entrou e a chance de cada um.</li>
     <li><b>Calibração com 2022-2026.</b> Quem avança joga mais e por isso tende a marcar, dar assistências e entrar na seleção. A concentração dos gols e das assistências nos principais jogadores e o bônus por fase na seleção foram ajustados para bater com as edições reais. Simulado: artilheiro com 9 gols na Libertadores e 9 na Sul-Americana (real: 9,6 e 8,8 de média, contando a pré); garçom com 5 assistências (real: 5); artilheiro de um dos finalistas em cerca de 4 de cada 10 edições (real: 4,5 em 10); seleção com 52% de jogadores do campeão, 21% do vice e 14% dos semifinalistas (2025 real: 7, 2 e 2 de 11). As listas mostram a artilharia e as assistências projetadas: os jogadores em ordem de gols (ou assistências) esperados, com o número típico de cada posição da tabela em uma edição.</li>
     <li><b>Atualização.</b> A força dos elencos será atualizada com as contratações da janela; a data da base aparece abaixo da tabela.</li>
@@ -908,6 +912,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 13/12/2026, 23h56 (Libertadores e Sul-Americana simuladas juntas + imagens).</b> "Simular uma edição" agora sorteia a mesma edição para as duas copas: os 3º colocados dos grupos da Libertadores seguem na Sul-Americana daquela edição, então os resultados não se contradizem. "Rodar as 10 mil de novo" refaz as duas projeções. Na edição sorteada há dois botões novos: a imagem do campeão (campanha, artilheiro, garçom e seleção da edição) e a imagem da Recopa 2028 (campeão da Libertadores × campeão da Sul-Americana).</li>
     <li><b>Atualização de 13/12/2026, 23h20 (Colômbia).</b> Enquanto a final do Finalización não termina, a vaga do campeão colombiano nos potes, no sorteio e na projeção passa a ser do <b>Bucaramanga</b>, que venceu a ida por 2×0 em Bogotá e é o favorito para a volta (16/12, em Bucaramanga). O Santa Fe vai para a Sul-Americana pela reclassificação. Até aqui o Santa Fe ocupava a vaga só por ter sido o primeiro finalista definido. Para ver o cenário do Santa Fe campeão, use a opção "Campeão do Finalización".</li>
     <li><b>Atualização de 13/12/2026, 23h13 (Colômbia).</b> Ida da final do Finalización: <b>Santa Fe 0×2 Bucaramanga</b> no El Campín, gols de Fabry Castro (67 minutos) e Emerson Batalla (77) (Sofascore). O placar entrou fixo. A volta é na quarta, 16/12, às 18h, em Bucaramanga; nas chances por clube, o Bucaramanga passou a 85% de chance de título (estimativa própria, com 2 gols de vantagem e a volta em casa). Fim dos jogos de domingo.</li>
     <li><b>Atualização de 13/12/2026, 23h15 (edição simulada e análise dos confrontos).</b> Na Projeção da Libertadores e da Sul-Americana, "Simular uma edição" agora troca a artilharia, as assistências e a seleção pelos números daquela edição; um botão volta à projeção das 10 mil edições. Cada confronto simulado mostra o ponto forte e o fraco de cada clube (gol, defesa, meio-campo e ataque, comparados com o setor do rival) e avisa quando há altitude.</li>
@@ -2647,6 +2652,7 @@ window.sulSim.refresh();
         [...by('LB').map(e => card(e, 'LE')), ...by('CB').map(e => card(e, 'ZAG')), ...by('RB').map(e => card(e, 'LD'))], by('GK').map(e => card(e, 'GOL'))
       ].map(r => `<div class="ln">${r.join('')}</div>`).join('');
       setMode(ids, true);
+      return xi;
     }
     function runAll(){
       const T = field(); if (!T) return;
@@ -2738,12 +2744,23 @@ window.sulSim.refresh();
       el.innerHTML = `<b>Projeção:</b> ${t.pot ? '' : `${P100(c[1])} de chegar aos grupos · `}${P100(c[2])} de chegar às oitavas · ${P100(c[4])} à semifinal · ${P100(c[6])} de título. <a href="#lib-proj">Ver a projeção</a>`;
       if (res) show();
     }
+    // cabeçalho da edição simulada: explica a proposta e oferece as imagens
+    const edHead = (k, joint) => {
+      const other = k === 'lib' ? '<a href="#sul-proj">Sul-Americana</a>' : '<a href="#lib-proj">Libertadores</a>';
+      const img = (window.claude && typeof window.claude.use === 'function') ? '' :
+        `<div class="pj-edimg"><button type="button" class="btn" data-edimg="${k}">Baixar imagem do campeão</button>${joint ? '<button type="button" class="btn" data-edimg="recopa">Baixar imagem da Recopa 2028</button>' : ''}<small>campanha, artilheiro, garçom e seleção${joint ? '; a Recopa junta os dois campeões' : ''}</small></div>`;
+      return `<div class="pj-edh"><p><b>Uma edição sorteada entre as 10 mil.</b> ${joint ? `A Libertadores e a Sul-Americana desta edição foram simuladas juntas: quem cai na fase de grupos da Libertadores (3º colocado) continua na Sul-Americana. O resultado da ${other} está na aba dela.` : 'A Sul-Americana ainda não pôde ser simulada (falta definir a Fase 1 no simulador dela).'} Clique de novo para sortear outra edição.</p>${img}</div>`;
+    };
     function one(){
+      if (window.sulProj && window.sulProj.joint && window.sulProj.joint()) return;
       const T = field(); if (!T) return;
       const log = [], e = edition(T, log);
       if (!e) return;
       const NP = T.P.length, gA = new Float64Array(NP), aA = new Float64Array(NP), touched = [];
       scorers(T, gA, aA, touched);
+      showOne(T, e, log, gA, aA, touched, false);
+    }
+    function showOne(T, e, log, gA, aA, touched, joint){
       const lg = leaders(gA, touched), la = leaders(aA, touched);
       const nm = L => L.who.map(i => `${esc(T.P[i].x[0])} (${esc(lbl(T.P[i].t))})`).join(', ');
       const me = window.meuClube ? window.meuClube.get() : null;
@@ -2752,11 +2769,12 @@ window.sulSim.refresh();
       const grp = e.tabs.map((tab, gi) => `<div class="sg-g${tab.some(r => r.t.n === me) ? ' me' : ''}"><h4>Grupo ${GL[gi]}</h4><ol>` + tab.map((r, k) =>
         `<li class="${k < 2 ? 'q' : ''}${r.t.n === me ? ' me' : ''}" style="--d:${(k * 8 + gi) * 0.02}s">${crest(r.t.raw || r.t.n, r.t.c)}<span>${esc(lbl(r.t))}</span><em>${r.p} pts · ${r.sg > 0 ? '+' : ''}${r.sg}</em></li>`).join('') + '</ol></div>').join('');
       oneEl.hidden = false;
-      oneEl.innerHTML = `<div class="pj-champ">${crest(e.ch.raw || e.ch.n, e.ch.c)}<span>Campeão nesta edição simulada: <b>${esc(lbl(e.ch))}</b></span></div>` +
+      oneEl.innerHTML = edHead('lib', joint) + `<div class="pj-champ">${crest(e.ch.raw || e.ch.n, e.ch.c)}<span>Campeão nesta edição simulada: <b>${esc(lbl(e.ch))}</b></span></div>` +
         `<div class="pj-ed">${lg.mx ? `<span><b>Artilheiro:</b> ${nm(lg)}, ${lg.mx} gols</span>` : ''}${la.mx ? `<span><b>Garçom:</b> ${nm(la)}, ${la.mx} assistências</span>` : ''}</div>` +
         sec('Final') + sec('Semifinal') + sec('Quartas') + sec('Oitavas') + `<h4>Fase de grupos</h4><div class="sg-grid">${grp}</div>` + sec('Pré · Fase 3') + sec('Pré · Fase 2') + sec('Pré · Fase 1');
       oneEl.querySelectorAll('.crest').forEach(s => { if (!s.closest('.pj-champ') && !s.closest('.sg-g')) { s.style.width = '18px'; s.style.height = '20px'; } });
-      edPlayers(T.P, gA, aA, touched, T, t => t.r, {art: 'pj-art', gar: 'pj-gar', xi: 'pj-xi'});
+      const xi = edPlayers(T.P, gA, aA, touched, T, t => t.r, {art: 'pj-art', gar: 'pj-gar', xi: 'pj-xi'});
+      window.__ED = {lib: {ch: e.ch, log, tabs: e.tabs, P: T.P, gA, aA, touched, xi, lg, la}};
     }
     let pend = false; const hid = id => { const el = document.getElementById(id); return el.hidden || el.closest('.view').hidden; };
     document.addEventListener('guia:tab', () => { if (pend && !hid('lib-proj')) { pend = false; refresh(); } });
@@ -2767,14 +2785,14 @@ window.sulSim.refresh();
       if (s2 === sig) return;
       sig = s2; clearTimeout(timer); timer = setTimeout(runAll, 500);
     }
-    document.getElementById('pj-run').addEventListener('click', runAll);
+    document.getElementById('pj-run').addEventListener('click', () => { runAll(); if (window.sulProj) window.sulProj.run(); });
     document.getElementById('pj-one-b').addEventListener('click', one);
     document.querySelector('[data-back="pj"]').addEventListener('click', () => { if (res) players(); oneEl.hidden = true; });
     document.getElementById('pj-more').addEventListener('click', () => { showAll = !showAll; show(); });
     document.getElementById('pj-acc').textContent = Math.round(PJ.bt['elo+alt+elenco'][2] * 100) + '%';
     document.getElementById('pj-acc0').textContent = Math.round(PJ.bt['so_mando'][2] * 100) + '%';
     const tprob = name => { if (!res) return null; const t = base.find(x => x.n === name); return t ? res.cnt.get(t)[6] / (res.z.n || 1) : null; };
-    return {refresh: () => { refresh(); if (window.monteLib) window.monteLib.sync(); if (window.sulProj) window.sulProj.refresh(); if (window.monteSul) window.monteSul.sync(); }, mine, edition, field, run: runAll, get: () => res, players,
+    return {showOne, edHead, refresh: () => { refresh(); if (window.monteLib) window.monteLib.sync(); if (window.sulProj) window.sulProj.refresh(); if (window.monteSul) window.monteSul.sync(); }, mine, edition, field, run: runAll, get: () => res, players,
             api: {pre, groups, tie, final, playGroup, lbl, P100, gauss, sig: PJ.sig, tprob, prep, scorers, leaders, players, edPlayers, scout, shuffle, byPts, setCnt: v => { CNT = v; }, gerado: PJ.gerado, xiOf, PJ}};
   })();
   if (window.projLib) window.projLib.refresh();
@@ -2950,8 +2968,9 @@ window.sulSim.refresh();
       return T;
     }
     // uma edição: Libertadores (para os que caem) + Sul-Americana completa. sr = fase alcançada na Sula
-    function edition(T, log){
-      const le = window.projLib.edition(T.LT); if (!le) return null;
+    function edition(T, log, libLog, onLib){
+      const le = window.projLib.edition(T.LT, libLog); if (!le) return null;
+      if (onLib) onLib(le); // artilharia da Libertadores antes de zerar os gols dos clubes que caem
       const thirds = le.tabs.map(x => x[2].t), losers = le.losers;
       T.LT.forEach(t => { t.gs = 0; t.sr = 0; t.sg = 0; t.spo = 0; });
       T.forEach(t => { t.s = t.s0 + A.sig * A.gauss(); t.sr = 0; t.ex = 0; t.gs = 0; t.sg = 0; t.spo = 0; t.pot = 0; });
@@ -3036,9 +3055,14 @@ window.sulSim.refresh();
       A.players(res, {art: 'sp-art', gar: 'sp-gar', xi: 'sp-xi'}, ej);
       document.getElementById('sp-note').textContent = `Projeção não oficial. Força dos elencos de ${A.gerado.split('-').reverse().join('/')}; muda com os reforços da janela. Segue os classificados do cenário da Libertadores e os confrontos do seu simulador da Fase 1.`;
     }
+    // simulação conjunta: uma Libertadores e a Sul-Americana que sai dela
     function one(){
-      const T = field(); if (!T) return;
-      const log = [], e = edition(T, log); if (!e) return;
+      const T = field(); if (!T) return false;
+      const log = [], logL = []; let L = null;
+      const e = edition(T, log, logL, le => { const LT = T.LT, n = LT.P.length, g = new Float64Array(n), a = new Float64Array(n), tc = []; A.scorers(LT, g, a, tc); L = {le, g, a, tc}; });
+      if (!e || !L) return false;
+      window.projLib.showOne(T.LT, L.le, logL, L.g, L.a, L.tc, true);
+      const EDL = window.__ED.lib;
       const NP = T.Pall.length, gA = new Float64Array(NP), aA = new Float64Array(NP), touched = [];
       A.scorers(e.part, gA, aA, touched);
       const lg = A.leaders(gA, touched), la = A.leaders(aA, touched);
@@ -3049,11 +3073,13 @@ window.sulSim.refresh();
       const grp = e.tabs.map((tab, gi) => `<div class="sg-g${tab.some(r => r.t.n === me) ? ' me' : ''}"><h4>Grupo ${GL[gi]}</h4><ol>` + tab.map((r, k) =>
         `<li class="${k < 2 ? 'q' : ''}${r.t.n === me ? ' me' : ''}">${crest(r.t.raw || r.t.n, r.t.c)}<span>${esc(A.lbl(r.t))}${r.t.ex ? ' <small>· Lib.</small>' : ''}</span><em>${r.p} pts · ${r.sg > 0 ? '+' : ''}${r.sg}</em></li>`).join('') + '</ol></div>').join('');
       oneEl.hidden = false;
-      oneEl.innerHTML = `<div class="pj-champ">${crest(e.ch.raw || e.ch.n, e.ch.c)}<span>Campeão nesta edição simulada: <b>${esc(A.lbl(e.ch))}</b></span></div>` +
+      oneEl.innerHTML = window.projLib.edHead('sul', true) + `<div class="pj-champ">${crest(e.ch.raw || e.ch.n, e.ch.c)}<span>Campeão nesta edição simulada: <b>${esc(A.lbl(e.ch))}</b></span></div>` +
         `<div class="pj-ed">${lg.mx ? `<span><b>Artilheiro:</b> ${nm(lg)}, ${lg.mx} gols</span>` : ''}${la.mx ? `<span><b>Garçom:</b> ${nm(la)}, ${la.mx} assistências</span>` : ''}</div>` +
         sec('Final') + sec('Semifinal') + sec('Quartas') + sec('Oitavas') + sec('Play-offs', 'Play-offs (2º da Sula × 3º da Libertadores)') + `<h4>Fase de grupos</h4><div class="sg-grid">${grp}</div>` + sec('Fase 1');
       oneEl.querySelectorAll('.crest').forEach(c => { if (!c.closest('.pj-champ') && !c.closest('.sg-g')) { c.style.width = '18px'; c.style.height = '20px'; } });
-      A.edPlayers(T.Pall, gA, aA, touched, e.part, t => t.sr, {art: 'sp-art', gar: 'sp-gar', xi: 'sp-xi'});
+      const xi = A.edPlayers(T.Pall, gA, aA, touched, e.part, t => t.sr, {art: 'sp-art', gar: 'sp-gar', xi: 'sp-xi'});
+      window.__ED = {lib: EDL, sul: {ch: e.ch, log, tabs: e.tabs, P: T.Pall, gA, aA, touched, xi, lg, la}};
+      return true;
     }
     let pend = false; const hid = id => { const el = document.getElementById(id); return el.hidden || el.closest('.view').hidden; };
     document.addEventListener('guia:tab', () => { if (pend && !hid('sul-proj')) { pend = false; refresh(); } });
@@ -3064,12 +3090,12 @@ window.sulSim.refresh();
       if (s2 === sig) return;
       sig = s2; clearTimeout(timer); timer = setTimeout(runAll, 900);
     }
-    document.getElementById('sp-run').addEventListener('click', runAll);
+    document.getElementById('sp-run').addEventListener('click', () => { runAll(); window.projLib.run(); });
     document.getElementById('sp-one-b').addEventListener('click', one);
     document.querySelector('[data-back="sp"]').addEventListener('click', () => { if (res) show(); oneEl.hidden = true; });
     document.getElementById('sp-more').addEventListener('click', () => { showAll = !showAll; show(); });
     const tprob = name => { if (!res) return null; for (const [t, c] of res.cnt) if (t.n === name) return c[6] / (res.z.n || 1); return null; };
-    return {refresh, field, edition, run: runAll, get: () => res, tprob, show};
+    return {refresh, field, edition, run: runAll, get: () => res, tprob, show, joint: one};
   })();
 
   // ---------- Monte sua Sul-Americana (a pessoa decide) ----------
@@ -3303,6 +3329,138 @@ window.sulSim.refresh();
     const t = b.textContent; b.disabled = true; b.textContent = 'Gerando…';
     let r = 'err'; try { r = await make(k); } catch (e) {} finally { b.disabled = false; b.textContent = r === 'nores' ? 'Aguarde a simulação' : r === true ? t : 'Tente de novo'; if (r !== true) setTimeout(() => { b.textContent = t; }, 2000); }
   }));
+
+  // imagens de uma edição simulada: campeão (campanha, artilheiro, garçom, seleção) e Recopa 2028
+  const COMP = {lib: {nm: 'LIBERTADORES', col: '#d4a62a', bg: '#2a2412'}, sul: {nm: 'SUL-AMERICANA', col: '#4f8fff', bg: '#101c33'}};
+  const ORD = ['Pré · Fase 1', 'Pré · Fase 2', 'Pré · Fase 3', 'Fase 1', 'Grupo', 'Play-offs', 'Oitavas', 'Quartas', 'Semifinal', 'Final'];
+  const FASEC = {'Pré · Fase 1': 'Pré, Fase 1', 'Pré · Fase 2': 'Pré, Fase 2', 'Pré · Fase 3': 'Pré, Fase 3', 'Play-offs': 'Play-off', 'Semifinal': 'Semi'};
+  function campaign(E){
+    const ch = E.ch, rows = [], GLs = 'ABCDEFGH';
+    (E.tabs || []).forEach((tab, gi) => { const k = tab.findIndex(r => r.t === ch); if (k >= 0) rows.push({f: 'Grupo', lab: 'Grupo ' + GLs[gi], txt: `${k + 1}º lugar · ${tab[k].p} pts`}); });
+    E.log.filter(x => x.A === ch || x.B === ch).forEach(x => { const a = x.A === ch, g = a ? x.ag : [x.ag[1], x.ag[0]]; rows.push({f: x.fase, lab: FASEC[x.fase] || x.fase, opp: a ? x.B : x.A, sc: `${g[0]}–${g[1]}` + (x.pen ? ' (pên.)' : '') + (x.one && /prorr/.test(x.s) && !x.pen ? ' (prorr.)' : '')}); });
+    return rows.sort((p, q) => ORD.indexOf(p.f) - ORD.indexOf(q.f));
+  }
+  const POSN = {F: 'ATA', M: 'MEI', LB: 'LE', CB: 'ZAG', RB: 'LD', GK: 'GOL'};
+  const xiRows = E => ['F', 'M', 'LB', 'CB', 'RB', 'GK'].flatMap(sl => E.xi.filter(o => o.slot === sl).map(o => ({pos: POSN[sl], n: o.e.x[0], t: o.e.t})));
+  const who = (E, L) => L && L.mx ? L.who.map(i => E.P[i]) : [];
+  const names = L => L.length > 1 ? `${L[0].x[0]} e mais ${L.length - 1}` : L[0].x[0];
+  async function crestImgs(teams){ const m = new Map(); await Promise.all([...new Set(teams.filter(Boolean))].map(async t => m.set(t, await loadImg(srcOf(t.raw || t.n, t.c))))); return m; }
+  function canvasBase(col, bg){
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, bg); g.addColorStop(1, '#0b0b0b'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const T = (txt, X, Y, font, color, align, max) => { x.font = font; x.fillStyle = color; x.textAlign = align || 'left'; try { x.letterSpacing = '0px'; } catch (e) {} let t = String(txt); if (max) while (x.measureText(t).width > max && t.length > 3) t = t.slice(0, -2) + '…'; x.fillText(t, X, Y); };
+    const C = (im, cx, cy, sz) => { if (!im) return; const k = Math.min(sz / im.width, sz * 1.12 / im.height); x.drawImage(im, cx - im.width * k / 2, cy - im.height * k / 2, im.width * k, im.height * k); };
+    const box = (X, Y, w, h) => { x.fillStyle = 'rgba(255,255,255,.06)'; x.beginPath(); x.roundRect(X, Y, w, h, 16); x.fill(); };
+    return {cv, x, T, C, box, W, H};
+  }
+  function footer(c, col){
+    const upd = document.getElementById('last-upd'), dt = upd ? upd.getAttribute('datetime') : '';
+    c.T('Edição simulada, não oficial' + (dt ? ' · ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + '/' + dt.slice(0, 4) : '') + ' · 1921riuler.github.io/guia-conmebol', 40, 1306, '500 22px Inter, sans-serif', 'rgba(244,239,226,.6)');
+    c.T('@1921riuler', 1040, 1308, '700 32px Inter, sans-serif', '#f4efe2', 'right');
+    c.x.fillStyle = col; c.x.fillRect(0, c.H - 6, c.W, 6);
+  }
+  async function deliver(cv, name){
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/png')); if (!blob) return false;
+    const file = new File([blob], name, {type: 'image/png'});
+    try { if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'Guia Conmebol 2027'}); return true; } } catch (e) { if (e && e.name === 'AbortError') return true; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return true;
+  }
+  const fonts = async () => { try { await Promise.all(['800 90px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 28px Inter', '500 22px Inter'].map(f => document.fonts.load(f))); } catch (e) {} };
+  // imagem do campeão de uma copa
+  async function makeChamp(k, retCanvas){
+    const E = window.__ED && window.__ED[k]; if (!E) return 'nores';
+    const A = window.projLib.api, K = COMP[k], camp = campaign(E), xi = xiRows(E), art = who(E, E.lg), gar = who(E, E.la);
+    await fonts();
+    const im = await crestImgs([E.ch, ...camp.map(r => r.opp), ...xi.map(r => r.t), ...art.map(p => p.t), ...gar.map(p => p.t)]);
+    const c = canvasBase(K.col, K.bg), {x, T, C, box} = c;
+    T('GUIA CONMEBOL 2027 · ' + K.nm + ' · EDIÇÃO SIMULADA', 540, 70, '600 26px Inter, sans-serif', K.col, 'center');
+    C(im.get(E.ch), 540, 190, 190);
+    T('CAMPEÃO', 540, 338, '600 26px Inter, sans-serif', 'rgba(244,239,226,.7)', 'center');
+    T(A.lbl(E.ch).toUpperCase(), 540, 418, '800 88px "Barlow Condensed", sans-serif', '#f4efe2', 'center', 980);
+    // campanha
+    let y = 452; const rh = Math.min(46, Math.floor(400 / Math.max(1, camp.length)));
+    box(40, y, 1000, 50 + camp.length * rh);
+    T('CAMPANHA', 64, y + 36, '700 30px "Barlow Condensed", sans-serif', K.col);
+    camp.forEach((r, i) => { const yy = y + 50 + i * rh + rh / 2 + 9;
+      T(r.lab, 64, yy, '600 24px Inter, sans-serif', 'rgba(244,239,226,.75)', 'left', 200);
+      if (r.opp) { C(im.get(r.opp), 300, yy - 9, 32); T(A.lbl(r.opp), 330, yy, '700 30px "Barlow Condensed", sans-serif', '#f4efe2', 'left', 520); T(r.sc, 1016, yy, '800 32px "Barlow Condensed", sans-serif', '#f4efe2', 'right'); }
+      else T(r.txt, 300, yy, '700 30px "Barlow Condensed", sans-serif', '#f4efe2', 'left', 700); });
+    y += 50 + camp.length * rh + 14;
+    // artilheiro e garçom
+    box(40, y, 1000, 104);
+    [[art, 'ARTILHEIRO', E.lg.mx, ['gol', 'gols']], [gar, 'GARÇOM', E.la.mx, ['assistência', 'assistências']]].forEach(([L, t, mx, u], j) => { const X = 64 + j * 500;
+      T(t, X, y + 34, '700 26px "Barlow Condensed", sans-serif', K.col);
+      if (!L.length) { T('—', X, y + 78, '700 32px "Barlow Condensed", sans-serif', '#f4efe2'); return; }
+      C(im.get(L[0].t), X + 16, y + 68, 30);
+      T(names(L), X + 40, y + 78, '700 32px "Barlow Condensed", sans-serif', '#f4efe2', 'left', 260);
+      T(mx + ' ' + (mx === 1 ? u[0] : u[1]), X + 470, y + 78, '600 22px Inter, sans-serif', 'rgba(244,239,226,.75)', 'right'); });
+    y += 118;
+    // seleção 4-3-3
+    const sh = 1286 - 30 - y; box(40, y, 1000, sh);
+    T('SELEÇÃO DA EDIÇÃO · 4-3-3', 64, y + 36, '700 30px "Barlow Condensed", sans-serif', K.col);
+    const lines = [xi.filter(r => r.pos === 'ATA'), xi.filter(r => r.pos === 'MEI'), xi.filter(r => ['LE', 'ZAG', 'LD'].includes(r.pos)), xi.filter(r => r.pos === 'GOL')];
+    const lh = (sh - 56) / 4;
+    lines.forEach((L, li) => { const y0 = y + 50 + li * lh, w = 1000 / L.length;
+      L.forEach((r, j) => { const cx = 40 + w * j + w / 2; C(im.get(r.t), cx, y0 + 16, 28);
+        T(r.n, cx, y0 + 52, '700 25px "Barlow Condensed", sans-serif', r.t === E.ch ? K.col : '#f4efe2', 'center', w - 12);
+        T(r.pos + ' · ' + A.lbl(r.t), cx, y0 + 72, '500 17px Inter, sans-serif', 'rgba(244,239,226,.6)', 'center', w - 12); }); });
+    wmOne(x, 540, 760);
+    footer(c, K.col);
+    if (retCanvas) return c.cv;
+    return deliver(c.cv, `guia-conmebol-campeao-${k === 'lib' ? 'libertadores' : 'sul-americana'}-simulado.png`);
+  }
+  // imagem da Recopa 2028: campeão da Libertadores × campeão da Sul-Americana da mesma edição
+  async function makeRecopa(retCanvas){
+    const ED = window.__ED; if (!ED || !ED.lib || !ED.sul) return 'nores';
+    const A = window.projLib.api, sides = ['lib', 'sul'].map(k => { const E = ED[k]; return {k, E, K: COMP[k], camp: campaign(E).filter(r => ORD.indexOf(r.f) >= ORD.indexOf('Oitavas')), art: who(E, E.lg), gar: who(E, E.la), xi: xiRows(E)}; });
+    await fonts();
+    const im = await crestImgs(sides.flatMap(s => [s.E.ch, ...s.camp.map(r => r.opp), ...s.art.map(p => p.t), ...s.gar.map(p => p.t), ...s.xi.map(r => r.t)]));
+    const c = canvasBase('#d4a62a', '#1d1d1d'), {x, T, C, box} = c;
+    T('GUIA CONMEBOL 2027 · EDIÇÃO SIMULADA', 540, 66, '600 26px Inter, sans-serif', 'rgba(244,239,226,.75)', 'center');
+    T('RECOPA SUL-AMERICANA 2028', 540, 142, '800 76px "Barlow Condensed", sans-serif', '#f4efe2', 'center');
+    sides.forEach((S, j) => { const cx = j ? 810 : 270;
+      C(im.get(S.E.ch), cx, 268, 170);
+      T(A.lbl(S.E.ch).toUpperCase(), cx, 410, '800 52px "Barlow Condensed", sans-serif', '#f4efe2', 'center', 470);
+      T('Campeão da ' + (S.k === 'lib' ? 'Libertadores' : 'Sul-Americana'), cx, 448, '600 24px Inter, sans-serif', S.K.col, 'center'); });
+    T('×', 540, 296, '800 110px "Barlow Condensed", sans-serif', 'rgba(244,239,226,.85)', 'center');
+    sides.forEach((S, j) => { const X = j ? 550 : 40, w = 490; let y = 478;
+      x.fillStyle = S.K.col; x.fillRect(X, y, w, 5);
+      // mata-mata
+      box(X, y + 12, w, 40 + S.camp.length * 38);
+      T('MATA-MATA', X + 18, y + 44, '700 26px "Barlow Condensed", sans-serif', S.K.col);
+      S.camp.forEach((r, i) => { const yy = y + 52 + i * 38 + 26;
+        T(r.lab, X + 18, yy, '600 19px Inter, sans-serif', 'rgba(244,239,226,.7)', 'left', 90);
+        C(im.get(r.opp), X + 128, yy - 7, 24); T(A.lbl(r.opp), X + 148, yy, '700 25px "Barlow Condensed", sans-serif', '#f4efe2', 'left', 220);
+        T(r.sc, X + w - 16, yy, '800 26px "Barlow Condensed", sans-serif', '#f4efe2', 'right'); });
+      y += 12 + 40 + S.camp.length * 38 + 12;
+      // artilheiro e garçom
+      box(X, y, w, 104);
+      [[S.art, 'Artilheiro', S.E.lg.mx, 'gols'], [S.gar, 'Garçom', S.E.la.mx, 'assist.']].forEach(([L, t, mx, u], q) => { const yy = y + 40 + q * 46;
+        T(t, X + 18, yy, '600 19px Inter, sans-serif', 'rgba(244,239,226,.7)');
+        if (L.length) { C(im.get(L[0].t), X + 136, yy - 7, 24); T(names(L), X + 156, yy, '700 26px "Barlow Condensed", sans-serif', '#f4efe2', 'left', 230); T(mx + ' ' + u, X + w - 16, yy, '600 19px Inter, sans-serif', 'rgba(244,239,226,.75)', 'right'); } });
+      y += 116;
+      // seleção da edição
+      const sh = 1278 - y; box(X, y, w, sh);
+      T('SELEÇÃO DA EDIÇÃO', X + 18, y + 32, '700 24px "Barlow Condensed", sans-serif', S.K.col);
+      const lh = (sh - 44) / S.xi.length;
+      S.xi.forEach((r, i) => { const yy = y + 44 + i * lh + lh / 2 + 7;
+        T(r.pos, X + 18, yy, '600 16px Inter, sans-serif', 'rgba(244,239,226,.6)');
+        C(im.get(r.t), X + 78, yy - 6, 20);
+        T(r.n, X + 96, yy, '700 22px "Barlow Condensed", sans-serif', r.t === S.E.ch ? S.K.col : '#f4efe2', 'left', 220);
+        T(A.lbl(r.t), X + w - 16, yy, '500 16px Inter, sans-serif', 'rgba(244,239,226,.6)', 'right', 150); }); });
+    wmOne(x, 540, 900);
+    footer(c, '#d4a62a');
+    if (retCanvas) return c.cv;
+    return deliver(c.cv, 'guia-conmebol-recopa-2028-simulada.png');
+  }
+  document.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-edimg]'); if (!b) return;
+    const t = b.textContent; b.disabled = true; b.textContent = 'Gerando…';
+    let r = 'err'; try { r = b.dataset.edimg === 'recopa' ? await makeRecopa() : await makeChamp(b.dataset.edimg); } catch (e) { console.error(e); }
+    finally { b.disabled = false; b.textContent = r === 'nores' ? 'Simule uma edição antes' : r === true ? t : 'Tente de novo'; if (r !== true) setTimeout(() => { b.textContent = t; }, 2000); }
+  });
+  window.edImage = {champ: makeChamp, recopa: makeRecopa};
   window.projImage = make;
 })();
 </script>
