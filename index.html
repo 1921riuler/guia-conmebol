@@ -599,6 +599,8 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 .credit{margin:0;color:var(--side-fg);font-size:.8rem}
 .credit span{color:var(--brand)}
 .more-proj{margin:28px 0 18px}.mp-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}.mp-top h2{font-size:1.05rem;margin:0}.mp-top a{font-size:.82rem;font-weight:600;color:var(--gold);text-decoration:none}.mp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));align-items:start;gap:10px}.mp-c{display:grid;gap:3px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:var(--surface);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}.mp-c:hover,.mp-c:focus-visible{transform:translateY(-2px);border-color:var(--c)}.mp-c b{font-size:.9rem}.mp-c small{font-size:.76rem;color:var(--muted);line-height:1.35}
+body[data-comp="mun"]{ --side:#1c1733; --side-fg:#f1eeff; --side-muted:#a69fc8; --brand:#8a6cff; --brand-ink:#5b3fd6; --accent:#5b3fd6; --accent-soft:#ece7ff }
+.mun-conf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}.mun-c{padding:16px;display:grid;gap:10px;align-content:start}.mun-c h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mun-c h3 small{font-size:.74rem;color:var(--muted);font-weight:600}.mun-slot{font-size:.78rem;color:var(--accent);font-weight:700}.mun-q{display:grid;gap:6px;margin:0;padding:0;list-style:none}.mun-q li{display:flex;gap:8px;align-items:center;font-size:.86rem}.mun-q li small{display:block;color:var(--muted);font-size:.74rem}.mun-q .ph{width:22px;height:25px;border:1.5px dashed var(--line);border-radius:4px 4px 10px 10px;flex:none}.mun-c p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.45}.mun-st{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}.mun-st.ch{background:#ffe9a8;color:#6b4e00}.mun-st.in{background:var(--accent-soft);color:var(--accent)}.mun-st.cap{background:#f3e3e1;color:#8c2f25}.mun-st.out{color:var(--muted)}#mun-t tr.cut td{border-top:2px dashed var(--accent)}.mun-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}.mun-bar p{margin:0;font-size:.8rem;color:var(--muted);flex:1 1 280px}
 .pagefoot{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 .content{position:relative;isolation:isolate}
 .content::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;user-select:none;opacity:.022;
@@ -650,6 +652,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <button type="button" class="comp" data-go="lib" style="--c:#d4a62a"><span class="dot ic ic-lib"></span><b>Libertadores</b><small>Potes, sorteios e projeção</small></button>
     <button type="button" class="comp" data-go="sul" style="--c:#2f7bff"><span class="dot ic ic-sul"></span><b>Sul-Americana</b><small>Classificados, potes e projeção</small></button>
     <button type="button" class="comp" data-go="rank" style="--c:#3aa17e"><span class="dot"></span><b>Ranking Conmebol</b><small>307 clubes, regras de cálculo</small></button>
+    <button type="button" class="comp" data-go="mun" style="--c:#8a6cff"><span class="dot"></span><b>Mundial 2029</b><small>Corrida às vagas, todas as confederações</small></button>
     <a class="comp pj-go" href="#libertadores/projecao" data-proj="lib" style="--c:#e0584f"><span class="dot"></span><b>Projeção</b><small>Quem chega à final, artilheiro e seleção</small></a>
   </nav>
   <div><p class="nav-h">Nesta página</p><nav class="toc" id="toc" aria-label="Seções"></nav></div>
@@ -657,7 +660,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-15T21:06-03:00"><b>terça-feira, 15/12/2026, às 21h06</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-15T21:22-03:00"><b>terça-feira, 15/12/2026, às 21h22</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -910,10 +913,50 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     </div></div>
 </section>
 </div>
+<div class="view" data-view="mun" id="v-mun" hidden>
+<header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Mundial de Clubes 2029</b></div><h1>Mundial de Clubes 2029</h1><p class="lede">Quem já tem vaga, quem está na briga pelo ranking da Conmebol e como a Libertadores 2027 pode mexer nessa corrida. Regras da edição de 2025; a FIFA ainda não fechou o formato de 2029.</p></div><div class="kpis"><div class="kpi"><span>Já classificados</span><b>8 clubes</b><small>Em 5 confederações</small></div><div class="kpi"><span>Vagas da Conmebol</span><b>6</b><small>4 campeões e 2 pelo ranking</small></div><div class="kpi"><span>Formato</span><b>32 ou 48</b><small>A FIFA ainda decide</small></div><div class="kpi"><span>Sede</span><b>A definir</b><small>Mundial no meio de 2029</small></div></div></header>
+<section id="mun-class" data-toc="Quem já está classificado">
+  <div class="sh"><div><span class="tag">Todas as confederações</span><h2>Quem já está classificado</h2></div><p>Cada confederação manda os campeões do seu principal torneio de clubes dos quatro anos anteriores; Europa e América do Sul completam as vagas por ranking.</p></div>
+  <div class="mun-conf" id="mun-conf"></div>
+</section>
+<section id="mun-conm" data-toc="Corrida da Conmebol">
+  <div class="sh"><div><span class="tag">Ranking de quatro anos</span><h2>Corrida da Conmebol: as 2 vagas pelo ranking</h2></div><p>Soma das Libertadores de 2025 a 2028, da fase de grupos em diante. No máximo 2 clubes por país, a não ser que o país tenha mais campeões.</p></div>
+  <div class="panel" style="padding:14px">
+    <div class="mun-bar"><button type="button" class="btn pri" id="mun-proj">Somar a projeção da Libertadores 2027</button><p id="mun-pnote">Pontos de 2025 e 2026 já disputados. O botão acrescenta os pontos esperados em 2027, a partir das 10 mil Libertadores simuladas na aba Projeção.</p></div>
+    <div class="toolbar"><label for="mun-f">País</label><select id="mun-f"></select><label for="mun-n">Mostrar</label><select id="mun-n"><option value="20" selected>20 primeiros</option><option value="999">Todos</option></select></div>
+    <div class="tbl"><table id="mun-t"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+<section id="mun-uefa" data-toc="Europa: ranking parcial">
+  <div class="sh"><div><span class="tag">UEFA</span><h2>Europa: ranking parcial de quatro anos</h2></div><p>Mesma conta da Conmebol (3 por vitória, 1 por empate, 3 por fase), da fase de liga da Champions em diante.</p></div>
+  <div class="panel" style="padding:14px"><div class="tbl"><table id="mun-u"><thead><tr><th>#</th><th class="l">Clube</th><th>2025-26</th><th>2026-27 (até agora)</th><th>Total</th><th class="l"></th></tr></thead><tbody></tbody></table></div>
+  <p class="small muted" style="margin:10px 2px 0">Fonte: kassiesa.net, tabela "UEFA 4-year CL Club Ranking 2029". Ela mostra só as temporadas 2025-26 e 2026-27 (esta ainda em andamento) e não a 2024-25; a janela exata que a FIFA vai usar ainda não foi publicada. Os 12 primeiros.</p></div>
+</section>
+<section id="mun-regras" data-toc="Como funciona">
+  <div class="sh"><div><span class="tag">Regras</span><h2>Como funciona</h2></div><p>O que é oficial, o que vem da edição de 2025 e o que ainda falta a FIFA decidir.</p></div>
+  <div class="rules"><div class="panel card"><h3>Pontos do ranking (Conmebol)</h3><ul>
+    <li>Só a Libertadores conta, da fase de grupos em diante; a pré não vale.</li>
+    <li><b>3 pontos</b> por chegar à fase de grupos, <b>3</b> por vitória, <b>1</b> por empate e <b>3</b> por fase superada (oitavas, quartas, semi, final e título).</li>
+    <li>Jogo decidido nos pênaltis conta como empate. Jogos cancelados contam pelo resultado dado pela Conmebol: Colo-Colo 0×3 Fortaleza (2025) e Independiente Medellín 0×3 Flamengo (2026).</li>
+    <li>Ao fim de 2028, os 2 clubes com mais pontos que não foram campeões entram, respeitando o limite de 2 por país.</li></ul></div>
+  <div class="panel card"><h3>O que ainda está em aberto</h3><ul>
+    <li><b>Formato:</b> a FIFA estuda passar de 32 para 48 clubes; com 48, a UEFA iria de 12 para 16 vagas e a Conmebol manteria 6, com uma 7ª possível em repescagem (relato do beIN Sports, fev. 2026). Nada oficial até agora.</li>
+    <li><b>Limite por país:</b> clubes europeus pediram o fim da regra de 2 por país.</li>
+    <li><b>Projeção de 2027:</b> média de pontos de cada fase nas Libertadores de 2025 e 2026 (8,3 para quem cai nos grupos, 18,1 nas oitavas, 25,5 nas quartas, 34 na semi, 40 para o vice e 43,5 para o campeão), ponderada pela chance de cada clube parar em cada fase. 2028 não entra.</li></ul></div>
+  <div class="panel card"><h3>Fontes</h3><ul class="small">
+    <li><a href="https://en.wikipedia.org/wiki/2025_FIFA_Club_World_Cup_qualification">Wikipedia: classificação para o Mundial de 2025</a> (vagas, limite por país, rotas)</li>
+    <li><a href="https://en.wikipedia.org/wiki/2029_FIFA_Club_World_Cup">Wikipedia: Mundial de 2029</a> e <a href="https://www.sportsmole.co.uk/football/psg/club-world-cup/news/2029-club-world-cup-eight-clubs-already-qualified-how-the-other-spots-are-allocated_610150.html">Sports Mole (29/11/2026)</a> (os 8 classificados)</li>
+    <li><a href="https://www.elliberal.com.ar/nota/95749/2026/10/mundial-de-clubes-2029--como-esta-el-ranking-conmebol-que-chances-tienen-los-equipos-argentinos-y-quienes-clasifican">El Liberal (23/10/2026)</a> (pontuação da Conmebol; a conta desta página bate com a tabela publicada)</li>
+    <li><a href="https://www.beinsports.com/en-us/soccer/fifa-club-world-cup/articles/fifa-club-world-cup-to-increase-number-of-slots-for-2029-edition-2026-02-20">beIN Sports (20/02/2026)</a> (proposta de 48 clubes)</li>
+    <li><a href="https://kassiesa.net/uefa/data/method5/trank4cl-2029.html">kassiesa.net</a> (ranking da UEFA)</li>
+    <li>W.O.: <a href="https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/libertadores-da-america/colo-colo-0-x-3-fortaleza-conmebol-da-vitoria-ao-leao-em-jogo-cancelado/">CNN Brasil</a> e <a href="https://www.band.com.br/esportes/conmebol-decreta-vitoria-por-3-a-0-ao-flamengo-apos-jogo-cancelado-na-libertadores-202605211915">Band</a>; jogos: Sofascore.</li></ul></div></div>
+</section>
+</div>
 <div class="view" data-view="log" id="v-log" hidden>
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 15/12/2026, 21h22 (Mundial de Clubes 2029).</b> Nova página <b>Mundial 2029</b>, na barra lateral: os 8 clubes já classificados nas cinco confederações (PSG, Al-Ahli, Pyramids, Mamelodi Sundowns, Cruz Azul, Toluca, Flamengo e Palmeiras), a corrida às 2 vagas da Conmebol pelo ranking de quatro anos, com o limite de 2 por país e a projeção da Libertadores 2027 somada, e o ranking parcial da Europa. Hoje, Estudiantes (62) e LDU (61) estariam dentro; somando a projeção de 2027, o Independiente del Valle passa a LDU por décimos. O formato de 2029 (32 ou 48 clubes) e a sede ainda não foram definidos pela FIFA.</li>
     <li><b>Atualização de 15/12/2026, 21h06 (outros projetos).</b> No fim de cada página há agora links para os outros projetos @1921riuler (Monte seu time, Almanaque Celeste, Chances do Brasileirão e outros), e a barra lateral ganhou um link para a página inicial. Nenhum dado mudou.</li>
     <li><b>Atualização de 14/12/2026, 22h05 (Chile).</b> Play-off do Chile 4: <b>U. Católica 1×3 Everton</b> (Sofascore). O placar entrou fixo: o <b>Everton</b> é o Chile 4 na pré-Libertadores e a U. Católica vai à Fase 1 da Sul-Americana. O play-off saiu da lista de decisões em aberto das chances por clube; falta só a final da Colômbia (volta em 16/12).</li>
     <li><b>Atualização de 14/12/2026, 21h10 (tabela do ranking).</b> A tabela do Ranking Conmebol ainda mostrava como "Ainda pode" títulos que já foram decididos. Agora o bônus do campeão entra em "Hoje": <b>River Plate</b> (Clausura, +25), <b>Peñarol</b> (+50), <b>Alianza Lima</b> (+50), <b>Always Ready</b> (+50) e <b>Carabobo</b> (+50). Quem perdeu essas disputas (Boca, Rosario Central, Universitario, Sport Huancayo, Bolívar, The Strongest, Deportivo Táchira e os eliminados do Finalización colombiano) deixou de ter bônus possível; só Santa Fe e Bucaramanga seguem com +25 em aberto, até a volta da final em 16/12. Com isso o Alianza Lima (1.768,6) passa a U. de Chile (1.765) e sobe para 41º. Os potes e as chances já contavam esses títulos e não mudam.</li>
@@ -2080,7 +2123,7 @@ window.sulSim.refresh();
 </script>
 <script>
 {
-  const VIEWS = {lib: 'libertadores', sul: 'sul-americana', rank: 'ranking', log: 'atualizacoes'};
+  const VIEWS = {lib: 'libertadores', sul: 'sul-americana', rank: 'ranking', mun: 'mundial-2029', log: 'atualizacoes'};
   const BACK = Object.fromEntries(Object.entries(VIEWS).map(([k, v]) => [v, k]));
   const TABS = {
     lib: [['vagas', 'Vagas e potes', 'Jogos que faltam, Meu clube, potes e pré'], ['sorteios', 'Sorteios', 'Grupos e simulador da pré'], ['projecao', 'Projeção', 'Chances até a final e Monte sua Libertadores']],
@@ -3283,6 +3326,73 @@ window.sulSim.refresh();
   const sulKick = () => { if (window.sulProj) window.sulProj.refresh(); if (window.monteSul) window.monteSul.sync(); };
   sulKick();
   if (fromUrl) setTimeout(() => { if (window.goSec) window.goSec('lib-meu'); }, 300);
+})();
+</script>
+<script>
+const MUN = {"clubs":[["Palmeiras","BRA",46,42],["Flamengo","BRA",45,38],["Estudiantes","ARG",28,34],["LDU Quito","EQU",35,26],["Independiente del Valle","EQU",11,29],["Racing","ARG",35,0],["Cerro Porteño","PAR",14,20],["Fluminense","BRA",0,28],["Peñarol","URU",20,6],["São Paulo","BRA",25,0],["Corinthians","BRA",0,25],["Vélez Sarsfield","ARG",24,0],["Universitario","PER",15,9],["Independiente Rivadavia","ARG",0,24],["Platense","ARG",0,24],["River Plate","ARG",23,0],["Botafogo","BRA",21,0],["Nacional (URU)","URU",10,11],["Libertad","EQU",17,3],["Mirassol","BRA",0,20],["Rosario Central","ARG",0,20],["U. Católica (CHI)","CHI",0,20],["Cruzeiro","BRA",0,18],["Coquimbo Unido","CHI",0,18],["Atlético Nacional","COL",17,0],["Internacional","BRA",17,0],["Bolívar","BOL",9,8],["Sporting Cristal","PER",7,9],["Fortaleza","BRA",15,0],["Central Córdoba","ARG",14,0],["Deportes Tolima","COL",0,14],["Barcelona (EQU)","EQU",7,6],["U. de Chile","CHI",13,0],["Universidad Central","VEN",0,12],["Lanús","ARG",0,12],["Santa Fe","COL",0,11],["Bahia","BRA",10,0],["Boca Juniors","ARG",0,10],["Independiente Medellín","COL",0,10],["Bucaramanga","COL",9,0],["San Antonio Bulo Bulo","BOL",9,0],["Colo-Colo","CHI",8,0],["Alianza Lima","PER",8,0],["Olimpia","PAR",8,0],["Talleres","ARG",7,0],["Junior","COL",0,7],["Deportivo La Guaira","VEN",0,6],["Always Ready","BOL",0,6],["Carabobo","VEN",4,0],["Cusco","PER",0,4],["Deportivo Táchira","VEN",3,0]],"avg":{"1":8.34,"2":18.12,"3":25.5,"4":34.0,"5":40.0,"6":43.5},"champs":{"Flamengo":"Libertadores 2025","Palmeiras":"Libertadores 2026"},"conf":[["UEFA","Europa","12 em 2025 (16 se o Mundial for a 48)",[["Paris Saint-Germain","FRA","Champions League 2024-25 e 2025-26"]],"Faltam as Champions 2026-27 e 2027-28. As outras vagas saem do ranking de quatro anos da UEFA; como o PSG ganhou duas vezes, a vaga repetida também vai para o ranking."],["Conmebol","América do Sul","6 (4 campeões e 2 pelo ranking)",[["Flamengo","BRA","Libertadores 2025"],["Palmeiras","BRA","Libertadores 2026"]],"Faltam as Libertadores 2027 e 2028 e as 2 vagas do ranking (tabela abaixo). Com dois campeões, o Brasil já chegou ao limite de 2 por país: outro brasileiro só entra sendo campeão."],["AFC","Ásia","4 em 2025",[["Al-Ahli","KSA","Champions League Elite 2024-25 e 2025-26"]],"Faltam as edições 2026-27 e 2027-28. A vaga repetida do Al-Ahli vai para o ranking de quatro anos da AFC."],["CAF","África","4 em 2025",[["Pyramids","EGY","Champions League 2024-25"],["Mamelodi Sundowns","RSA","Champions League 2025-26"]],"Faltam as edições 2026-27 e 2027-28."],["Concacaf","Américas do Norte e Central","4 em 2025",[["Cruz Azul","MEX","Champions Cup 2025"],["Toluca","MEX","Champions Cup 2026"]],"Faltam as Champions Cup 2027 e 2028."],["OFC","Oceania","1 em 2025",[],"Vai ao campeão da Oceania mais bem colocado no ranking do ciclo; ainda sem classificado."],["Sede","País-sede","1 em 2025",[],"A FIFA ainda não escolheu a sede. Candidatos citados: Alemanha, Austrália, Brasil, Catar, Espanha/Portugal/Marrocos, Estados Unidos, Inglaterra e México."]],"uefa":[["Arsenal","ENG",52,14],["Paris Saint-Germain","FRA",46,17],["Bayern de Munique","GER",46,11],["Real Madrid","ESP",30,24],["Barcelona","ESP",32,18],["Liverpool","ENG",30,15],["Atlético de Madrid","ESP",32,11],["Sporting","POR",29,14],["Manchester City","ENG",22,13],["Galatasaray","TUR",19,13],["Inter de Milão","ITA",18,12],["Borussia Dortmund","GER",14,16]]};
+window.munRace = (() => {
+  const NAT = {BRA: 'Brasil', ARG: 'Argentina', URU: 'Uruguai', PAR: 'Paraguai', COL: 'Colômbia', EQU: 'Equador', PER: 'Peru', CHI: 'Chile', BOL: 'Bolívia', VEN: 'Venezuela'};
+  Object.entries({'Paris Saint-Germain': ['#004170', '#da291c', 'PSG'], 'Al-Ahli': ['#00843d', '#ffffff', 'AHL'], 'Pyramids': ['#0b2a6f', '#ffffff', 'PYR'], 'Mamelodi Sundowns': ['#ffd100', '#00843d', 'MSU'],
+    'Arsenal': ['#ef0107', '#ffffff', 'ARS'], 'Bayern de Munique': ['#dc052d', '#ffffff', 'BAY'], 'Real Madrid': ['#ffffff', '#b8860b', 'RMA'], 'Barcelona': ['#a50044', '#ffd700', 'BAR'],
+    'Liverpool': ['#c8102e', '#ffffff', 'LIV'], 'Atlético de Madrid': ['#cb3524', '#ffffff', 'ATM'], 'Sporting': ['#008057', '#ffffff', 'SCP'], 'Manchester City': ['#6cabdd', '#1c2c5b', 'MCI'],
+    'Galatasaray': ['#a90432', '#fdb912', 'GAL'], 'Inter de Milão': ['#0068a8', '#111111', 'INT'], 'Borussia Dortmund': ['#fde100', '#111111', 'BVB']}).forEach(([k, v]) => { if (!CLUB[k]) CLUB[k] = v; });
+  const f1 = v => (Math.round(v * 10) / 10).toLocaleString('pt-BR');
+  let exp = null; // pontos esperados em 2027 por clube
+  // cartões das confederações
+  document.getElementById('mun-conf').innerHTML = MUN.conf.map(([k, nm, slots, q, note]) => `<div class="panel mun-c"><h3>${esc(k)}<small>${esc(nm)}</small></h3><span class="mun-slot">Vagas: ${esc(slots)}</span>` +
+    `<ul class="mun-q">${q.map(([n, c, via]) => `<li>${crest(n, c)}<div><b>${esc(n)}</b><small>${esc(via)}</small></div></li>`).join('') || '<li><span class="ph"></span><div><b>Nenhum ainda</b></div></li>'}</ul><p>${esc(note)}</p></div>`).join('');
+  document.querySelector('#mun-u tbody').innerHTML = MUN.uefa.map(([n, c, a, b], i) => `<tr><td class="pos">${i + 1}</td><td class="l"><div class="clubcell">${crest(n, c)}<b>${esc(n)}</b></div></td><td>${a}</td><td>${b}</td><td class="big">${a + b}</td><td class="l">${n === 'Paris Saint-Germain' ? '<span class="mun-st ch">Classificado como campeão</span>' : ''}</td></tr>`).join('');
+  const fsel = document.getElementById('mun-f'), nsel = document.getElementById('mun-n');
+  fsel.innerHTML = '<option value="">Todos</option>' + [...new Set(MUN.clubs.map(c => c[1]))].map(c => `<option value="${c}">${NAT[c] || c}</option>`).join('');
+  function where27(n){
+    const pots = window.__POTS || [], pre = window.__PRE || [];
+    const pi = pots.findIndex(p => p.some(t => t.n === n)); if (pi >= 0) return 'Grupos · pote ' + (pi + 1);
+    const pr = pre.find(t => t.n === n); if (pr) return 'Pré · Fase ' + pr.stage;
+    return 'Fora da Libertadores';
+  }
+  // situação: campeões; depois os 2 melhores elegíveis respeitando 2 por país
+  function status(list){
+    const cnt = {}, st = new Map();
+    list.filter(r => MUN.champs[r.n]).forEach(r => { st.set(r.n, 'ch'); cnt[r.c] = (cnt[r.c] || 0) + 1; });
+    let free = 2;
+    list.forEach(r => { if (st.has(r.n)) return; if ((cnt[r.c] || 0) >= 2) { st.set(r.n, 'cap'); return; } if (free > 0) { st.set(r.n, 'in'); free--; cnt[r.c] = (cnt[r.c] || 0) + 1; } else st.set(r.n, 'out'); });
+    return st;
+  }
+  const LBL = {ch: n => 'Classificado · ' + MUN.champs[n], in: () => 'Dentro', cap: () => 'Fora pelo limite de 2 por país', out: () => ''};
+  function render(){
+    const base = MUN.clubs.map(([n, c, a, b]) => ({n, c, a, b, t: a + b, e: exp ? (exp.get(n) || 0) : null}));
+    base.forEach(r => r.tp = r.t + (r.e || 0));
+    const today = base.slice().sort((x, y) => y.t - x.t || y.b - x.b), stT = status(today);
+    const projOrder = exp ? base.slice().sort((x, y) => y.tp - x.tp) : null, stP = projOrder ? status(projOrder) : null;
+    const rows = (projOrder || today);
+    const c = fsel.value, lim = +nsel.value;
+    const head = `<tr><th>#</th><th class="l">Clube</th><th>2025</th><th>2026</th><th>Total</th><th class="l">Hoje</th><th class="l">Em 2027</th>` + (exp ? `<th>2027 esperado</th><th>Total projetado</th><th class="l">Projeção</th>` : '') + '</tr>';
+    document.querySelector('#mun-t thead').innerHTML = head;
+    let lastIn = -1; rows.forEach((r, i) => { if ((stP || stT).get(r.n) === 'in') lastIn = i; });
+    document.querySelector('#mun-t tbody').innerHTML = rows.map((r, i) => ({r, i})).filter(({r}) => !c || r.c === c).slice(0, lim).map(({r, i}) => {
+      const sT = stT.get(r.n), sP = stP ? stP.get(r.n) : null;
+      return `<tr class="${!c && i === lastIn + 1 ? 'cut' : ''}"><td class="pos">${i + 1}</td><td class="l"><div class="clubcell">${crest(r.n, r.c)}<div><b>${esc(r.n)}</b><div class="cc">${NAT[r.c] || r.c}</div></div></div></td>` +
+        `<td>${r.a}</td><td>${r.b}</td><td class="big">${r.t}</td><td class="l"><span class="mun-st ${sT}">${LBL[sT](r.n)}</span></td><td class="l small">${where27(r.n)}</td>` +
+        (exp ? `<td>${r.e ? '+' + f1(r.e) : '–'}</td><td class="big">${f1(r.tp)}</td><td class="l"><span class="mun-st ${sP}">${LBL[sP](r.n)}</span></td>` : '') + '</tr>';
+    }).join('');
+  }
+  function fromProj(){
+    const P = window.projLib && window.projLib.get(); if (!P || !P.cnt) return false;
+    const n = P.z.n || 1; exp = new Map();
+    P.cnt.forEach((c, t) => { let e = 0; for (let k = 1; k <= 6; k++) { const stop = (c[k] - (k < 6 ? c[k + 1] : 0)) / n; e += stop * MUN.avg[k]; } exp.set(t.n, e); });
+    document.getElementById('mun-pnote').textContent = `Projeção somada: pontos de 2025 e 2026 + pontos esperados na Libertadores 2027 (${n.toLocaleString('pt-BR')} edições simuladas). O campeão de 2027 ganha vaga própria; 2028 ainda não entra.`;
+    document.getElementById('mun-proj').textContent = 'Projeção de 2027 somada';
+    render(); return true;
+  }
+  document.getElementById('mun-proj').addEventListener('click', () => {
+    if (fromProj()) return;
+    const b = document.getElementById('mun-proj'); b.textContent = 'Simulando 10 mil Libertadores…'; b.disabled = true;
+    if (window.projLib) window.projLib.run();
+    const t0 = Date.now(), iv = setInterval(() => { if (fromProj() || Date.now() - t0 > 60000) { clearInterval(iv); b.disabled = false; if (!exp) b.textContent = 'Tentar de novo'; } }, 500);
+  });
+  [fsel, nsel].forEach(e => e.addEventListener('change', render));
+  render();
+  return {render, fromProj};
 })();
 </script>
 <script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
