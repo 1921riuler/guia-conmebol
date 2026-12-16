@@ -473,6 +473,7 @@ a.comp{text-decoration:none}
 .toc button:hover{color:var(--side-fg)}
 .toc button[aria-current="true"]{color:var(--side-fg);border-left-color:var(--brand);font-weight:600}
 .side-foot{margin-top:auto;font-size:.74rem;color:var(--side-muted);display:grid;gap:8px}
+.side-more{color:var(--side-fg);font-weight:600;text-decoration:none}.side-more:hover{text-decoration:underline}
 .side-foot button{font:inherit;color:var(--side-fg);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left;min-height:40px}
 .sidebar button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .topbar{display:none}
@@ -597,6 +598,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 /* crédito e marca d'água */
 .credit{margin:0;color:var(--side-fg);font-size:.8rem}
 .credit span{color:var(--brand)}
+.more-proj{margin:28px 0 18px}.mp-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}.mp-top h2{font-size:1.05rem;margin:0}.mp-top a{font-size:.82rem;font-weight:600;color:var(--gold);text-decoration:none}.mp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));align-items:start;gap:10px}.mp-c{display:grid;gap:3px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:var(--surface);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}.mp-c:hover,.mp-c:focus-visible{transform:translateY(-2px);border-color:var(--c)}.mp-c b{font-size:.9rem}.mp-c small{font-size:.76rem;color:var(--muted);line-height:1.35}
 .pagefoot{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 .content{position:relative;isolation:isolate}
 .content::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;user-select:none;opacity:.022;
@@ -643,7 +645,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <div class="topbar"><button type="button" id="menu-btn" aria-controls="side" aria-expanded="false">Menu</button><div class="logo"><i></i>Guia Conmebol 2027</div></div>
 <div class="app">
 <aside class="sidebar" id="side">
-  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Projeção não oficial · 14/12/2026</small></div></div>
+  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Projeção não oficial · 15/12/2026</small></div></div>
   <nav class="comps" aria-label="Competições">
     <button type="button" class="comp" data-go="lib" style="--c:#d4a62a"><span class="dot ic ic-lib"></span><b>Libertadores</b><small>Potes, sorteios e projeção</small></button>
     <button type="button" class="comp" data-go="sul" style="--c:#2f7bff"><span class="dot ic ic-sul"></span><b>Sul-Americana</b><small>Classificados, potes e projeção</small></button>
@@ -651,11 +653,11 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
     <a class="comp pj-go" href="#libertadores/projecao" data-proj="lib" style="--c:#e0584f"><span class="dot"></span><b>Projeção</b><small>Quem chega à final, artilheiro e seleção</small></a>
   </nav>
   <div><p class="nav-h">Nesta página</p><nav class="toc" id="toc" aria-label="Seções"></nav></div>
-  <div class="side-foot"><button type="button" data-go="log">Atualizações e fontes</button><p class="credit">Criado por <b>Riuler</b> · <span>@1921riuler</span></p><span>Escudos ilustrativos com as cores dos clubes. Não é um produto oficial da Conmebol.</span></div>
+  <div class="side-foot"><button type="button" data-go="log">Atualizações e fontes</button><p class="credit">Criado por <b>Riuler</b> · <span>@1921riuler</span></p><a class="side-more" href="https://1921riuler.github.io/" target="_blank" rel="noopener">Outros projetos @1921riuler ↗</a><span>Escudos ilustrativos com as cores dos clubes. Não é um produto oficial da Conmebol.</span></div>
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-14T22:05-03:00"><b>segunda-feira, 14/12/2026, às 22h05</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-15T21:06-03:00"><b>terça-feira, 15/12/2026, às 21h06</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -912,6 +914,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 15/12/2026, 21h06 (outros projetos).</b> No fim de cada página há agora links para os outros projetos @1921riuler (Monte seu time, Almanaque Celeste, Chances do Brasileirão e outros), e a barra lateral ganhou um link para a página inicial. Nenhum dado mudou.</li>
     <li><b>Atualização de 14/12/2026, 22h05 (Chile).</b> Play-off do Chile 4: <b>U. Católica 1×3 Everton</b> (Sofascore). O placar entrou fixo: o <b>Everton</b> é o Chile 4 na pré-Libertadores e a U. Católica vai à Fase 1 da Sul-Americana. O play-off saiu da lista de decisões em aberto das chances por clube; falta só a final da Colômbia (volta em 16/12).</li>
     <li><b>Atualização de 14/12/2026, 21h10 (tabela do ranking).</b> A tabela do Ranking Conmebol ainda mostrava como "Ainda pode" títulos que já foram decididos. Agora o bônus do campeão entra em "Hoje": <b>River Plate</b> (Clausura, +25), <b>Peñarol</b> (+50), <b>Alianza Lima</b> (+50), <b>Always Ready</b> (+50) e <b>Carabobo</b> (+50). Quem perdeu essas disputas (Boca, Rosario Central, Universitario, Sport Huancayo, Bolívar, The Strongest, Deportivo Táchira e os eliminados do Finalización colombiano) deixou de ter bônus possível; só Santa Fe e Bucaramanga seguem com +25 em aberto, até a volta da final em 16/12. Com isso o Alianza Lima (1.768,6) passa a U. de Chile (1.765) e sobe para 41º. Os potes e as chances já contavam esses títulos e não mudam.</li>
     <li><b>Atualização de 13/12/2026, 23h56 (Libertadores e Sul-Americana simuladas juntas + imagens).</b> "Simular uma edição" agora sorteia a mesma edição para as duas copas: os 3º colocados dos grupos da Libertadores seguem na Sul-Americana daquela edição, então os resultados não se contradizem. "Rodar as 10 mil de novo" refaz as duas projeções. Na edição sorteada há dois botões novos: a imagem do campeão (campanha, artilheiro, garçom e seleção da edição) e a imagem da Recopa 2028 (campeão da Libertadores × campeão da Sul-Americana).</li>
@@ -972,6 +975,7 @@ body[data-comp="sul"] .seg button[aria-pressed="true"]{background:var(--side)}
   </ul></div>
 </section>
 </div>
+<section class="more-proj" id="mais-projetos" aria-labelledby="mp-h"><div class="mp-top"><h2 id="mp-h">Outros projetos @1921riuler</h2><a href="https://1921riuler.github.io/" target="_blank" rel="noopener">Ver todos →</a></div><div class="mp-g"><a class="mp-c" style="--c:#43c493" href="https://1921riuler.github.io/monte-seu-time/" target="_blank" rel="noopener"><b>Monte seu time 2027</b><small>Elenco, orçamento e nota do time, com o Scout</small></a><a class="mp-c" style="--c:#7fa8ff" href="https://1921riuler.github.io/almanaque-celeste/" target="_blank" rel="noopener"><b>Almanaque Celeste</b><small>Cruzeiro de 1921 a 2026: jogos, artilheiros e adversários</small></a><a class="mp-c" style="--c:#f2c14e" href="https://1921riuler.github.io/chances-brasileirao/" target="_blank" rel="noopener"><b>Chances do Brasileirão</b><small>Título, Libertadores e Z4 rodada a rodada</small></a><a class="mp-c" style="--c:#ff8f6b" href="https://1921riuler.github.io/quanto-rende/" target="_blank" rel="noopener"><b>Quanto rende quem chega</b><small>Como a nota de um reforço muda na Série A</small></a><a class="mp-c" style="--c:#6ea8ff" href="https://1921riuler.github.io/custo-do-ponto/" target="_blank" rel="noopener"><b>Quanto custa um ponto</b><small>Gasto com futebol contra pontos e as SAFs</small></a><a class="mp-c" style="--c:#b48cff" href="https://1921riuler.github.io/fim-de-jogo/" target="_blank" rel="noopener"><b>Pontos no fim do jogo</b><small>Quem ganha e perde pontos depois dos 75 minutos</small></a><a class="mp-c" style="--c:#ff6b6b" href="https://1921riuler.github.io/troca-de-tecnico/" target="_blank" rel="noopener"><b>Trocar de técnico resolve?</b><small>142 trocas na Série A comparadas</small></a></div></section>
 <footer class="pagefoot">Guia Conmebol 2027 · criado por <b>Riuler</b> (@1921riuler) · projeção não oficial, sem vínculo com a Conmebol. Ao reproduzir, cite a fonte.</footer>
 </main></div>
 <script>
