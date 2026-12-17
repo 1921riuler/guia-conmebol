@@ -647,7 +647,21 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
 .upd b{font-weight:700}
 .upd-tz{color:var(--muted);font-size:.82rem}
 .upd-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-</style></head><body data-comp="lib">
+</style><style id="ofi-css">
+.ofi-list{display:grid;gap:6px;margin-top:8px}
+.ofi-row{display:grid;grid-template-columns:34px minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line,#e3e3e3);border-radius:10px;background:var(--card,#fff)}
+.ofi-row .k{font-weight:700;font-size:12px;color:var(--muted,#777)}
+.ofi-row .x{text-align:center;color:var(--muted,#777);font-size:12px}
+.ofi-row .s{display:flex;align-items:center;gap:7px;min-width:0}
+.ofi-row .s.r{justify-content:flex-end;text-align:right}
+.ofi-row .s span{min-width:0;line-height:1.25}
+.ofi-row .s small{display:block;font-size:11px;color:var(--muted,#777)}
+.ofi-row .crest{width:22px;height:25px;flex:none}
+.ofi-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ofi-cols h4{margin:4px 0 0;font-size:13px}
+@media (max-width:560px){.ofi-row{grid-template-columns:26px minmax(0,1fr) 12px minmax(0,1fr);padding:6px 8px;gap:6px}.ofi-row .s span{font-size:13px}}
+</style>
+</head><body data-comp="lib">
 <div class="scrim" id="scrim"></div>
 <div class="topbar"><button type="button" id="menu-btn" aria-controls="side" aria-expanded="false">Menu</button><div class="logo"><i></i>Guia Conmebol 2027</div></div>
 <div class="app">
@@ -667,7 +681,7 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-17T12:52-03:00"><b>quinta-feira, 17/12/2026, às 12h52</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-17T13:11-03:00"><b>quinta-feira, 17/12/2026, às 13h11</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -721,9 +735,28 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
   <div class="legend"><span><i class="st H"></i>Entra como campeão continental</span><span><i class="st C"></i>Vaga direta já garantida</span><span><i class="st P"></i>Vaga provável, depende de jogos</span></div>
   <details class="sec-notes"><summary>Como os cenários foram montados</summary><ul><li><b>Pontuação usada nos potes (4/12).</b> Os potes usam a pontuação atual do ranking (coluna "Hoje"). O bônus de um título ainda em disputa (+50 para campeão nacional, +25 para campeão de Apertura/Clausura) só é somado quando o campeão estiver definido: pelo resultado real ou pelos seus placares em "Jogos que faltam" ou nas opções do simulador. Antes, Bolívar, Atlético Nacional e Alianza Lima apareciam com o bônus já somado.</li><li><b>Simulador, opções fora do Brasil (29/11).</b> Argentina: se o Independiente ganhar o Clausura, entram direto (+25 pts) e a tabela anual perde uma vaga: o Independiente Rivadavia vai para a pré e o Gimnasia sai (a menos que seja ele o campeão). Boca e Rosario já estão classificados, então o título deles não abre vaga nova. Colômbia: o Atlético Nacional terminou em 1º na reclassificação (95 pts) e já tem vaga garantida. Se outro clube ganhar o Finalización, esse clube entra direto (+25) e o Nacional vai para a Fase 2 no lugar do Santa Fe, ou no lugar do próprio campeão, se for o América ou o Santa Fe. Peru: se o Huancayo eliminar o Universitario, o Huancayo vai à final e entra direto, e o Universitario vira Peru 3 (Fase 2). Brasil: Athletico-PR e Bahia têm 57 pontos, e o Athletico leva vantagem no número de vitórias (16 a 15). O Bahia só termina em 5º se fizer mais pontos que o Athletico na última rodada (Bahia × Atlético-MG e Athletico-PR × São Paulo, em 2/12); nesse caso ele vai direto à fase de grupos e o Athletico vai para a Fase 2 da pré. Se o Grêmio cair, os dois ficam na fase de grupos e nada muda nos potes. Chance estimada de cerca de 1 em 3 (estimativa própria). Chile: definido em 29/11, o U. de Chile é o vice. Em todos os casos os potes são remontados pelos pontos, com a mesma regra dos cenários salvos (pote 1 = campeão da Libertadores + 7 melhores; depois 8, 8 e 4). Bolívia, Uruguai, Venezuela e Paraguai não têm decisão pendente que mude os potes. As vagas do Equador que faltam (Equador 3 e a vaga da Copa Ecuador) saem da aba Equador de "Jogos que faltam".</li></ul></details>
 </section>
-<section id="lib-grupos" data-tab="sorteios" data-toc="Sorteio dos grupos">
-  <div class="sh"><div><span class="tag">Simulador</span><h2>Sorteio dos grupos</h2></div>
-    <p>Sorteie os 8 grupos com os potes atuais: um clube de cada pote por grupo e nunca dois clubes do mesmo país, com exceção dos 4 que vêm da pré. O campeão (Palmeiras) abre o Grupo A. Os vencedores da pré vêm do seu "Simulador da pré"; enquanto ele não estiver completo, aparecem como vagas.</p></div>
+<section id="lib-sorteio" data-tab="sorteios" data-toc="Pré-Libertadores: confrontos">
+<div class="sh"><div><span class="tag">Sorteio oficial · 17/12</span><h2>Pré-Libertadores: confrontos e placares</h2></div>
+    <p>Os confrontos são os do sorteio oficial de 17/12/2026. Marque os placares de ida e volta (ou use os placares aleatórios) e veja quem chega ao pote 4.</p></div>
+  <div class="panel psim" id="psim">
+    <div class="ps-top">
+      <div class="ps-tabs" id="ps-tabs" role="group" aria-label="Fase da pré-Libertadores"></div>
+      <div class="ps-act">
+        <button type="button" class="btn" id="ps-draw">Novo sorteio</button>
+        <button type="button" class="btn" id="ps-rand">Placares aleatórios</button>
+        <button type="button" class="btn pri" id="ps-all">Simular tudo</button>
+        <button type="button" class="btn" id="ps-clear">Limpar placares</button>
+      </div>
+    </div>
+    <p class="ps-note" id="ps-note"></p>
+    <div class="ties" id="ps-ties"></div>
+    <div class="ps-out" id="ps-out" aria-live="polite"></div>
+  </div>
+<details class="sec-notes"><summary>Regras usadas no simulador</summary><ul><li><b>Simulador da pré-Libertadores.</b> Usa os confrontos do sorteio oficial de 17/12/2026 (Fases 1 e 2) e o chaveamento fixo do regulamento na Fase 3. Se o cenário da aba "Vagas e potes" mudar algum clube, o simulador volta a sortear como antes: bombos pelo ranking e sem confronto entre clubes do mesmo país. Os placares aleatórios pesam a pontuação no ranking e o mando de campo, e ficam salvos só neste navegador.</li></ul></details>
+</section>
+<section id="lib-grupos" data-tab="sorteios" data-toc="Sorteio dos grupos (simulação)">
+  <div class="sh"><div><span class="tag">Simulação · sorteio real em 17/03</span><h2>Sorteio dos grupos</h2></div>
+    <p>Sorteie os 8 grupos com os potes atuais: um clube de cada pote por grupo e nunca dois clubes do mesmo país, com exceção dos 4 que vêm da pré. O campeão (Palmeiras) abre o Grupo A. O sorteio oficial dos grupos é em 17/03; até lá, esta seção é uma simulação. Os vencedores da pré vêm dos placares que você marcar acima, nos confrontos oficiais; enquanto eles não estiverem completos, aparecem como vagas.</p></div>
   <div class="panel sg" id="sg">
     <div class="sg-top"><button type="button" class="btn pri" id="sg-draw">Sortear de novo</button><span class="sg-me" id="sg-me"></span></div>
     <div class="sg-grid" id="sg-grid"></div>
@@ -770,48 +803,13 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
     <p>Os 19 clubes que começam nas fases preliminares neste cenário. Quem passa pelas três fases cai no pote 4, mesmo que tenha muitos pontos no ranking.</p></div>
   <div class="flow"><span class="step"><b>Fase 1</b> · 6 clubes → 3 avançam</span>→<span class="step"><b>Fase 2</b> · 13 + 3 = 16 → 8 avançam</span>→<span class="step"><b>Fase 3</b> · 8 → 4 vão ao pote 4</span><span>Perdedores da Fase 3 vão para a Sul-Americana.</span></div>
   <div class="panel card" id="lib-oficial" style="margin-bottom:12px">
-    <h3>Sorteio oficial da Fase 1 · 17/12/2026</h3>
-    <p class="small muted">O clube da esquerda joga a ida em casa; o da direita decide em casa na volta. Ida: 3/2. Volta: 10/2. Os vencedores (E1, E2 e E3) entram no pote 2 da Fase 2.</p>
-    <table class="mini"><thead><tr><th class="l">Chave</th><th class="l">Confronto</th></tr></thead><tbody>
-      <tr><td class="l">E1</td><td class="l">Real Potosí (BOL) × Melgar (PER)</td></tr>
-      <tr><td class="l">E2</td><td class="l">Deportivo La Guaira (VEN) × Nacional (URU)</td></tr>
-      <tr><td class="l">E3</td><td class="l">Recoleta (PAR) × Universidad Católica (EQU)</td></tr>
-    </tbody></table>
-    <h3 style="margin-top:14px">Sorteio oficial da Fase 2 · 17/12/2026</h3>
-    <p class="small muted">O clube da esquerda joga a ida em casa; o da direita (pote 1) decide em casa na volta. Ida: 17/2. Volta: 24/2. A Fase 3 não tem sorteio: C1 × C8, C2 × C7, C3 × C6 e C4 × C5.</p>
-    <table class="mini"><thead><tr><th class="l">Chave</th><th class="l">Confronto</th></tr></thead><tbody>
-      <tr><td class="l">C1</td><td class="l">Coquimbo Unido (CHI) × América de Cali (COL)</td></tr>
-      <tr><td class="l">C2</td><td class="l">Vencedor E1 (Real Potosí/Melgar) × Athletico-PR</td></tr>
-      <tr><td class="l">C3</td><td class="l">Vencedor E2 (La Guaira/Nacional) × Deportivo Táchira (VEN)</td></tr>
-      <tr><td class="l">C4</td><td class="l">Aucas (EQU) × Montevideo City Torque (URU)</td></tr>
-      <tr><td class="l">C5</td><td class="l">Vencedor E3 (Recoleta/Univ. Católica) × Libertad (PAR)</td></tr>
-      <tr><td class="l">C6</td><td class="l">Independiente Rivadavia (ARG) × The Strongest (BOL)</td></tr>
-      <tr><td class="l">C7</td><td class="l">Sport Huancayo (PER) × Atlético Nacional (COL)</td></tr>
-      <tr><td class="l">C8</td><td class="l">Everton (CHI) × Santos</td></tr>
-    </tbody></table>
-    <p class="small muted" style="margin-top:8px">Fonte: artes do sorteio da Conmebol Libertadores. Caminho dos brasileiros: Athletico-PR (C2) pode pegar o vencedor de Real Potosí/Melgar e depois o de C7; Santos (C8) enfrenta o Everton e depois o vencedor de C1.</p>
+    <h3>Sorteio oficial · 17/12/2026</h3>
+    <p class="small muted">À esquerda, quem joga a ida em casa; à direita, quem decide em casa na volta. A Fase 3 não tem sorteio: C1 × C8, C2 × C7, C3 × C6 e C4 × C5. Para marcar placares, use a aba <a href="#libertadores/sorteios">Sorteios</a>.</p>
+    <div id="lib-ofi-list"></div>
+    <p class="small muted" style="margin-top:8px">Fonte: artes do sorteio da Conmebol Libertadores. Brasileiros: o Athletico-PR (C2) pega o vencedor de Real Potosí × Melgar e, na Fase 3, o de C7; o Santos (C8) enfrenta o Everton e depois o vencedor de C1.</p>
   </div>
   <div class="pre" id="pre"></div>
   </section>
-<section id="lib-sorteio" data-tab="sorteios" data-toc="Simulador da pré">
-<div class="sh"><div><span class="tag">Simulador da prévia</span><h2>Sorteio e placares</h2></div>
-    <p>Sorteie os confrontos (ou troque os adversários no menu), marque os placares de ida e volta e veja quem chega ao pote 4. Os clubes seguem o cenário escolhido na aba "Vagas e potes".</p></div>
-  <div class="panel psim" id="psim">
-    <div class="ps-top">
-      <div class="ps-tabs" id="ps-tabs" role="group" aria-label="Fase da pré-Libertadores"></div>
-      <div class="ps-act">
-        <button type="button" class="btn" id="ps-draw">Novo sorteio</button>
-        <button type="button" class="btn" id="ps-rand">Placares aleatórios</button>
-        <button type="button" class="btn pri" id="ps-all">Simular tudo</button>
-        <button type="button" class="btn" id="ps-clear">Limpar placares</button>
-      </div>
-    </div>
-    <p class="ps-note" id="ps-note"></p>
-    <div class="ties" id="ps-ties"></div>
-    <div class="ps-out" id="ps-out" aria-live="polite"></div>
-  </div>
-<details class="sec-notes"><summary>Regras usadas no simulador</summary><ul><li><b>Simulador da pré-Libertadores.</b> O sorteio segue uma versão simplificada do regulamento: bombos pelo ranking (na Fase 1, os 3 melhores; na Fase 2, os 8 melhores entre os 13 que entram nela), sem confronto entre clubes do mesmo país e com chaveamento fixo na Fase 3. Os placares aleatórios pesam a pontuação no ranking e o mando de campo. O sorteio e os placares ficam salvos só neste navegador. A Conmebol divulga o regulamento do sorteio em dezembro.</li></ul></details>
-</section>
 <section id="lib-chances" data-tab="vagas" data-toc="Chances por clube">
   <div class="sh"><div><span class="tag">Probabilidades</span><h2>Onde cada clube entra</h2></div>
     <p>Só os clubes que ainda podem mudar de pote (ou entrar e sair da Libertadores), com a chance de cada destino. Parte só dos resultados oficiais e soma as decisões que faltam, cada uma com uma chance estimada; não muda com o que você marca. Quem já tem o destino certo não aparece. Bege: pré-Libertadores. Cinza: fora da Libertadores.</p></div>
@@ -851,23 +849,8 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
     <li>Colômbia: três melhores da reclassificação fora da Libertadores, mais o campeão da Copa Colombia (final Once Caldas × América em ida e volta, com datas previstas para 19/12 no Pascual Guerrero e 22/12 no Palogrande; se o América vencer, a vaga passa ao próximo da reclassificação). Bolívia: Nacional Potosí e Oriente Petrolero (garantidos), Aurora (provável; 5º a 7º da Liga) e a vaga do vice da Copa Bolívia, que ficou aberta porque o Real Potosí foi à Libertadores como Bolivia 4; a página a dá ao 8º, o Guabirá (regra a confirmar). Chile: Everton, Limache e La Serena (melhores da tabela fora da Libertadores, já definidos) e o perdedor do play-off Chile 4, entre a U. Católica e o campeão da Copa Chile. Paraguai: Cerro Porteño, Sportivo Trinidense, Guaraní e Sportivo Ameliano, pela tabela acumulada (fechada em 5/12). Uruguai: próximos da tabela anual; o Nacional, campeão da Copa AUF Uruguay, foi para a Libertadores e deixou uma vaga a mais na tabela.</li>
   </ul></details>
 </section>
-<section id="sul-fase1" data-tab="vagas" data-toc="Fase 1 (simulador)">
-  <div class="sh"><h2>Fase 1: confrontos e placares</h2><p>A partir de 2027 a Fase 1 tem ida e volta. Os quatro clubes de cada país se enfrentam em dois confrontos, e os vencedores vão à fase de grupos. Em 16/12 a Conmebol dividiu cada país em <b>dois bolilleros</b>: os dois mais bem colocados de cada país (bolillero 1) só podem enfrentar os outros dois (bolillero 2), e decidem em casa. O sorteio foi realizado em 17/12/2026, em Luque. Abaixo estão os confrontos oficiais; o simulador mais abaixo continua com sorteios aleatórios para você marcar placares.</p></div>
-  <div class="panel card" id="sul-oficial" style="margin-bottom:12px">
-    <h3>Sorteio oficial da Fase 1 · 17/12/2026</h3>
-    <p class="small muted">O clube da esquerda joga a ida em casa; o da direita (bolillero 1) decide em casa na volta. Ida: 2 a 4/3. Volta: 9 a 11/3. Sem gol fora; empate no agregado vai aos pênaltis.</p>
-    <table class="mini"><thead><tr><th class="l">País</th><th class="l">Confronto 1</th><th class="l">Confronto 2</th></tr></thead><tbody>
-      <tr><td class="l">Bolívia</td><td class="l">Nacional Potosí × Aurora</td><td class="l">Guabirá × Oriente Petrolero</td></tr>
-      <tr><td class="l">Chile</td><td class="l">Universidad Católica × Deportes La Serena</td><td class="l">Ñublense × Deportes Limache</td></tr>
-      <tr><td class="l">Colômbia</td><td class="l">Independiente Medellín × Once Caldas</td><td class="l">Deportivo Cali × Atlético Bucaramanga</td></tr>
-      <tr><td class="l">Equador</td><td class="l">Libertad × LDU Quito</td><td class="l">Guayaquil City × Barcelona</td></tr>
-      <tr><td class="l">Paraguai</td><td class="l">Guaraní × Cerro Porteño</td><td class="l">Sportivo Ameliano × Sportivo Trinidense</td></tr>
-      <tr><td class="l">Peru</td><td class="l">Cienciano × Sporting Cristal</td><td class="l">Cusco FC × Deportivo Garcilaso</td></tr>
-      <tr><td class="l">Uruguai</td><td class="l">Montevideo Wanderers × Deportivo Maldonado</td><td class="l">Albion × Racing Montevideo</td></tr>
-      <tr><td class="l">Venezuela</td><td class="l">Universidad Central × Portuguesa</td><td class="l">Estudiantes de Mérida × Academia Puerto Cabello</td></tr>
-    </tbody></table>
-    <p class="small muted" style="margin-top:8px">Fontes: Vermouth Deportivo, El Diez e O Curioso do Futebol (pares conferidos em mais de uma fonte; mando conforme o Vermouth Deportivo). Os confrontos da pré-Libertadores estão na aba Libertadores.</p>
-  </div>
+<section id="sul-fase1" data-tab="vagas" data-toc="Fase 1 (confrontos)">
+  <div class="sh"><h2>Fase 1: confrontos e placares</h2><p>A partir de 2027 a Fase 1 tem ida e volta. Os quatro clubes de cada país se enfrentam em dois confrontos, e os vencedores vão à fase de grupos. Em 16/12 a Conmebol dividiu cada país em <b>dois bolilleros</b>: os dois mais bem colocados de cada país (bolillero 1) só podem enfrentar os outros dois (bolillero 2), e decidem em casa. O sorteio foi realizado em 17/12/2026, em Luque, e os confrontos abaixo são os oficiais: em cima, quem joga a ida em casa (2 a 4/3); embaixo, o clube do bolillero 1, que decide em casa (9 a 11/3). Marque os placares para ver quem vai à fase de grupos. Fontes: Vermouth Deportivo, El Diez e O Curioso do Futebol.</p></div>
   <div class="panel psim">
     <div class="ps-top"><p class="ps-note" id="sul-f1n"></p><div class="ps-act"><button type="button" class="btn" id="sul-draw">Novo sorteio</button><button type="button" class="btn pri" id="sul-rand">Placares aleatórios</button><button type="button" class="btn" id="sul-clear">Limpar placares</button></div></div>
     <div class="ties" id="sul-ties"></div>
@@ -1046,6 +1029,7 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 17/12/2026, 13h11 (confrontos oficiais nos simuladores, com escudos).</b> A aba <b>Sorteios</b> da Libertadores agora abre com a pré-Libertadores do sorteio oficial (E1 a E3 e C1 a C8, com a Fase 3 no chaveamento fixo C1 × C8, C2 × C7, C3 × C6 e C4 × C5): não há mais sorteio aleatório nem troca de adversário, só os placares para marcar. O Sorteio dos grupos continua como simulação até o sorteio real, em 17/03. Na Sul-Americana, a Fase 1 também passou a usar os 16 confrontos oficiais. As projeções das duas copas usam esses confrontos. O quadro do sorteio na aba Vagas e potes ganhou escudos, e entraram os escudos de Deportes La Serena, Deportes Limache e Albion (Wikipedia); o Aurora também passou a mostrar o escudo.</li>
     <li><b>Atualização de 17/12/2026, 12h52 (sorteio das fases preliminares).</b> A Conmebol sorteou em 17/12, em Luque, os confrontos da pré-Libertadores e da Fase 1 da Sul-Americana. <b>Libertadores:</b> novo quadro com o sorteio oficial da Fase 1 (Real Potosí × Melgar, Deportivo La Guaira × Nacional e Recoleta × Universidad Católica) e da Fase 2 (C1 a C8); entre os brasileiros, o Athletico-PR (C2) espera o vencedor de Real Potosí × Melgar e o Santos (C8) enfrenta o Everton. <b>Sul-Americana:</b> novo quadro com os 16 confrontos oficiais da Fase 1, dois por país; o clube do bolillero 1 decide em casa. Os simuladores continuam com sorteios aleatórios para marcar placares. Fontes: artes do sorteio da Conmebol Libertadores; Vermouth Deportivo, El Diez e O Curioso do Futebol.</li>
     <li><b>Atualização de 17/12/2026, 00h10 (potes da Fase 1 da Sul-Americana, final da Colômbia e autores dos gols).</b> <b>Sul-Americana:</b> a Conmebol divulgou em 16/12 os bolilleros da Fase 1. Em cada país, os dois mais bem colocados (bolillero 1) só enfrentam os outros dois (bolillero 2) e decidem em casa; o simulador da Fase 1 agora sorteia assim e usa as listas oficiais: Bolívia (Oriente Petrolero e Aurora × Nacional Potosí e Guabirá), Chile (Deportes Limache e Deportes La Serena × Ñublense e U. Católica), Colômbia (Once Caldas e Bucaramanga × Independiente Medellín e Deportivo Cali), Equador (LDU e Barcelona × Libertad e Guayaquil City), Paraguai (Cerro Porteño e Sportivo Trinidense × Guaraní e Sportivo Ameliano), Peru (Deportivo Garcilaso e Sporting Cristal × Cusco e Cienciano), Uruguai (Racing e Deportivo Maldonado × Montevideo Wanderers e Albion) e Venezuela (Puerto Cabello e Portuguesa × Universidad Central e Estudiantes de Mérida). O sorteio é em 17/12, às 13h de Brasília. <b>Colômbia:</b> o <b>Santa Fe</b> é campeão do Finalización: perdeu a ida por 0×2 em casa, venceu a volta por 3×1 em Bucaramanga e ganhou nos pênaltis por 4×3 (Sofascore). Ele vai à fase de grupos da Libertadores com +25 no ranking; o América de Cali fica como Colômbia 4 na pré (Fase 2), e Bucaramanga e Once Caldas vão ao bolillero 1 da Sul-Americana. Era a última decisão nacional em aberto: os potes e as chances por clube não têm mais nada pendente. <b>Histórico:</b> os autores dos gols da Libertadores 2019 e 2020 e da Sul-Americana de 2019 a 2026 (cerca de 3.300 gols de 1.360 jogos, Sofascore) entraram na Página do clube: artilharia, painel de cada jogador e lista de jogos com autores agora estão completos nessas edições.</li>
     <li><b>Atualização de 15/12/2026, 23h23 (Brasileiros e escudos europeus).</b> Nova vista <b>Brasileiros</b>, na barra lateral (#brasileiros): os clubes do Brasil classificados para a Libertadores e a Sul-Americana 2027 com a vaga de cada um, a chance de cada um chegar a cada fase nas 10 mil edições simuladas, os adversários mais prováveis no grupo de cada brasileiro, os títulos por país, os campeões brasileiros, os clubes brasileiros com mais história nas copas, o retrospecto do Brasil contra cada país e o confronto Brasil × Argentina desde 1960 (jogos, mata-matas por década e finais). No ranking do Mundial 2029, os 12 clubes europeus ganharam escudo (imagens da Wikipédia). Correção: em finais decididas nos pênaltis até 2018, o placar dos pênaltis aparecia invertido no histórico da Página do clube (por exemplo, São Paulo 3×2 Newell's em 1992).</li>
@@ -1097,7 +1081,7 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
     <li><b>Chile, Colômbia, Bolívia e Uruguai (atualização de 2/12).</b> <b>Chile:</b> a 29ª rodada (29/11) deixou Colo-Colo campeão com 65 pontos, U. de Chile 57 (Chile 2 já garantido), U. Católica 52 (3º, vai ao play-off da pré contra o campeão da Copa Chile) e Coquimbo Unido 44. A última rodada é em 5 e 6/12 e não muda os potes. <b>Colômbia:</b> nos quadrangulares, Grupo A: Medellín 6 pontos, Nacional 5 (3 jogos), Santa Fe 4 (3 jogos) e Once Caldas 4; o Once Caldas venceu o Medellín por 2×1 em 2/12 (dado só na Wikipédia). Nacional × Santa Fe, de 2/12 à noite, ficou sem resultado nas fontes. Grupo B: Millonarios 8, América 5, Bucaramanga 5 e Deportivo Cali 2. Faltam duas rodadas em cada grupo (5 a 9/12) e a final em ida e volta, prevista até 22/12; segue só como opção no simulador. <b>Bolívia:</b> Bolívar e Always Ready empatam com 64 pontos, com duas rodadas por jogar, e o título segue em aberto. O Strongest (52) está em 3º, e a disputa pelo 4º lugar (Bolivia 4, Fase 1) tem Real Potosí com 46, Aurora e Oriente com 42. A fonte diverge na ordem dos líderes (Wikipédia põe o Bolívar em 1º, o Futbol Argentino o Always Ready). <b>Uruguai:</b> a final ainda não começou; a ida é em 3/12 no Parque Viera (Liverpool) e a volta em 6/12, no Campeón del Siglo.</li>
     <li>Base: projeção ao vivo do classificacaogeral.com.br (cálculo de 18/11/2026 01:27 UTC), que reproduz os 307 clubes do ranking oficial 2026. Somei 50 pts a Colo-Colo e Independiente del Valle, campeões já confirmados. A Conmebol pode mudar critérios antes de publicar o ranking 2027.</li>
     <li><b>Bolívia (atualização de 29/11).</b> O Always Ready empatou 0×0 com o Real Potosí em Potosí, em 25/11, e ficou com a Copa Bolívia. Como ele já tem vaga pela Liga (disputa o título com o Bolívar, com 4 rodadas por jogar), a vaga Bolivia 3 passa ao 3º colocado da Liga: o The Strongest sai da Fase 1 e entra na Fase 2. A vaga Bolivia 4 (Fase 1) fica com o 4º colocado, ainda em disputa, e aparece como "a definir". A pontuação do ranking não muda, porque título de copa nacional não dá bônus.</li>
-    <li><b>Simulador da pré-Libertadores.</b> O sorteio segue uma versão simplificada do regulamento: bombos pelo ranking (na Fase 1, os 3 melhores; na Fase 2, os 8 melhores entre os 13 que entram nela), sem confronto entre clubes do mesmo país e com chaveamento fixo na Fase 3. Os placares aleatórios pesam a pontuação no ranking e o mando de campo. O sorteio e os placares ficam salvos só neste navegador. A Conmebol divulga o regulamento do sorteio em dezembro.</li>
+    <li><b>Simulador da pré-Libertadores.</b> Usa os confrontos do sorteio oficial de 17/12/2026 (Fases 1 e 2) e o chaveamento fixo do regulamento na Fase 3; se o cenário mudar algum clube, volta a sortear pelos bombos do ranking. Os placares aleatórios pesam a pontuação no ranking e o mando de campo, e ficam salvos só neste navegador.</li>
     <li><b>Simulador, opções fora do Brasil (29/11).</b> Argentina: se Independiente, Barracas ou Gimnasia (LP) ganharem o Clausura, entram direto (+25 pts) e a tabela anual perde uma vaga: o Independiente Rivadavia vai para a pré e o Gimnasia sai (a menos que seja ele o campeão). Boca e Rosario já estão classificados, então o título deles não abre vaga nova. Colômbia: o Atlético Nacional terminou em 1º na reclassificação (95 pts) e já tem vaga garantida. Se outro clube ganhar o Finalización, esse clube entra direto (+25) e o Nacional vai para a Fase 2 no lugar do Santa Fe, ou no lugar do próprio campeão, se for o América ou o Santa Fe. Peru: se o Huancayo eliminar o Universitario, o Huancayo vai à final e entra direto, e o Universitario vira Peru 3 (Fase 2). Chile: com 2 rodadas por jogar, o U. de Chile tem 54 pontos e a U. Católica 49. Se a Católica terminar como vice, ela entra direto e o U. de Chile vai ao play-off da pré. Em todos os casos os potes são remontados pelos pontos, com a mesma regra dos cenários salvos (pote 1 = campeão da Libertadores + 7 melhores; depois 8, 8 e 4). Equador, Bolívia, Uruguai, Venezuela e Paraguai não têm decisão pendente que mude os potes.</li>
     <li><b>Novidade (30/11): Jogos que faltam.</b> Nova seção na Libertadores para simular os placares das decisões nacionais em aberto: a 38ª rodada do Brasileirão (os 10 jogos de 2/12, com a classificação recalculada por pontos, vitórias, saldo e gols pró), o mata-mata do Clausura argentino (semifinais e final), a volta da semifinal peruana, a Final Absoluta venezuelana e a final uruguaia. Cada resultado definido passa a valer nos potes, na pré-Libertadores e nos classificados à Sul-Americana, e trava a opção correspondente do simulador de potes. A ordem do 6º ao 8º lugar do Brasileirão também segue os placares marcados. Colômbia (quadrangulares) e Bolívia continuam só como opções no simulador. Os placares ficam salvos só neste navegador.</li>
     <li><b>Atualização de 29/11, 23h30 (jogos que terminaram mais tarde).</b> Argentina: Boca 1×0 Gimnasia (LP), gol de Enner Valencia na prorrogação, depois de 0×0 no tempo normal. As semifinais do Clausura (5 e 6/12) são River × Independiente e Rosario Central × Boca. O Gimnasia perde a chance do bônus e saiu do simulador, que agora só tem o Independiente como campeão que abre vaga nova. Brasileirão: Atlético-MG 0×2 Vasco (Bruno Duarte e Lescano). O Galo fica com 52 pontos, em 8º, e o Santos (53) confirma o 7º lugar com uma rodada por jogar. Venezuela: Deportivo Táchira 2×1 Carabobo (Pollero e Sosa; Eric Ramírez descontou), e o Táchira é campeão do Clausura. Como o Carabobo ganhou o Apertura, os dois decidem a Final Absoluta em dezembro. A página mantém o Táchira, favorito, na fase de grupos e o Carabobo na pré. Se o Carabobo ganhar a Final Absoluta, os dois trocam de lugar. Colômbia: Independiente Medellín 1×0 Once Caldas (John Montaño, aos 80'). O Medellín assume a liderança do Grupo A, e o Once Caldas é o último do grupo. Os potes não mudam.</li>
@@ -1148,6 +1132,7 @@ const CFALL = {BRA:['#1f6b3a','#f2c14e'],ARG:['#6cace4','#ffffff'],URU:['#5aa6e0
 function code(n){ const w = n.replace(/\(.*?\)/g,'').replace(/^(U\.|Deportivo|Club|CA|Universidad)\s+/,'').trim(); return (w.length<=3?w:w.slice(0,3)).toUpperCase(); }
 const LOGOS = {"Am\u00e9rica de Cali": "escudos/america-de-cali.webp", "Barcelona (EQU)": "escudos/barcelona-equ.webp", "Botafogo": "escudos/botafogo.webp", "Coquimbo Unido": "escudos/coquimbo-unido.webp", "Carabobo": "escudos/carabobo.webp", "Cerro Porte\u00f1o": "escudos/cerro-porteno.webp", "Montevideo City Torque": "escudos/montevideo-city-torque.webp", "Defensa y Justicia": "escudos/defensa-y-justicia.webp", "Fluminense": "escudos/fluminense.webp", "Fortaleza": "escudos/fortaleza.webp", "Deportivo Garcilaso": "escudos/deportivo-garcilaso.webp", "Independiente": "escudos/independiente.webp", "Deportivo La Guaira": "escudos/deportivo-la-guaira.webp", "Libertad": "escudos/libertad.webp", "Melgar": "escudos/melgar.webp", "Metropolitanos": "escudos/metropolitanos.webp", "Nacional (PAR)": "escudos/nacional-par.webp", "Nacional (URU)": "escudos/nacional-uru.webp", "Newell's Old Boys": "escudos/newell-s-old-boys.webp", "Racing (URU)": "escudos/racing-uru.webp", "Racing": "escudos/racing.webp", "Recoleta": "escudos/recoleta.webp", "San Lorenzo": "escudos/san-lorenzo.webp", "Santa Fe": "escudos/santa-fe.webp", "Santos": "escudos/santos.webp", "Sporting Cristal": "escudos/sporting-cristal.webp", "The Strongest": "escudos/the-strongest.webp", "Talleres": "escudos/talleres.webp", "U. Cat\u00f3lica (EQU)": "escudos/u-catolica-equ.webp", "U. Cat\u00f3lica (CHI)": "escudos/u-catolica-chi.webp", "V\u00e9lez Sarsfield": "escudos/velez-sarsfield.webp", "Alianza Lima": "escudos/alianza-lima.webp", "Always Ready": "escudos/always-ready.webp", "Argentinos Juniors": "escudos/argentinos-juniors.webp", "Athletico-PR": "escudos/athletico-pr.webp", "Atl\u00e9tico-MG": "escudos/atletico-mg.webp", "Atl\u00e9tico Nacional": "escudos/atletico-nacional.webp", "Bahia": "escudos/bahia.webp", "Belgrano": "escudos/belgrano.webp", "Boca Juniors": "escudos/boca-juniors.webp", "Bol\u00edvar": "escudos/bolivar.webp", "Bragantino": "escudos/bragantino.webp", "Cear\u00e1": "escudos/ceara.webp", "Colo-Colo": "escudos/colo-colo.webp", "Corinthians": "escudos/corinthians.webp", "Coritiba": "escudos/coritiba.webp", "Cruzeiro": "escudos/cruzeiro.webp", "Independiente del Valle": "escudos/independiente-del-valle.webp", "Estudiantes": "escudos/estudiantes.webp", "Flamengo": "escudos/flamengo.webp", "Gimnasia La Plata": "escudos/gimnasia-la-plata.webp", "Gr\u00eamio": "escudos/gremio.webp", "Internacional": "escudos/internacional.svg", "Junior": "escudos/junior.webp", "Lan\u00fas": "escudos/lanus.webp", "LDU Quito": "escudos/ldu-quito.webp", "Macar\u00e1": "escudos/macara.webp", "Mirassol": "escudos/mirassol.webp", "Olimpia": "escudos/olimpia.webp", "Palmeiras": "escudos/palmeiras.webp", "Pe\u00f1arol": "escudos/penarol.webp", "Independiente Rivadavia": "escudos/independiente-rivadavia.webp", "River Plate": "escudos/river-plate.webp", "Rosario Central": "escudos/rosario-central.webp", "S\u00e3o Paulo": "escudos/sao-paulo.webp", "Deportivo T\u00e1chira": "escudos/deportivo-tachira.webp", "U. de Chile": "escudos/u-de-chile.webp", "Universitario": "escudos/universitario.webp", "Vasco da Gama": "escudos/vasco-da-gama.webp", "Barracas Central": "escudos/barracas-central.webp", "Cienciano": "escudos/cienciano.webp", "Cusco": "escudos/cusco.webp", "Deportes Tolima": "escudos/deportes-tolima.webp", "Deportivo Cali": "escudos/deportivo-cali.webp", "Deportivo Maldonado": "escudos/deportivo-maldonado.webp", "Independiente Medell\u00edn": "escudos/independiente-medellin.webp", "Instituto": "escudos/instituto.webp", "Liverpool (URU)": "escudos/liverpool-uru.webp", "Millonarios": "escudos/millonarios.webp", "Once Caldas": "escudos/once-caldas.webp", "Real Potos\u00ed": "escudos/real-potosi.webp", "Vit\u00f3ria": "escudos/vitoria.webp", "Sportivo Trinidense": "escudos/sportivo-trinidense.webp", "Trinidense": "escudos/trinidense.webp", "Emelec": "escudos/emelec.webp", "Palestino": "escudos/palestino.webp", "Guaran\u00ed": "escudos/guarani.webp", "Cuiab\u00e1": "escudos/cuiaba.webp", "Crici\u00fama": "escudos/criciuma.webp", "Paysandu": "escudos/paysandu.webp", "Paran\u00e1": "escudos/parana.webp", "Santo Andr\u00e9": "escudos/santo-andre.webp", "N\u00e1utico": "escudos/nautico.webp", "Ava\u00ed": "escudos/avai.webp", "Sport Huancayo": "escudos/sport-huancayo.webp", "Aucas": "escudos/aucas.webp", "Guayaquil City": "escudos/guayaquil-city.webp", "Puerto Cabello": "escudos/puerto-cabello.webp", "Universidad Central": "escudos/universidad-central.webp", "Estudiantes de M\u00e9rida": "escudos/estudiantes-de-merida.webp", "Bucaramanga": "escudos/bucaramanga.webp", "Libertad (EQU)": "escudos/libertad-equ.webp", "Portuguesa FC (Venezuela)": "escudos/portuguesa-fc-venezuela.webp", "Figueirense": "escudos/figueirense.webp", "Joinville": "escudos/joinville.webp", "Portuguesa": "escudos/portuguesa.webp", "Guarani FC": "escudos/guarani-fc.webp", "Platense": "escudos/platense.svg", "Caracas": "escudos/caracas.webp", "Jorge Wilstermann": "escudos/jorge-wilstermann.webp", "Hurac\u00e1n": "escudos/huracan.webp", "Tigre": "escudos/tigre.webp", "Atl\u00e9tico Goianiense": "escudos/atletico-goianiense.webp", "El Nacional": "escudos/el-nacional.webp", "Cobreloa": "escudos/cobreloa.webp", "Uni\u00f3n Espa\u00f1ola": "escudos/union-espanola.webp", "Col\u00f3n Santa Fe": "escudos/colon-santa-fe.webp", "Huachipato": "escudos/huachipato.webp", "Deportivo Pereira": "escudos/deportivo-pereira.webp", "Am\u00e9rica": "escudos/america.webp", "Godoy Cruz": "escudos/godoy-cruz.webp", "Central C\u00f3rdoba": "escudos/central-cordoba.webp", "Defensor Sporting Club": "escudos/defensor-sporting-club.webp", "Audax Italiano": "escudos/audax-italiano.webp", "Danubio": "escudos/danubio.webp", "Am\u00e9rica Mineiro": "escudos/america-mineiro.webp", "Delf\u00edn": "escudos/delfin.webp", "Uni\u00f3n La Calera": "escudos/union-la-calera.webp", "Mushuc Runa": "escudos/mushuc-runa.webp", "Oriente Petrolero": "escudos/oriente-petrolero.webp", "Guadalajara": "escudos/guadalajara.webp", "Arsenal de Sarand\u00ed": "escudos/arsenal-de-sarandi.webp", "Nacional Potos\u00ed": "escudos/nacional-potosi.webp", "Blooming": "escudos/blooming.webp", "Uni\u00f3n Santa Fe": "escudos/union-santa-fe.webp", "Goi\u00e1s": "escudos/goias.webp", "Deportivo Cuenca": "escudos/deportivo-cuenca.webp", "Montevideo Wanderers": "escudos/montevideo-wanderers.webp", "Sportivo Ameliano": "escudos/sportivo-ameliano.webp", "\u00d1ublense": "escudos/nublense.webp", "Boston River": "escudos/boston-river.webp", "San Antonio Bulo Bulo": "escudos/san-antonio-bulo-bulo.webp", "Cerro Largo": "escudos/cerro-largo.webp", "Monagas": "escudos/monagas.webp", "Sportivo Luque\u00f1o": "escudos/sportivo-luqueno.webp", "Tigres": "escudos/tigres.webp", "Cruz Azul": "escudos/cruz-azul.webp", "Universidad C\u00e9sar Vallejo": "escudos/universidad-cesar-vallejo.webp", "Banfield": "escudos/banfield.webp", "Patronato": "escudos/patronato.webp", "Everton de Vi\u00f1a del Mar": "escudos/everton-de-vina-del-mar.webp", "Juventud de Las Piedras": "escudos/juventud-de-las-piedras.webp", "S\u00e3o Caetano": "escudos/sao-caetano.webp", "River Plate (Montevideo)": "escudos/river-plate-montevideo.webp", "Atl\u00e9tico Tucum\u00e1n": "escudos/atletico-tucuman.webp", "La Equidad": "escudos/la-equidad.webp", "Deportes Iquique": "escudos/deportes-iquique.webp", "Toluca": "escudos/toluca.webp", "Independiente Petrolero": "escudos/independiente-petrolero.webp", "Cobresal": "escudos/cobresal.webp", "Deportivo Lara": "escudos/deportivo-lara.webp", "Guaire\u00f1a": "escudos/guairena.webp", "Atl\u00e9tico Grau": "escudos/atletico-grau.webp", "Pachuca": "escudos/pachuca.webp", "Sol de Am\u00e9rica": "escudos/sol-de-america.webp", "Pumas UNAM": "escudos/pumas-unam.webp", "Deportivo Riestra": "escudos/deportivo-riestra.webp", "Chapecoense": "escudos/chapecoense.webp", "Magallanes": "escudos/magallanes.webp", "Alianza": "escudos/alianza.webp", "Bella Vista": "escudos/bella-vista.webp", "Atlas": "escudos/atlas.webp", "12 de Octubre": "escudos/12-de-octubre.webp", "River Plate (Asunci\u00f3n)": "escudos/river-plate-asuncion.webp", "Alianza Atl\u00e9tico": "escudos/alianza-atletico.webp", "Zamora FC": "escudos/zamora-fc.webp", "9 de Octubre": "escudos/9-de-octubre.webp", "Tacuary": "escudos/tacuary.webp", "C\u00facuta": "escudos/cucuta.webp", "Rentistas": "escudos/rentistas.webp", "Deportivo Binacional": "escudos/deportivo-binacional.webp", "Ayacucho": "escudos/ayacucho.webp", "Deportivo Galicia": "escudos/deportivo-galicia.webp", "Minerv\u00e9n": "escudos/minerven.webp", "Guabir\u00e1": "escudos/guabira.webp", "General Caballero": "escudos/general-caballero.webp", "Sport": "escudos/sport.webp", "Santos Laguna": "escudos/santos-laguna.webp", "Ponte Preta": "escudos/ponte-preta.webp", "Santiago Wanderers": "escudos/santiago-wanderers.webp", "Rayo Zuliano": "escudos/rayo-zuliano.webp", "Real Tomayapo": "escudos/real-tomayapo.webp", "Juan Aurich": "escudos/juan-aurich.webp", "Monarcas Morelia": "escudos/monarcas-morelia.webp", "Progreso": "escudos/progreso.webp", "Defensor Lima": "escudos/defensor-lima.webp", "Mar\u00edtimo": "escudos/maritimo.webp", "Uni\u00f3n Atl\u00e9tico Maracaibo": "escudos/union-atletico-maracaibo.webp", "Uni\u00f3n Huaral": "escudos/union-huaral.webp", "Sport Boys": "escudos/sport-boys.webp", "Olmedo": "escudos/olmedo.webp", "Mineros de Guayana": "escudos/mineros-de-guayana.webp", "Club Tijuana": "escudos/club-tijuana.webp", "Ferro Carril Oeste": "escudos/ferro-carril-oeste.webp", "Le\u00f3n": "escudos/leon.webp", "Universidad San Mart\u00edn de Porres": "escudos/universidad-san-martin-de-porres.webp", "\u00c1guilas Doradas": "escudos/aguilas-doradas.webp", "Atl\u00e9tico Colegiales": "escudos/atletico-colegiales.webp", "Deportes Concepci\u00f3n": "escudos/deportes-concepcion.webp", "Monterrey": "escudos/monterrey.webp", "Royal Pari": "escudos/royal-pari.webp", "Universitario de Sucre": "escudos/universitario-de-sucre.webp", "Club Aurora": "escudos/club-aurora.webp", "Am\u00e9rica de Quito": "escudos/america-de-quito.webp", "2 de Mayo": "escudos/2-de-mayo.webp", "Chiapas F.C.": "escudos/chiapas-f-c.webp", "Necaxa": "escudos/necaxa.webp", "Orense": "escudos/orense.webp", "T\u00e9cnico Universitario": "escudos/tecnico-universitario.webp", "Universitario de Vinto": "escudos/universitario-de-vinto.webp", "Alfonso Ugarte": "escudos/alfonso-ugarte.webp", "Boyac\u00e1 Chic\u00f3": "escudos/boyaca-chico.webp", "Pepeganga": "escudos/pepeganga.webp", "Quilmes": "escudos/quilmes.webp", "Plaza Colonia": "escudos/plaza-colonia.webp", "Uni\u00f3n San Felipe": "escudos/union-san-felipe.webp", "Chaco Petrolero": "escudos/chaco-petrolero.webp", "Juventude": "escudos/juventude.webp", "Paulista": "escudos/paulista.webp", "Uni\u00f3n Magdalena": "escudos/union-magdalena.webp", "Deportivo Pasto": "escudos/deportivo-pasto.webp", "Sport Boys Warnes": "escudos/sport-boys-warnes.webp", "Curic\u00f3 Unido": "escudos/curico-unido.webp", "Espoli": "escudos/espoli.webp", "Trujillanos": "escudos/trujillanos.webp", "Deportivo Anzo\u00e1tegui": "escudos/deportivo-anzoategui.webp", "Rangers de Talca": "escudos/rangers-de-talca.webp", "LDU Loja": "escudos/ldu-loja.webp", "Bangu": "escudos/bangu.webp", "Coronel Bolognesi": "escudos/coronel-bolognesi.webp", "Universitario de La Paz": "escudos/universitario-de-la-paz.webp", "Carlos A. Mannucci": "escudos/carlos-a-mannucci.webp", "Deportivo Municipal": "escudos/deportivo-municipal.webp", "Santa Cruz": "escudos/santa-cruz.webp", "Deportivo Santan\u00ed": "escudos/deportivo-santani.webp", "Independiente FBC": "escudos/independiente-fbc.webp", "Atl\u00e9tico Torino": "escudos/atletico-torino.webp", "Club General D\u00edaz": "escudos/club-general-diaz.webp", "Jaguares de C\u00f3rdoba": "escudos/jaguares-de-cordoba.webp", "Rampla Juniors": "escudos/rampla-juniors.webp", "Bras\u00edlia": "escudos/brasilia.webp", "Sport Ancash": "escudos/sport-ancash.webp", "Comerciantes Unidos": "escudos/comerciantes-unidos.webp", "Fuerza Amarilla": "escudos/fuerza-amarilla.webp", "Patriotas Boyac\u00e1": "escudos/patriotas-boyaca.webp", "Alajuelense": "escudos/alajuelense.webp", "Atl\u00e9tico Huila": "escudos/atletico-huila.webp", "Central Espa\u00f1ol": "escudos/central-espanol.webp", "El Tanque Sisley": "escudos/el-tanque-sisley.webp", "Envigado": "escudos/envigado.webp", "Everest Guayaquil": "escudos/everest-guayaquil.webp", "Gr\u00eamio Barueri": "escudos/gremio-barueri.webp", "Motagua": "escudos/motagua.webp", "Puebla": "escudos/puebla.webp", "Uni\u00f3n Comercio": "escudos/union-comercio.webp", "Yaracuyanos": "escudos/yaracuyanos.webp"};
 Object.assign(LOGOS, {"Arsenal": "escudos/eu-arsenal.webp", "Paris Saint-Germain": "escudos/eu-psg.webp", "Bayern de Munique": "escudos/eu-bayern.webp", "Real Madrid": "escudos/eu-real-madrid.webp", "Barcelona": "escudos/eu-barcelona-esp.webp", "Liverpool": "escudos/eu-liverpool.webp", "Atlético de Madrid": "escudos/eu-atletico-madrid.webp", "Sporting": "escudos/eu-sporting-cp.webp", "Manchester City": "escudos/eu-manchester-city.webp", "Galatasaray": "escudos/eu-galatasaray.webp", "Inter de Milão": "escudos/eu-inter.webp", "Borussia Dortmund": "escudos/eu-dortmund.webp"}); // escudos europeus (Wikipedia), ranking do Mundial 2029
+Object.assign(LOGOS, {"Deportes La Serena": "escudos/deportes-la-serena.webp", "Deportes Limache": "escudos/deportes-limache.webp", "Albion": "escudos/albion.webp"}); if (LOGOS["Club Aurora"] && !LOGOS["Aurora"]) LOGOS["Aurora"] = LOGOS["Club Aurora"]; // sorteio da Sula 17/12 (escudos da Wikipedia)
 function crest(n, c, lg){
   if (LOGOS[n]) return `<img class="crest${lg?' lg':''}" src="${LOGOS[n]}" alt="" loading="lazy">`;
   let [p, s, k] = CLUB[n] || [...(CFALL[c] || ['#444','#ddd']), code(n)];
@@ -1432,9 +1417,32 @@ function renderRanking(){
 }
 [fc, fn].forEach(e => e.addEventListener('change', renderRanking)); fq.addEventListener('input', renderRanking);
 
-// ===== Simulador da pré-Libertadores: sorteio, adversários, placares; vencedores da Fase 3 vão ao pote 4 =====
+// ===== Sorteio oficial das fases preliminares (Conmebol, Luque, 17/12/2026) =====
+// pré: [bombo 1 (decide em casa), adversário (manda a ida)]; 'W:1-i' = vencedor do jogo E(i+1) da Fase 1
+window.PRE_OFI = {
+  1: [['Melgar', 'Real Potosí'], ['Nacional (URU)', 'Deportivo La Guaira'], ['U. Católica (EQU)', 'Recoleta']],
+  2: [['América de Cali', 'Coquimbo Unido'], ['Athletico-PR', 'W:1-0'], ['Deportivo Táchira', 'W:1-1'], ['Montevideo City Torque', 'Aucas'],
+      ['Libertad', 'W:1-2'], ['The Strongest', 'Independiente Rivadavia'], ['Atlético Nacional', 'Sport Huancayo'], ['Santos', 'Everton de Viña del Mar']]
+};
+// Sula, Fase 1: [bolillero 2 (manda a ida), bolillero 1 (decide em casa)]
+window.SUL_OFI = {
+  BOL: [['Nacional Potosí', 'Aurora'], ['Guabirá', 'Oriente Petrolero']],
+  CHI: [['U. Católica (CHI)', 'Deportes La Serena'], ['Ñublense', 'Deportes Limache']],
+  COL: [['Independiente Medellín', 'Once Caldas'], ['Deportivo Cali', 'Bucaramanga']],
+  EQU: [['Libertad (EQU)', 'LDU Quito'], ['Guayaquil City', 'Barcelona (EQU)']],
+  PAR: [['Guaraní', 'Cerro Porteño'], ['Sportivo Ameliano', 'Sportivo Trinidense']],
+  PER: [['Cienciano', 'Sporting Cristal'], ['Cusco', 'Deportivo Garcilaso']],
+  URU: [['Montevideo Wanderers', 'Deportivo Maldonado'], ['Albion', 'Racing (URU)']],
+  VEN: [['Universidad Central', 'Portuguesa FC (Venezuela)'], ['Estudiantes de Mérida', 'Puerto Cabello']]
+};
+// linha "mandante da ida × quem decide em casa", com escudos
+window.ofiRow = (k, a, ac, b, bc, atxt, asub) => `<div class="ofi-row"><span class="k">${esc(k)}</span>` +
+  `<span class="s">${a ? crest(a, ac) : '<span class="crest ph"></span>'}<span>${esc(a || atxt)}${asub ? `<small>${esc(asub)}</small>` : ''}</span></span><span class="x">×</span>` +
+  `<span class="s r"><span>${esc(b)}</span>${crest(b, bc)}</span></div>`;
+// ===== Simulador da pré-Libertadores: confrontos oficiais, placares; vencedores da Fase 3 vão ao pote 4 =====
 window.preSim = (() => {
-  const LS = 'preSim-v1', PH = {1: 'F1', 2: 'F2', 3: 'F3'};
+  const LS = 'preSim-v2', PH = {1: 'E', 2: 'C', 3: 'F3'};
+  let ofi = false;
   let teams = [], sig = '', draw = null, res = {}, tab = 1;
   const keyT = t => t.n === 'A definir' ? 'TBD-' + t.c : t.n;
   const label = t => t.n === 'A definir' ? 'A definir (' + (COUNTRIES[t.c] || t.c) + ')' : t.n;
@@ -1447,7 +1455,7 @@ window.preSim = (() => {
   function resolve(ref){
     if (ref.startsWith('T:')) { const t = byKey(ref.slice(2)); return {t, ph: t ? label(t) : '?'}; }
     const [p, i] = ref.slice(2).split('-').map(Number);
-    return {t: winner(p, i), ph: `Vencedor ${PH[p]} · jogo ${i + 1}`};
+    return {t: winner(p, i), ph: p === 3 ? `Vencedor F3 · jogo ${i + 1}` : `Vencedor ${PH[p]}${i + 1}`};
   }
   const full = r => r && ['a1', 'b1', 'a2', 'b2'].every(f => r[f] !== '' && r[f] != null);
   function winner(p, i){
@@ -1469,7 +1477,18 @@ window.preSim = (() => {
     }
     return A.map((a, i) => [a, best.b[i]]);
   }
+  // sorteio oficial (17/12/2026) quando todos os clubes do cenário batem com ele
+  function ofiDraw(){
+    const O = window.PRE_OFI; if (!O) return null;
+    const ks = new Set(teams.map(t => t.k)), refs = [...O[1].flat(), ...O[2].flat()].filter(x => !x.startsWith('W:'));
+    if (refs.length !== teams.length || !refs.every(k => ks.has(k))) return null;
+    const R = x => x.startsWith('W:') ? x : 'T:' + x;
+    const f2 = O[2].map(([a, b]) => [R(a), R(b)]);
+    return {1: O[1].map(([a, b]) => [R(a), R(b)]), 2: f2, 3: Array.from({length: f2.length / 2}, (_, i) => ['W:2-' + i, 'W:2-' + (f2.length - 1 - i)])};
+  }
   function doDraw(){
+    const od = ofiDraw(); ofi = !!od;
+    if (od) { draw = od; res = {}; return; }
     const s1 = byPts(teams.filter(t => t.stage === 1)), s2 = byPts(teams.filter(t => t.stage === 2));
     const h1 = Math.floor(s1.length / 2), f1 = pairUp(s1.slice(0, h1).map(t => 'T:' + t.k), s1.slice(h1).map(t => 'T:' + t.k));
     const n2 = s2.length + f1.length, h2 = Math.floor(n2 / 2);
@@ -1501,8 +1520,8 @@ window.preSim = (() => {
     const who = (x, side) => {
       const crestH = x.t ? crest(x.t.n, x.t.c) : '<span class="crest ph"></span>';
       const ref = side === 'A' ? ra : rb, from = ref.startsWith('W:') && x.t ? x.ph : '';
-      const sub = p === 3 ? from : side === 'A' ? 'Bombo 1 · volta em casa' : 'Bombo 2' + (from ? ' · ' + from : '');
-      if (side === 'B') {
+      const sub = p === 3 ? from : side === 'A' ? 'Bombo 1 · volta em casa' : (ofi ? 'Ida em casa' : 'Bombo 2') + (from ? ' · ' + from : '');
+      if (side === 'B' && !ofi) {
         const opts = draw[p].map(([, b]) => `<option value="${esc(b)}"${b === rb ? ' selected' : ''}>${esc(optNm(b))}</option>`).join('');
         return `<div class="who">${crestH}<span><select data-p="${p}" data-i="${i}" aria-label="Adversário do jogo ${i + 1}">${opts}</select><small>${esc(sub || 'Troque o adversário no menu')}</small></span></div>`;
       }
@@ -1511,10 +1530,15 @@ window.preSim = (() => {
     const cls = s => w ? ((s === 'A') === (w === A.t) ? 'tr win' : 'tr lose') : 'tr';
     const tied = ok && full(r) && (+r.a1 + +r.a2 === +r.b1 + +r.b2);
     const pen = tied ? `<div class="pen">Empate no agregado. Quem vence nos pênaltis? <button type="button" data-p="${p}" data-i="${i}" data-pen="A" aria-pressed="${r.pen === 'A'}">${esc(nm(A))}</button><button type="button" data-p="${p}" data-i="${i}" data-pen="B" aria-pressed="${r.pen === 'B'}">${esc(nm(B))}</button></div>` : '';
-    return `<div class="tie"><div class="tie-h"><b>Jogo ${i + 1}</b><span>Ida</span><span>Volta</span><span>Total</span></div>` +
+    return `<div class="tie"><div class="tie-h"><b>${ofi && p < 3 ? (p === 1 ? 'E' : 'C') + (i + 1) : 'Jogo ' + (i + 1)}</b><span>Ida</span><span>Volta</span><span>Total</span></div>` +
       `<div class="${cls('A')}">${who(A, 'A')}${inp('a1', nm(A) + ', gols na ida')}${inp('a2', nm(A) + ', gols na volta')}<span class="tot">${tot('A')}</span></div>` +
       `<div class="${cls('B')}">${who(B, 'B')}${inp('b1', nm(B) + ', gols na ida')}${inp('b2', nm(B) + ', gols na volta')}<span class="tot">${tot('B')}</span></div>${pen}</div>`;
   }
+  const NOTE_OFI = {
+    1: 'Sorteio oficial (17/12/2026). Em cima, o clube do bombo 1, que decide em casa; embaixo, quem manda a ida. Ida em 3/2, volta em 10/2. Os 3 vencedores vão à Fase 2.',
+    2: 'Sorteio oficial (17/12/2026). Os vencedores de E1, E2 e E3 já estão nos seus confrontos. Ida em 17/2, volta em 24/2. Os 8 vencedores vão à Fase 3.',
+    3: 'Chaveamento fixo do regulamento: C1 × C8, C2 × C7, C3 × C6 e C4 × C5. Os 4 vencedores vão ao pote 4; os perdedores, à Sul-Americana.'
+  };
   const NOTE = {
     1: 'Bombo 1: os 3 mais bem colocados no ranking, que decidem em casa. Clubes do mesmo país não se enfrentam. Os 3 vencedores vão à Fase 2.',
     2: 'Bombo 1: os 8 mais bem colocados entre os 13 que entram aqui. Bombo 2: os outros 5 e os 3 vencedores da Fase 1. Os 8 vencedores vão à Fase 3.',
@@ -1524,7 +1548,9 @@ window.preSim = (() => {
     if (!draw) return;
     const act = document.activeElement, fk = act && act.dataset && act.dataset.f ? [act.dataset.p, act.dataset.i, act.dataset.f] : null;
     document.getElementById('ps-tabs').innerHTML = [1, 2, 3].map(p => `<button type="button" data-tab="${p}" aria-pressed="${p === tab}">Fase ${p}<small>${done(p)}/${draw[p].length}</small></button>`).join('');
-    document.getElementById('ps-note').textContent = NOTE[tab] + ' Empate no agregado vai aos pênaltis (não há gol fora).';
+    document.getElementById('ps-note').textContent = (ofi ? NOTE_OFI : NOTE)[tab] + ' Empate no agregado vai aos pênaltis (não há gol fora).';
+    const db = document.getElementById('ps-draw'); if (db) db.hidden = ofi;
+    if (window.renderLibOfi) window.renderLibOfi();
     document.getElementById('ps-ties').innerHTML = draw[tab].map((_, i) => tieHTML(tab, i)).join('');
     const ws = draw[3].map((_, i) => winner(3, i));
     document.getElementById('ps-out').innerHTML = '<b>Pote 4 nesta simulação:</b> ' + ws.map((w, i) => w ? `<span class="chg up">${crest(w.n, w.c)}${esc(label(w))}</span>` : `<span class="chg">Vaga ${i + 1} em aberto</span>`).join('') + ' <a href="#potes">ver os potes</a>';
@@ -1546,7 +1572,8 @@ window.preSim = (() => {
     if (s !== sig) {
       teams = list; sig = s;
       const old = load();
-      if (old && old.sig === s && old.draw) { draw = old.draw; res = old.res || {}; tab = old.tab || 1; } else doDraw();
+      const od = ofiDraw(); ofi = !!od;
+      if (old && old.sig === s && old.draw && (!od || JSON.stringify(old.draw) === JSON.stringify(od))) { draw = old.draw; res = old.res || {}; tab = old.tab || 1; } else doDraw();
       save(); render();
     }
     fill();
@@ -1557,7 +1584,7 @@ window.preSim = (() => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tab) { tab = +b.dataset.tab; update(); return; }
     if (b.dataset.pen) { const k = b.dataset.p + '-' + b.dataset.i; res[k] = {...(res[k] || {}), pen: b.dataset.pen}; update(); return; }
-    if (b.id === 'ps-draw') { doDraw(); tab = 1; update(); }
+    if (b.id === 'ps-draw' && !ofi) { doDraw(); tab = 1; update(); }
     if (b.id === 'ps-rand') { randomPhase(tab); update(); }
     if (b.id === 'ps-all') { [1, 2, 3].forEach(randomPhase); tab = 3; update(); }
     if (b.id === 'ps-clear') { res = {}; update(); }
@@ -1570,7 +1597,7 @@ window.preSim = (() => {
     update();
   });
   root.addEventListener('change', e => {
-    const el = e.target; if (el.tagName !== 'SELECT') return;
+    const el = e.target; if (el.tagName !== 'SELECT' || ofi) return;
     const p = +el.dataset.p, i = +el.dataset.i, j = draw[p].findIndex(([, b]) => b === el.value);
     if (j < 0 || j === i) return;
     [draw[p][i][1], draw[p][j][1]] = [draw[p][j][1], draw[p][i][1]];
@@ -1578,15 +1605,27 @@ window.preSim = (() => {
     update();
   });
   const losers = () => draw && draw[3] ? draw[3].map((_, i) => { const w = winner(3, i); if (!w) return null; const A = resolve(draw[3][i][0]).t, B = resolve(draw[3][i][1]).t; return w === A ? B : A; }) : [];
-  return {sync, fill, losers};
+  return {sync, fill, losers, ofi: () => ofi};
 })();
+// quadro do sorteio oficial (aba Vagas e potes), com escudos
+window.renderLibOfi = () => {
+  const el = document.getElementById('lib-ofi-list'); if (!el) return;
+  const pre = window.__PRE || [], cOf = n => (pre.find(t => t.n === n) || byName[n] || {}).c, O = window.PRE_OFI;
+  const f1 = O[1].map(([b, a], i) => ofiRow('E' + (i + 1), a, cOf(a), b, cOf(b)));
+  const f2 = O[2].map(([b, a], i) => { const w = a.startsWith('W:') ? +a.split('-')[1] : -1, P = w >= 0 ? O[1][w] : null;
+    return ofiRow('C' + (i + 1), w >= 0 ? '' : a, cOf(a), b, cOf(b), w >= 0 ? `Vencedor E${w + 1}` : '', w >= 0 ? `${P[1]} ou ${P[0]}` : ''); });
+  el.innerHTML = `<div class="ofi-cols"><div><h4>Fase 1 · ida 3/2, volta 10/2</h4><div class="ofi-list">${f1.join('')}</div></div>` +
+    `<div><h4>Fase 2 · ida 17/2, volta 24/2</h4><div class="ofi-list">${f2.join('')}</div></div></div>`;
+};
+window.renderLibOfi();
 if (window.__PRE) window.preSim.sync(window.__PRE);
 renderRanking();
 </script>
 <script>
 // ===== Sul-Americana 2027: classificados, Fase 1 (ida e volta entre clubes do mesmo país) e potes =====
 window.sulSim = (() => {
-  const LS = 'sulSim-v2';
+  const LS = 'sulSim-v3';
+  let ofi = false;
   const rk = (n, c) => DATA.ranking.find(r => r.n === n && (!c || r.c === c));
   const ptsOf = (n, c) => { const r = rk(n, c); return r ? r.b : 0; };
   // Argentina e Brasil: ordem das tabelas; entram os 6 primeiros que não estiverem na Libertadores do cenário escolhido
@@ -1617,7 +1656,7 @@ window.sulSim = (() => {
     f1 = F1.map(g => {
       const colDone = !!(window.__JG && window.__JG.col && window.__JG.col.champ) || (typeof state !== 'undefined' && state.col !== 'TBD');
       const P1 = g.p1 ? g.p1 : g.p1dyn.filter(n => !lib.has(n)).slice(0, 2).map(n => [n, n]);
-      const viaC = g.p1dyn ? 'Conmebol · bolillero 1 (Colômbia 1 e 2: dois entre América, Once Caldas e Bucaramanga, conforme a final do Finalización)' : 'Conmebol · bolillero 1 (decide em casa)';
+      const viaC = g.p1dyn && !colDone ? 'Conmebol · bolillero 1 (Colômbia 1 e 2: dois entre América, Once Caldas e Bucaramanga, conforme a final do Finalización)' : 'Conmebol · bolillero 1 (decide em casa)';
       return {c: g.c, t: P1.map(x => Object.assign(mk(x[0], x[1], g.c, g.p1dyn && !colDone ? 'P' : 'C', viaC), {pot: 1}))
         .concat(g.p2.map(x => Object.assign(mk(x[0], x[1], g.c, 'C', 'Conmebol · bolillero 2 (manda o jogo de ida)'), {pot: 2})))};
     });
@@ -1625,7 +1664,18 @@ window.sulSim = (() => {
   // sorteio dentro de cada país: 4 clubes, 2 confrontos
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // regra oficial: sai uma bola do bolillero 2 (mandante na ida) e depois uma do bolillero 1 (mandante na volta)
-  function doDraw(){ draw = {}; res = {}; f1.forEach(g => { const b2 = shuffle(g.t.filter(t => t.pot === 2).map(t => t.k)), b1 = shuffle(g.t.filter(t => t.pot === 1).map(t => t.k)); draw[g.c] = [[b2[0], b1[0]], [b2[1], b1[1]]]; }); }
+  // sorteio oficial (17/12/2026) quando os clubes de cada país batem com ele
+  function ofiDraw(){
+    const O = window.SUL_OFI; if (!O) return null;
+    const d = {};
+    for (const g of f1) {
+      const o = O[g.c], ks = g.t.map(t => t.k);
+      if (!o || o.flat().length !== ks.length || !o.flat().every(k => ks.includes(k))) return null;
+      d[g.c] = o.map(x => x.slice());
+    }
+    return d;
+  }
+  function doDraw(){ const od = ofiDraw(); ofi = !!od; if (od) { draw = od; res = {}; return; } draw = {}; res = {}; f1.forEach(g => { const b2 = shuffle(g.t.filter(t => t.pot === 2).map(t => t.k)), b1 = shuffle(g.t.filter(t => t.pot === 1).map(t => t.k)); draw[g.c] = [[b2[0], b1[0]], [b2[1], b1[1]]]; }); }
   const byKey = k => f1.flatMap(g => g.t).find(t => t.k === k);
   const full = r => r && ['a1', 'b1', 'a2', 'b2'].every(f => r[f] !== '' && r[f] != null);
   function winner(c, i){
@@ -1665,11 +1715,11 @@ window.sulSim = (() => {
     const inp = (f, who) => `<input type="text" inputmode="numeric" maxlength="2" data-c="${c}" data-i="${i}" data-f="${f}" value="${r[f] ?? ''}" aria-label="${esc(who)}">`;
     const cr = t => t.n === 'A definir' ? '<span class="crest ph"></span>' : crest(t.n, t.c);
     const opts = [0, 1].map(j => draw[c][j][1]);
-    const sel = `<select data-c="${c}" data-i="${i}" aria-label="Adversário">${opts.map(k => `<option value="${esc(k)}"${k === kb ? ' selected' : ''}>${esc(label(byKey(k)))}</option>`).join('')}</select>`;
+    const sel = ofi ? esc(label(B)) : `<select data-c="${c}" data-i="${i}" aria-label="Adversário">${opts.map(k => `<option value="${esc(k)}"${k === kb ? ' selected' : ''}>${esc(label(byKey(k)))}</option>`).join('')}</select>`;
     const cls = t => w ? (w === t ? 'tr win' : 'tr lose') : 'tr';
     const tied = full(r) && (+r.a1 + +r.a2 === +r.b1 + +r.b2);
     const pen = tied ? `<div class="pen">Empate no agregado. Pênaltis: <button type="button" data-c="${c}" data-i="${i}" data-pen="A" aria-pressed="${r.pen === 'A'}">${esc(label(A))}</button><button type="button" data-c="${c}" data-i="${i}" data-pen="B" aria-pressed="${r.pen === 'B'}">${esc(label(B))}</button></div>` : '';
-    return `<div class="tie"><div class="tie-h"><b>${esc(nm(c))} · jogo ${i + 1}</b><span>Ida</span><span>Volta</span><span>Total</span></div>` +
+    return `<div class="tie"><div class="tie-h"><b>${esc(nm(c))} · ${ofi ? 'confronto' : 'jogo'} ${i + 1}</b><span>Ida</span><span>Volta</span><span>Total</span></div>` +
       `<div class="${cls(A)}"><div class="who">${cr(A)}<span>${esc(label(A))}<small>${esc(A.via)}</small></span></div>${inp('a1', label(A) + ', ida')}${inp('a2', label(A) + ', volta')}<span class="tot">${tot('A')}</span></div>` +
       `<div class="${cls(B)}"><div class="who">${cr(B)}<span>${sel}<small>${esc(B.via)}</small></span></div>${inp('b1', label(B) + ', ida')}${inp('b2', label(B) + ', volta')}<span class="tot">${tot('B')}</span></div>${pen}</div>`;
   }
@@ -1696,7 +1746,8 @@ window.sulSim = (() => {
   function refresh(){
     build();
     const s = f1.map(g => g.t.map(t => t.k).sort().join(',')).join('|');
-    if (s !== sig) { sig = s; const old = load(); if (old && old.sig === s) { draw = old.draw; res = old.res || {}; } else doDraw(); save(); }
+    if (s !== sig) { sig = s; const old = load(), od = ofiDraw(); ofi = !!od; if (old && old.sig === s && (!od || JSON.stringify(old.draw) === JSON.stringify(od))) { draw = old.draw; res = old.res || {}; } else doDraw(); save(); }
+    const db = document.getElementById('sul-draw'); if (db) db.hidden = ofi;
     renderClass(); renderF1(); renderPotsSul();
   }
   const update = () => { save(); renderF1(); renderPotsSul(); if (window.sulProj) window.sulProj.refresh(); if (window.monteSul) window.monteSul.sync(); };
@@ -1704,7 +1755,7 @@ window.sulSim = (() => {
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.pen) { const k = b.dataset.c + '-' + b.dataset.i; res[k] = {...(res[k] || {}), pen: b.dataset.pen}; update(); }
-    if (b.id === 'sul-draw') { doDraw(); update(); }
+    if (b.id === 'sul-draw' && !ofi) { doDraw(); update(); }
     if (b.id === 'sul-rand') { randomAll(); update(); }
     if (b.id === 'sul-clear') { res = {}; update(); }
   });
@@ -1716,7 +1767,7 @@ window.sulSim = (() => {
     update();
   });
   root.addEventListener('change', e => {
-    const el = e.target; if (el.tagName !== 'SELECT' || !el.dataset.c) return;
+    const el = e.target; if (el.tagName !== 'SELECT' || !el.dataset.c || ofi) return;
     const c = el.dataset.c, i = +el.dataset.i, o = 1 - i, v = el.value, P = draw[c];
     if (v === P[i][1]) return;
     if (v === P[o][1]) [P[i][1], P[o][1]] = [P[o][1], P[i][1]];
@@ -1724,7 +1775,7 @@ window.sulSim = (() => {
     delete res[c + '-0']; delete res[c + '-1'];
     update();
   });
-  return {refresh, field: () => ({direct, f1, draw, byKey, winner, label})};
+  return {refresh, ofi: () => ofi, field: () => ({direct, f1, draw, byKey, winner, label})};
 })();
 window.sulSim.refresh();
 </script>
@@ -2210,7 +2261,7 @@ window.sulSim.refresh();
   const VIEWS = {lib: 'libertadores', sul: 'sul-americana', rank: 'ranking', mun: 'mundial-2029', clube: 'clube', bra: 'brasileiros', log: 'atualizacoes'};
   const BACK = Object.fromEntries(Object.entries(VIEWS).map(([k, v]) => [v, k]));
   const TABS = {
-    lib: [['vagas', 'Vagas e potes', 'Jogos que faltam, Meu clube, potes e pré'], ['sorteios', 'Sorteios', 'Grupos e simulador da pré'], ['projecao', 'Projeção', 'Chances até a final e Monte sua Libertadores']],
+    lib: [['vagas', 'Vagas e potes', 'Jogos que faltam, Meu clube, potes e pré'], ['sorteios', 'Sorteios', 'Confrontos oficiais da pré e grupos'], ['projecao', 'Projeção', 'Chances até a final e Monte sua Libertadores']],
     sul: [['vagas', 'Vagas e potes', 'Classificados, Fase 1 e potes'], ['projecao', 'Projeção', 'Chances até a final e Monte sua Sul-Americana']]
   };
   const curTab = {lib: 'vagas', sul: 'vagas'};
@@ -2633,11 +2684,24 @@ window.sulSim.refresh();
       return A.map((a, i) => [a, best.b[i]]);
     }
     const byPts = a => a.slice().sort((x, y) => (y.pts ?? -1) - (x.pts ?? -1));
+    // confrontos oficiais (17/12/2026) quando os clubes do cenário batem com o sorteio
+    function preOfi(T){
+      const O = window.PRE_OFI; if (!O) return null;
+      const P = T.filter(t => t.stage), by = new Map(P.map(t => [t.raw || t.n, t]));
+      const refs = [...O[1].flat(), ...O[2].flat()].filter(x => !x.startsWith('W:'));
+      return refs.length === P.length && refs.every(k => by.has(k)) ? by : null;
+    }
     function pre(T, log){
-      const s1 = byPts(T.filter(t => t.stage === 1)), s2 = byPts(T.filter(t => t.stage === 2));
-      const h1 = Math.floor(s1.length / 2), w1 = pairUp(s1.slice(0, h1), s1.slice(h1)).map(([a, b]) => tie(a, b, log, 'Pré · Fase 1'));
+      const s1 = byPts(T.filter(t => t.stage === 1)), s2 = byPts(T.filter(t => t.stage === 2)), ob = preOfi(T);
+      let w1, w2;
+      if (ob) {
+        w1 = PRE_OFI[1].map(([a, b]) => tie(ob.get(a), ob.get(b), log, 'Pré · Fase 1'));
+        w2 = PRE_OFI[2].map(([a, b]) => tie(ob.get(a), b.startsWith('W:') ? w1[+b.split('-')[1]] : ob.get(b), log, 'Pré · Fase 2'));
+      } else {
+      const h1 = Math.floor(s1.length / 2); w1 = pairUp(s1.slice(0, h1), s1.slice(h1)).map(([a, b]) => tie(a, b, log, 'Pré · Fase 1'));
       const n2 = s2.length + w1.length, h2 = Math.floor(n2 / 2);
-      const w2 = pairUp(s2.slice(0, h2), s2.slice(h2).concat(w1)).map(([a, b]) => tie(a, b, log, 'Pré · Fase 2'));
+      w2 = pairUp(s2.slice(0, h2), s2.slice(h2).concat(w1)).map(([a, b]) => tie(a, b, log, 'Pré · Fase 2'));
+      }
       const out = [], losers = [];
       for (let i = 0; i < w2.length / 2; i++) { const a = w2[i], b = w2[w2.length - 1 - i], w = tie(a, b, log, 'Pré · Fase 3'); out.push(w); losers.push(w === a ? b : a); }
       out.losers = losers;
