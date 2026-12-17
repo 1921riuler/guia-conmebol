@@ -756,9 +756,188 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
 </section>
 <section id="lib-grupos" data-tab="sorteios" data-toc="Sorteio dos grupos (simulação)">
   <div class="sh"><div><span class="tag">Simulação · sorteio real em 17/03</span><h2>Sorteio dos grupos</h2></div>
-    <p>Sorteie os 8 grupos com os potes atuais: um clube de cada pote por grupo e nunca dois clubes do mesmo país, com exceção dos 4 que vêm da pré. O campeão (Palmeiras) abre o Grupo A. O sorteio oficial dos grupos é em 17/03; até lá, esta seção é uma simulação. Os vencedores da pré vêm dos placares que você marcar acima, nos confrontos oficiais; enquanto eles não estiverem completos, aparecem como vagas.</p></div>
+    <p>Veja como seria o sorteio, bolinha a bolinha: um clube de cada pote por grupo e nunca dois do mesmo país (exceto os 4 que vêm da pré). Simulação; o sorteio oficial é em 17/03.</p></div>
   <div class="panel sg" id="sg">
-    <div class="sg-top"><button type="button" class="btn pri" id="sg-draw">Sortear de novo</button><span class="sg-me" id="sg-me"></span></div>
+<style>.sgl{margin:12px 0;padding:14px;border-radius:14px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.07)}.sgl-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.sgl-hd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.sgl-ball{display:flex;align-items:center;gap:14px;justify-content:center;min-height:84px;margin:12px 0;padding:12px 16px;border-radius:14px;border:2px solid rgba(128,128,128,.4);text-align:left}.sgl-ball.fix{border-color:var(--c,currentColor);animation:sglpop .35s ease-out}.sgl-ball b{font-size:clamp(18px,4.5vw,26px);line-height:1.15}.sgl-ball b.roll{opacity:.55;font-style:italic;font-weight:600}.sgl-ball small{display:block;font-size:13px;opacity:.75;margin-top:3px;font-weight:500}.sgl-ball .crest{width:52px;height:52px;flex:none}.sgl-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}@keyframes sglpop{from{transform:scale(.94);opacity:.5}to{transform:none;opacity:1}}</style>
+    <div class="sg-top"><button type="button" class="btn pri" id="sg-live">Sorteio ao vivo</button><button type="button" class="btn" id="sg-draw">Sortear de uma vez</button><span class="sg-me" id="sg-me"></span></div>
+<style>.ldr{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:12px}.ldr-in{position:relative;width:100%;max-width:680px;max-height:92vh;overflow:auto;background:Canvas;color:CanvasText;border-radius:16px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}.ldr-in h3{margin:0 28px 10px 0;font-size:18px}.ldr-x{position:absolute;top:8px;right:10px;font-size:24px;line-height:1;background:none;border:0;color:inherit;cursor:pointer}.ldr-pots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ldr-pots>div{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:8px;min-height:60px}.ldr-pots h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.8}.ldr-chip{display:inline-block;margin:2px;padding:3px 8px;border-radius:999px;border:1px solid rgba(128,128,128,.45);font-size:12.5px}.ldr-none{opacity:.5}.ldr-ball{display:flex;align-items:center;justify-content:center;gap:14px;min-height:86px;margin:12px 0;padding:12px;border-radius:14px;border:2px solid rgba(128,128,128,.4);text-align:left}.ldr-ball.fix{border-color:currentColor;animation:sglpop .35s ease-out}.ldr-ball.roll{opacity:.6;font-style:italic}.ldr-ball b{font-size:clamp(17px,4.5vw,24px);line-height:1.15}.ldr-ball small{display:block;font-size:13px;opacity:.75;margin-top:3px}.ldr-c .crest{width:50px;height:50px;display:inline-block}.ldr-ties{margin:0 0 8px;padding:0;list-style:none}.ldr-ties li{padding:6px 4px;border-bottom:1px solid rgba(128,128,128,.25);font-size:14px}.ldr-ties li span{display:inline-block;width:22px;opacity:.55}.ldr-ties li.p{opacity:.65}.ldr-br{margin:10px 0;font-size:13.5px}.ldr-br h4{margin:0 0 6px}.ldr-br p{margin:4px 0}.ldr-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}@media(max-width:520px){.ldr-pots{gap:6px}.ldr-pots>div{padding:4px}}</style>
+<script>
+window.globo=function(host,o){
+  o=o||{};var S=o.size||180,dpr=Math.min(window.devicePixelRatio||1,2);
+  var cv=document.createElement('canvas');cv.width=cv.height=S*dpr;
+  cv.style.cssText='width:'+S+'px;height:'+S+'px;max-width:100%;display:block;margin:0 auto';
+  cv.setAttribute('role','img');cv.setAttribute('aria-label',o.label||'Globo do sorteio');host.appendChild(cv);
+  var c=cv.getContext('2d');c.scale(dpr,dpr);
+  var M=S/2,R=S/2-6,balls=[],ch=null,pend=null,shakeEnd=0,last=0,raf=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ini(n){n=n.replace(/[.]/g,'');var w=n.split(/[\s\-]+/).filter(Boolean);return(w.length>1?w.slice(0,3).map(function(x){return x[0];}).join(''):n.slice(0,3)).toUpperCase();}
+  function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h;}
+  function set(list){
+    pend=null;ch=null;shakeEnd=0;
+    var r=Math.min(R*.26,R*Math.sqrt(.35/Math.max(list.length,8)));
+    balls=list.map(function(it,i){var a=Math.random()*6.283,d=Math.random()*(R-r);
+      var o3={id:it.id,l:ini(it.name),h:hue(it.name),img:null,r:r,x:M+Math.cos(a)*d,y:M+Math.sin(a)*d,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80};
+      if(it.src){var im=new Image();im.onload=function(){o3.img=im;};im.src=it.src;}
+      return o3;});
+  }
+  function pick(id){
+    return new Promise(function(res){
+      var b=balls.filter(function(x){return x.id===id;})[0];
+      if(!b){res();return;}
+      pend={id:id,res:res,ph:'shake',t:performance.now()};
+      shakeEnd=performance.now()+(reduce?250:1500);
+    });
+  }
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  function phys(dt,e){
+    var i,j,b,o2;
+    for(i=0;i<balls.length;i++){b=balls[i];
+      b.vy+=(e?160:520)*dt;
+      if(e){var dx=b.x-M,dy=b.y-M;b.vx+=(-dy*4+(Math.random()-.5)*1400)*dt;b.vy+=(dx*4+(Math.random()-.5)*1400-300)*dt;}
+      var sp=Math.hypot(b.vx,b.vy),mx=e?620:380;if(sp>mx){b.vx*=mx/sp;b.vy*=mx/sp;}
+      b.x+=b.vx*dt;b.y+=b.vy*dt;
+      var ddx=b.x-M,ddy=b.y-M,d=Math.hypot(ddx,ddy),lim=R-b.r;
+      if(d>lim){var nx=ddx/d,ny=ddy/d;b.x=M+nx*lim;b.y=M+ny*lim;var vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.75*vn*nx;b.vy-=1.75*vn*ny;}}
+    }
+    for(i=0;i<balls.length;i++)for(j=i+1;j<balls.length;j++){b=balls[i];o2=balls[j];
+      var x=o2.x-b.x,y=o2.y-b.y,dd=Math.hypot(x,y),m=b.r+o2.r;
+      if(dd<m&&dd>0){var ux=x/dd,uy=y/dd,ov=(m-dd)/2;b.x-=ux*ov;b.y-=uy*ov;o2.x+=ux*ov;o2.y+=uy*ov;
+        var rv=(o2.vx-b.vx)*ux+(o2.vy-b.vy)*uy;if(rv<0){b.vx+=rv*ux;b.vy+=rv*uy;o2.vx-=rv*ux;o2.vy-=rv*uy;}}}
+  }
+  function sphere(x,y,r,glow){
+    if(glow){c.save();c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=20;}
+    var g=c.createRadialGradient(x-r*.35,y-r*.38,r*.08,x,y,r);
+    g.addColorStop(0,'#ffffff');g.addColorStop(1,'#cfd3d8');
+    c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.283);c.fill();
+    if(glow)c.restore();
+    c.strokeStyle='rgba(0,0,0,.28)';c.lineWidth=1;c.beginPath();c.arc(x,y,r,0,6.283);c.stroke();
+    c.strokeStyle='rgba(0,0,0,.14)';c.beginPath();c.moveTo(x-r,y);c.lineTo(x+r,y);c.stroke();
+  }
+  function reveal(x,y,r,b,p){
+    var d=r*1.2*p;
+    [-1,1].forEach(function(sg){
+      c.save();c.beginPath();
+      if(sg<0)c.rect(x-r*2,y-r*3,r*4,r*3-d);else c.rect(x-r*2,y+d,r*4,r*3);
+      c.clip();
+      c.translate(x,y+sg*d);c.rotate(sg*p*.3);c.translate(-x,-y);
+      sphere(x,y,r,false);c.restore();
+    });
+    var k=.55+.45*p;
+    c.save();c.globalAlpha=Math.min(1,p*2.5);
+    c.fillStyle='rgba(255,255,255,.97)';c.beginPath();c.arc(x,y,r*.78*k,0,6.283);c.fill();
+    if(b.img&&b.img.naturalWidth){
+      var sc=r*1.1*k/Math.max(b.img.naturalWidth,b.img.naturalHeight),w=b.img.naturalWidth*sc,hh=b.img.naturalHeight*sc;
+      c.drawImage(b.img,x-w/2,y-hh/2,w,hh);
+    }else{c.fillStyle='hsl('+b.h+',65%,32%)';c.font='700 '+Math.round(r*.6*k)+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(b.l,x,y);}
+    c.restore();
+  }
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(!cv.isConnected){cancelAnimationFrame(raf);return;}
+    if(!cv.offsetParent){last=now;return;}
+    var dt=Math.min((now-(last||now))/1000,.033);last=now;
+    var e=pend&&pend.ph==='shake'&&now<shakeEnd;
+    if(pend&&pend.ph==='shake'&&now>=shakeEnd){
+      var k=-1;for(var i=0;i<balls.length;i++)if(balls[i].id===pend.id)k=i;
+      if(k<0){var rs=pend.res;pend=null;rs();}
+      else{var b=balls.splice(k,1)[0];ch={img:b.img,l:b.l,h:b.h,x0:b.x,y0:b.y,r0:b.r};pend.ph='out';pend.t=now;}
+    }
+    phys(dt,e);
+    c.clearRect(0,0,S,S);c.save();
+    if(e)c.translate((Math.random()-.5)*4,(Math.random()-.5)*4);
+    var bg=c.createRadialGradient(M-R*.3,M-R*.3,R*.1,M,M,R);bg.addColorStop(0,'rgba(160,160,160,.10)');bg.addColorStop(1,'rgba(128,128,128,.22)');
+    c.fillStyle=bg;c.beginPath();c.arc(M,M,R,0,6.283);c.fill();
+    c.save();c.beginPath();c.arc(M,M,R-1,0,6.283);c.clip();
+    for(var q=0;q<balls.length;q++)sphere(balls[q].x,balls[q].y,balls[q].r,false);
+    c.restore();
+    c.strokeStyle='rgba(128,128,128,.7)';c.lineWidth=3;c.beginPath();c.arc(M,M,R,0,6.283);c.stroke();
+    c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=3;c.beginPath();c.arc(M,M,R-8,3.5,4.4);c.stroke();
+    c.restore();
+    if(pend&&pend.ph==='out'){
+      var t=Math.min((now-pend.t)/(reduce?1:750),1),p=ease(t);
+      sphere(ch.x0+(M-ch.x0)*p,ch.y0+(M-ch.y0)*p,ch.r0+(R*.46-ch.r0)*p,true);
+      if(t>=1){pend.ph='open';pend.t=now;}
+    }else if(pend&&pend.ph==='open'){
+      var t2=Math.min((now-pend.t)/(reduce?1:700),1);
+      reveal(M,M,R*.46,ch,ease(t2));
+      if(t2>=1){pend.ph='hold';pend.t=now;}
+    }else if(pend&&pend.ph==='hold'){
+      reveal(M,M,R*.46,ch,1);
+      if(now-pend.t>(reduce?50:600)){var rs2=pend.res;pend=null;ch=null;rs2();}
+    }
+  }
+  raf=requestAnimationFrame(frame);
+  return{set:set,pick:pick,count:function(){return balls.length;}};
+};
+window.liveDraw=function(cfg){
+  var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+  var sh=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;};
+  var ok=cfg.ok||function(){return true;};
+  var A=sh(cfg.A),B=null,n=A.length;
+  for(var t=0;t<400&&!B;t++){var c=sh(cfg.B);if(A.every(function(a,i){return ok(a,c[i]);}))B=c;}
+  if(!B)B=sh(cfg.B);
+  var k=0,busy=false,auto=false,last=null;
+  var ov=document.createElement('div');ov.className='ldr';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',cfg.title);
+  var sz=window.innerWidth<520?140:185;
+  ov.innerHTML='<div class="ldr-in"><button type="button" class="ldr-x" data-a="x" aria-label="Fechar">\u00d7</button><h3>'+esc(cfg.title)+'</h3>'
+   +'<div class="ldr-pots"><div><h4>'+esc(cfg.nameA)+'</h4><div class="ldr-g" data-g="a"></div></div><div><h4>'+esc(cfg.nameB)+'</h4><div class="ldr-g" data-g="b"></div></div></div>'
+   +'<div class="ldr-ball" aria-live="polite"></div><ol class="ldr-ties"></ol><div class="ldr-brw"></div><div class="ldr-ctl"></div></div>';
+  document.body.appendChild(ov);
+  var q=function(s){return ov.querySelector(s);};
+  var gA=window.globo(q('[data-g=a]'),{size:sz,label:cfg.nameA}),gB=window.globo(q('[data-g=b]'),{size:sz,label:cfg.nameB});
+  var mk=function(x){return{id:x,name:x,src:cfg.src?cfg.src(x):null};};gA.set(A.map(mk));gB.set(B.map(mk));
+  function kd(e){if(e.key==='Escape')close();}
+  function close(){auto=false;ov.remove();document.removeEventListener('keydown',kd);}
+  document.addEventListener('keydown',kd);
+  var cr=cfg.crest||function(){return '';};
+  function bracket(){
+    var T=[];for(var i=0;i<n;i++)T.push(esc(A[i])+' \u00d7 '+esc(B[i]));
+    var h='<div class="ldr-br"><h4>Caminho at\u00e9 a final</h4>';
+    for(var x=0;x<n/2;x++)h+='<p><b>Quartas '+(x+1)+':</b> vencedor de ('+T[2*x]+') \u00d7 vencedor de ('+T[2*x+1]+')</p>';
+    for(var s=0;s<n/4;s++)h+='<p><b>Semifinal '+(s+1)+':</b> vencedores das Quartas '+(2*s+1)+' e '+(2*s+2)+'</p>';
+    return h+'</div>';
+  }
+  function setBall(html,cls){var el=q('.ldr-ball');el.className='ldr-ball'+(cls?' '+cls:'');el.innerHTML=html;}
+  function paint(){
+    var iA=Math.ceil(k/2),iB=Math.floor(k/2),done=k>=2*n,h='';
+    for(var i=0;i<n;i++){ if(i<iB)h+='<li><span>'+(i+1)+'</span><b>'+esc(A[i])+'</b> \u00d7 <b>'+esc(B[i])+'</b></li>'; else if(i<iA)h+='<li class="p"><span>'+(i+1)+'</span><b>'+esc(A[i])+'</b> \u00d7 ?</li>'; }
+    q('.ldr-ties').innerHTML=h;
+    q('.ldr-brw').innerHTML=(done&&cfg.bracket)?bracket():'';
+    q('.ldr-ctl').innerHTML=done?'<button type="button" class="btn pri" data-a="apply">Aplicar no simulador</button><button type="button" class="btn" data-a="x">Fechar</button>'
+      :'<button type="button" class="btn pri" data-a="next"'+(busy?' disabled':'')+'>Sortear bolinha</button><button type="button" class="btn" data-a="auto"'+((busy&&!auto)?' disabled':'')+'>'+(auto?'Pausar':'Autom\u00e1tico')+'</button><button type="button" class="btn" data-a="skip">Ver resultado</button>';
+  }
+  function step(){
+    if(busy||k>=2*n)return; busy=true;
+    var k0=k,i=Math.floor(k/2),isA=k%2===0,g=isA?gA:gB,nm=isA?A[i]:B[i];
+    setBall('<b>Sorteando\u2026</b>','roll');paint();
+    g.pick(nm).then(function(){
+      if(!ov.isConnected||k!==k0)return;
+      k++;busy=false;
+      var tag=isA?(cfg.tagA?cfg.tagA(nm):cfg.nameA):(cfg.tagB?cfg.tagB(nm):cfg.nameB);
+      setBall('<span class="ldr-c">'+cr(nm)+'</span><div><b>'+esc(nm)+'</b><small>'+esc(tag)+(isA?'':' \u2192 enfrenta '+esc(A[i]))+'</small></div>','fix');
+      if(k>=2*n)auto=false;
+      paint();
+      if(auto&&k<2*n)setTimeout(function(){if(auto&&ov.isConnected)step();},700);
+    });
+  }
+  ov.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('[data-a]');if(!el)return;
+    var a=el.getAttribute('data-a');
+    if(a==='x')close();
+    else if(a==='next')step();
+    else if(a==='auto'){auto=!auto;paint();if(auto)step();}
+    else if(a==='skip'){auto=false;busy=false;k=2*n;gA.set([]);gB.set([]);setBall('<small>Sorteio completo</small>');paint();}
+    else if(a==='apply'){cfg.onDone(A.map(function(x,i){return [x,B[i]];}));close();}
+  });
+  setBall('<small>Clique em "Sortear bolinha"</small>');paint();
+};
+</script>
+    <div class="sgl" id="sg-live-box" hidden>
+      <div class="sgl-hd"><span id="sgl-pot"></span><span id="sgl-cnt"></span></div>
+      <div id="sgl-globo"></div>
+      <div class="sgl-ball" id="sgl-ball" aria-live="polite"></div>
+      <div class="sgl-ctl"><button type="button" class="btn pri" id="sgl-next">Sortear bolinha</button><button type="button" class="btn" id="sgl-auto">Automático</button><button type="button" class="btn" id="sgl-skip">Ver resultado</button></div>
+    </div>
     <div class="sg-grid" id="sg-grid"></div>
     <p class="mc-note">Simulação não oficial. O regulamento do sorteio de 2027 ainda não foi publicado; a página usa as regras dos últimos sorteios.</p>
   </div>
@@ -808,6 +987,61 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
     <div id="lib-ofi-list"></div>
     <p class="small muted" style="margin-top:8px">Fonte: artes do sorteio da Conmebol Libertadores. Brasileiros: o Athletico-PR (C2) pega o vencedor de Real Potosí × Melgar e, na Fase 3, o de C7; o Santos (C8) enfrenta o Everton e depois o vencedor de C1.</p>
   </div>
+<style>.bl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.bl-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}@media(max-width:560px){.bl-cols{grid-template-columns:1fr}}.bl-pot{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:8px;min-height:64px}.bl-pot h4{margin:0 0 6px;font-size:13px}.bl-chip{display:inline-block;margin:2px;padding:4px 9px;border-radius:999px;border:1px solid rgba(128,128,128,.45);font-size:13px}.bl-ball{margin:10px auto;max-width:420px;text-align:center;padding:14px 10px;border-radius:14px;border:2px solid rgba(128,128,128,.5);font-weight:700;font-size:17px;min-height:26px}.bl-ball.roll{opacity:.7;font-style:italic}.bl-ball.fix{border-color:currentColor}.bl-res{margin:8px 0 0;padding-left:0;list-style:none}.bl-res li{padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.25);font-size:14px}.bl-res b{font-weight:700}</style>
+<script>
+window.__bol=function(id,modes){
+  var root=document.getElementById(id); if(!root) return;
+  var keys=Object.keys(modes), cur=keys[0], st=null, busy=false, auto=false;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function total(){return modes[cur].b.length;}
+  function reset(){auto=false;busy=false;var m=modes[cur];st={a:m.a.slice(),b:m.b.slice(),pairs:[],pend:null,msg:'Clique em "Sortear bolinha" para começar.',cls:''};render();}
+  function done(){return st.pairs.length>=total();}
+  function chips(arr){return arr.length?arr.map(function(x){return '<span class="bl-chip">'+esc(x)+'</span>';}).join(''):'<span class="small muted">vazio</span>';}
+  function render(){
+    var m=modes[cur], opts=keys.map(function(k){return '<option value="'+esc(k)+'"'+(k===cur?' selected':'')+'>'+esc(k)+'</option>';}).join('');
+    var next=done()?'Sorteio completo':(st.pend===null?'Sortear bolinha do bolillero 1':'Sortear bolinha do bolillero 2');
+    var h='<h3>Sorteio bolinha a bolinha</h3><p class="small muted">Recria o sorteio como na cerimônia: primeiro sai um clube do bolillero 1, depois o rival, do bolillero 2. É uma simulação com sorteio aleatório; o resultado oficial está no quadro acima.</p>';
+    h+='<div class="bl-row"><label>Sorteio <select data-a="mode">'+opts+'</select></label><button type="button" class="btn pri" data-a="next"'+((done()||busy)?' disabled':'')+'>'+next+'</button><button type="button" class="btn" data-a="auto"'+((done()||busy)?' disabled':'')+'>'+(auto?'Pausar':'Sortear tudo, uma a uma')+'</button><button type="button" class="btn" data-a="reset">Recomeçar</button></div>';
+    h+='<div class="bl-cols"><div class="bl-pot"><h4>'+esc(m.t1)+'</h4>'+chips(st.a)+'</div><div class="bl-pot"><h4>'+esc(m.t2)+'</h4>'+chips(st.b)+'</div></div>';
+    h+='<div class="bl-ball '+st.cls+'" aria-live="polite">'+esc(st.msg)+'</div>';
+    h+='<ul class="bl-res">';
+    st.pairs.forEach(function(p,i){h+='<li><b>'+esc(m.k)+(i+1)+'</b> · '+esc(p[0])+' × '+esc(p[1])+' <span class="small muted">(o da direita decide em casa)</span></li>';});
+    if(st.pend!==null) h+='<li><b>'+esc(m.k)+(st.pairs.length+1)+'</b> · ? × '+esc(st.pend)+'</li>';
+    h+='</ul>';
+    root.innerHTML=h;
+  }
+  function step(){
+    if(busy||done()) return;
+    busy=true;
+    var fromA=st.pend===null, pool=fromA?st.a:st.b;
+    st.cls='roll'; render();
+    var ball=root.querySelector('.bl-ball');
+    var iv=setInterval(function(){ if(ball) ball.textContent=pool[Math.floor(Math.random()*pool.length)]; },70);
+    setTimeout(function(){
+      clearInterval(iv);
+      var i=Math.floor(Math.random()*pool.length), name=pool.splice(i,1)[0];
+      if(fromA){st.pend=name;st.msg='Bolillero 1: '+name;}
+      else{st.pairs.push([name,st.pend]);st.msg='Bolillero 2: '+name+' enfrenta '+st.pend;st.pend=null;}
+      st.cls='fix'; busy=false;
+      if(done()) {st.msg='Sorteio completo!';auto=false;}
+      render();
+      if(auto&&!done()) setTimeout(function(){ if(auto) step(); },900);
+    },1100);
+  }
+  root.addEventListener('click',function(e){
+    var a=e.target&&e.target.getAttribute&&e.target.getAttribute('data-a'); if(!a) return;
+    if(a==='next') step();
+    else if(a==='auto'){auto=!auto;render();if(auto) step();}
+    else if(a==='reset') reset();
+  });
+  root.addEventListener('change',function(e){ if(e.target.getAttribute('data-a')==='mode'){cur=e.target.value;reset();} });
+  reset();
+};
+window.__bol('bl-lib',{
+  'Pré-Libertadores · Fase 1':{k:'E',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Nacional (URU)','Melgar (PER)','Universidad Católica (EQU)'],b:['Deportivo La Guaira (VEN)','Recoleta (PAR)','Real Potosí (BOL)']},
+  'Pré-Libertadores · Fase 2':{k:'C',t1:'Pote 1 (decidem em casa)',t2:'Pote 2',a:['Athletico-PR (BRA)','Libertad (PAR)','Santos (BRA)','Atlético Nacional (COL)','América de Cali (COL)','The Strongest (BOL)','Deportivo Táchira (VEN)','Montevideo City Torque (URU)'],b:['Coquimbo Unido (CHI)','Independiente Rivadavia (ARG)','Aucas (EQU)','Everton (CHI)','Sport Huancayo (PER)','Vencedor E1','Vencedor E2','Vencedor E3']}
+});
+</script>
   <div class="pre" id="pre"></div>
   </section>
 <section id="lib-chances" data-tab="vagas" data-toc="Chances por clube">
@@ -851,6 +1085,18 @@ body[data-comp="bra"]{ --side:#0f2a1a; --side-fg:#eefbf1; --side-muted:#9cc5a8; 
 </section>
 <section id="sul-fase1" data-tab="vagas" data-toc="Fase 1 (confrontos)">
   <div class="sh"><h2>Fase 1: confrontos e placares</h2><p>A partir de 2027 a Fase 1 tem ida e volta. Os quatro clubes de cada país se enfrentam em dois confrontos, e os vencedores vão à fase de grupos. Em 16/12 a Conmebol dividiu cada país em <b>dois bolilleros</b>: os dois mais bem colocados de cada país (bolillero 1) só podem enfrentar os outros dois (bolillero 2), e decidem em casa. O sorteio foi realizado em 17/12/2026, em Luque, e os confrontos abaixo são os oficiais: em cima, quem joga a ida em casa (2 a 4/3); embaixo, o clube do bolillero 1, que decide em casa (9 a 11/3). Marque os placares para ver quem vai à fase de grupos. Fontes: Vermouth Deportivo, El Diez e O Curioso do Futebol.</p></div>
+<script>
+window.__bol('bl-sul',{
+  'Bolívia':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Oriente Petrolero','Aurora'],b:['Nacional Potosí','Guabirá']},
+  'Chile':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Deportes Limache','Deportes La Serena'],b:['Ñublense','Universidad Católica']},
+  'Colômbia':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Once Caldas','Atlético Bucaramanga'],b:['Independiente Medellín','Deportivo Cali']},
+  'Equador':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['LDU Quito','Barcelona'],b:['Libertad','Guayaquil City']},
+  'Paraguai':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Cerro Porteño','Sportivo Trinidense'],b:['Guaraní','Sportivo Ameliano']},
+  'Peru':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Deportivo Garcilaso','Sporting Cristal'],b:['Cusco FC','Cienciano']},
+  'Uruguai':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Racing Montevideo','Deportivo Maldonado'],b:['Montevideo Wanderers','Albion']},
+  'Venezuela':{k:'',t1:'Bolillero 1 (decidem em casa)',t2:'Bolillero 2',a:['Portuguesa','Academia Puerto Cabello'],b:['Universidad Central','Estudiantes de Mérida']}
+});
+</script>
   <div class="panel psim">
     <div class="ps-top"><p class="ps-note" id="sul-f1n"></p><div class="ps-act"><button type="button" class="btn" id="sul-draw">Novo sorteio</button><button type="button" class="btn pri" id="sul-rand">Placares aleatórios</button><button type="button" class="btn" id="sul-clear">Limpar placares</button></div></div>
     <div class="ties" id="sul-ties"></div>
@@ -1142,6 +1388,7 @@ function crest(n, c, lg){
   const fs = k.length > 3 ? 8.5 : 10.5;
   return `<svg class="crest${lg?' lg':''}" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 3.5 15 1l13 2.5V16c0 8-5.6 13.6-13 16.8C7.6 29.6 2 24 2 16z" fill="${p}" stroke="${stroke}" stroke-width="1.4"/><path d="M5 6.2 15 4.3l10 1.9V9H5z" fill="${s}" opacity=".9"/><text x="15" y="21.5" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="${fs}" fill="${txt}">${esc(k)}</text></svg>`;
 }
+window.crestSrc = function(n, c){ const h = crest(n, c, true), m = h.match(/src="([^"]+)"/); return m ? m[1] : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" ')); };
 const byName = Object.fromEntries(DATA.ranking.slice().reverse().map(r => [r.n, r])); // nome repetido (Libertad PAR × EQU): vale o de mais pontos
 // Atualização 29/11 (noite): U. de Chile garante o Chile 2; Santos (53) passa o Atlético-MG (52) e vira o 7º do Brasileirão
 Object.values(DATA.pots.scen).forEach(p => p.flat().forEach(t => { if (t.n === 'U. de Chile') Object.assign(t, {st: 'C', via: 'Vice chileno (garantido a uma rodada do fim)'}); }));
@@ -2538,7 +2785,7 @@ window.sulSim.refresh();
     const grid = document.getElementById('sg-grid'), meEl = document.getElementById('sg-me');
     if (!grid) return;
     const GL = 'ABCDEFGH', PC = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p4)'];
-    let groups = null, sig = '';
+    let groups = null, sig = '', stepN = null, stepBusy = false, stepAuto = false;
     const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     function pools(){
       const pots = window.__POTS || []; if (pots.length < 4) return null;
@@ -2581,19 +2828,60 @@ window.sulSim.refresh();
       const me = window.meuClube ? window.meuClube.get() : null;
       let mine = -1;
       grid.innerHTML = groups.map((g, gi) => {
-        const has = g.some(t => t.n === me); if (has) mine = gi;
-        return `<div class="sg-g${has ? ' me' : ''}"><h4>Grupo ${GL[gi]}${has ? `<small>${esc(me)}</small>` : ''}</h4><ol>` + g.map((t, k) =>
+        const has = g.some((t, k) => t.n === me && (stepN === null || k * 8 + gi < stepN)); if (has) mine = gi;
+        return `<div class="sg-g${has ? ' me' : ''}"><h4>Grupo ${GL[gi]}${has ? `<small>${esc(me)}</small>` : ''}</h4><ol>` + g.filter((t, k) => stepN === null || k * 8 + gi < stepN).map((t, k) =>
           `<li class="${t.ph ? 'ph' : ''}${t.n === me ? ' me' : ''}" style="--d:${(k * 8 + gi) * 0.03}s">${t.ph ? '<span class="crest"></span>' : crest(t.n, t.c)}<span>${esc(t.n)}</span><i style="--c:${PC[t.pot - 1]}">${t.ex ? 'Pré' : 'P' + t.pot}</i></li>`).join('') + '</ol></div>';
       }).join('');
-      meEl.innerHTML = me ? (mine >= 0 ? `Neste sorteio, o <b>${esc(me)}</b> caiu no <b>Grupo ${GL[mine]}</b>.` : `O <b>${esc(me)}</b> (do "Meu clube") não está nos grupos neste cenário.`) : '';
+      const inG = me && groups.some(g => g.some(t => t.n === me));
+      meEl.innerHTML = me ? (mine >= 0 ? `Neste sorteio, o <b>${esc(me)}</b> caiu no <b>Grupo ${GL[mine]}</b>.` : (stepN !== null && inG ? `O <b>${esc(me)}</b> (do "Meu clube") ainda não foi sorteado.` : `O <b>${esc(me)}</b> (do "Meu clube") não está nos grupos neste cenário.`)) : '';
     }
     function refresh(){
       const P = pools(); if (!P) return;
       const s = P.map(p => p.map(t => t.n).sort().join(',')).join('|');
-      if (s !== sig || !groups) { sig = s; draw(); }
+      if (s !== sig || !groups) { sig = s; stepEnd(); draw(); }
       show();
     }
-    document.getElementById('sg-draw').addEventListener('click', () => { draw(); show(); });
+    const $ = id => document.getElementById(id);
+    const liveBox = $('sg-live-box'), ballEl = $('sgl-ball'), potEl = $('sgl-pot'), cntEl = $('sgl-cnt'), bNext = $('sgl-next'), bAuto = $('sgl-auto');
+    function stepEnd(){ stepN = null; stepAuto = false; stepBusy = false; if (liveBox) liveBox.hidden = true; if (bAuto) bAuto.textContent = 'Automático'; }
+    function head(){
+      if (stepN >= 32) { potEl.textContent = 'Sorteio completo'; cntEl.textContent = '32 de 32'; return; }
+      const q = Math.floor(stepN / 8);
+      potEl.innerHTML = '<i style="background:' + PC[q] + '"></i>Pote ' + (q + 1);
+      cntEl.textContent = 'Bolinha ' + (stepN % 8 + 1) + ' de 8';
+    }
+    const gl = window.globo($('sgl-globo'), {size: window.innerWidth < 520 ? 150 : 200, label: 'Globo do sorteio dos grupos'});
+    function loadPot(q, gi){ gl.set(groups.slice(gi).map((g, j) => ({id: String(gi + j), name: g[q].n, src: g[q].ph ? null : window.crestSrc(g[q].n, g[q].c)}))); }
+    function nextBall(){
+      if (stepN === null || stepBusy || !groups || stepN >= 32) return;
+      stepBusy = true; bNext.disabled = true;
+      const q = Math.floor(stepN / 8), gi = stepN % 8, t = groups[gi][q];
+      if (gl.count() !== 8 - gi) loadPot(q, gi);
+      ballEl.className = 'sgl-ball'; ballEl.style.removeProperty('--c'); ballEl.innerHTML = '<b class="roll">Sorteando\u2026</b>';
+      gl.pick(String(gi)).then(() => {
+        stepBusy = false;
+        if (stepN === null) return;
+        stepN++;
+        ballEl.className = 'sgl-ball fix'; ballEl.style.setProperty('--c', PC[q]);
+        ballEl.innerHTML = (t.ph ? '<span class="crest"></span>' : crest(t.n, t.c)) + '<div><b>' + esc(t.n) + '</b><small>Pote ' + (q + 1) + ' \u2192 Grupo ' + GL[gi] + '</small></div>';
+        show(); head();
+        if (stepN >= 32) { stepAuto = false; bAuto.textContent = 'Autom\u00e1tico'; bNext.disabled = true; bAuto.disabled = true; gl.set([]); return; }
+        bNext.disabled = false;
+        if (stepN % 8 === 0) loadPot(Math.floor(stepN / 8), 0);
+        if (stepAuto) setTimeout(() => { if (stepAuto) nextBall(); }, 700);
+      });
+    }
+    $('sg-draw').addEventListener('click', () => { stepEnd(); draw(); show(); });
+    $('sg-live').addEventListener('click', () => {
+      draw(); if (!groups) { show(); return; }
+      stepN = 0; stepBusy = false; stepAuto = false;
+      liveBox.hidden = false; bNext.disabled = false; bAuto.disabled = false; bAuto.textContent = 'Automático';
+      ballEl.className = 'sgl-ball'; ballEl.innerHTML = '<small>Clique em "Sortear bolinha" para começar</small>';
+      loadPot(0, 0); head(); show();
+    });
+    bNext.addEventListener('click', nextBall);
+    bAuto.addEventListener('click', () => { stepAuto = !stepAuto; bAuto.textContent = stepAuto ? 'Pausar' : 'Automático'; if (stepAuto) nextBall(); });
+    $('sgl-skip').addEventListener('click', () => { stepEnd(); show(); });
     window.sorteioGrupos = {refresh, draw: () => { draw(); show(); }};
     refresh();
   })();
@@ -3090,7 +3378,7 @@ window.sulSim.refresh();
       if (!R.length) html += `<p class="mc-note">Escolha o 1º e o 2º de todos os grupos para abrir o mata-mata.</p>`;
       R.forEach(r => {
         const fin = r.k === 'F';
-        html += `<div class="ms-r"><h4>${r.nm}${r.k === 'R16' ? ' <small>sorteio: 1º colocados × 2º colocados</small> <button type="button" class="btn" id="ms-r16">Sortear as oitavas de novo</button>' : fin ? ' <small>jogo único em campo neutro</small>' : ''}</h4><div class="ms-ties">` + r.ties.map((t, i) => {
+        html += `<div class="ms-r"><h4>${r.nm}${r.k === 'R16' ? ' <small>sorteio: 1º colocados × 2º colocados</small> <button type="button" class="btn pri" id="ms-live">Sorteio ao vivo</button> <button type="button" class="btn" id="ms-r16">Sortear as oitavas de novo</button>' : fin ? ' <small>jogo único em campo neutro</small>' : ''}</h4><div class="ms-ties">` + r.ties.map((t, i) => {
           const k = r.k + '-' + i, w = st.w[k];
           const p = t[0] && t[1] ? kprob(t[0], t[1], fin) : null;
           const side = (n, j) => {
@@ -3138,6 +3426,14 @@ window.sulSim.refresh();
       if (b.id === 'ms-new') { start(); return; }
       if (b.id === 'ms-clear') { st.pick = {}; st.r16 = null; st.w = {}; render(); return; }
       if (b.id === 'ms-auto') { auto(); return; }
+      if (b.id === 'ms-live' && st.r16) {
+        const grp = new Map(); st.G.forEach((g, gi) => g.forEach(n => grp.set(n, gi)));
+        window.liveDraw({title: 'Sorteio ao vivo · Oitavas de final', nameA: '1º colocados', nameB: '2º colocados', A: st.r16.map(p => p[0]), B: st.r16.map(p => p[1]),
+          ok: (a, c) => grp.get(a) !== grp.get(c), tagA: n => '1º do Grupo ' + GL[grp.get(n)], tagB: n => '2º do Grupo ' + GL[grp.get(n)],
+          crest: n => { const x = tm(n); return crest(x.raw || x.n, x.c); }, src: n => { const x = tm(n); return window.crestSrc(x.raw || x.n, x.c); }, bracket: true,
+          onDone: pairs => { st.r16 = pairs.map(p => p.slice()); st.w = {}; render(); }});
+        return;
+      }
       if (b.id === 'ms-r16') { st.r16 = null; st.w = {}; render(); return; }
       if (b.dataset.g != null) {
         const gi = +b.dataset.g, n = b.dataset.n, pk = (st.pick[gi] || [null, null]).slice();
@@ -3417,7 +3713,7 @@ window.sulSim.refresh();
       if (st.G && !st.po) html += `<p class="mc-note">Escolha o 1º e o 2º de todos os grupos para abrir o mata-mata.</p>`;
       rounds().forEach(r => {
         const fin = r.k === 'F';
-        html += `<div class="ms-r"><h4>${r.nm}${r.sub ? ` <small>${r.sub}</small>` : ''}${r.k === 'R16' ? ' <button type="button" class="btn" id="sm-r16">Sortear as oitavas de novo</button>' : ''}</h4><div class="ms-ties">` +
+        html += `<div class="ms-r"><h4>${r.nm}${r.sub ? ` <small>${r.sub}</small>` : ''}${r.k === 'R16' ? ' <button type="button" class="btn" id="sm-r16">Sortear as oitavas de novo</button> <button type="button" class="btn pri" id="sm-live">Sorteio ao vivo</button>' : r.k === 'PO' ? ' <button type="button" class="btn pri" id="sm-po">Sorteio ao vivo</button>' : ''}</h4><div class="ms-ties">` +
           r.ties.map((t, i) => tieBox(r.k + '-' + i, t, fin, st.w[r.k + '-' + i])).join('') + '</div></div>';
       });
       const ch = st.w['F-0'];
@@ -3456,6 +3752,18 @@ window.sulSim.refresh();
       if (b.id === 'sm-new') { start(); return; }
       if (b.id === 'sm-clear') { const fx = {}; Object.keys(st.fixed).forEach(i => { fx[i] = st.f1[i]; }); st.f1 = fx; st.G = null; st.pick = {}; st.po = null; st.r16 = null; st.w = {}; render(); return; }
       if (b.id === 'sm-auto') { auto(); return; }
+      if (b.id === 'sm-po' && st.po) {
+        window.liveDraw({title: 'Sorteio ao vivo · Play-offs', nameA: '2º da Sul-Americana', nameB: '3º da Libertadores', A: st.po.map(p => p[0]), B: st.po.map(p => p[1]),
+          crest: n => { const x = tm(n); return crest(x.raw || x.n, x.c); }, src: n => { const x = tm(n); return window.crestSrc(x.raw || x.n, x.c); },
+          onDone: pairs => { st.po = pairs.map(p => p.slice()); Object.keys(st.w).forEach(k => delete st.w[k]); st.r16 = null; render(); }});
+        return;
+      }
+      if (b.id === 'sm-live' && st.r16) {
+        window.liveDraw({title: 'Sorteio ao vivo · Oitavas de final', nameA: 'Líderes dos grupos', nameB: 'Vencedores dos play-offs', A: st.r16.map(p => p[0]), B: st.r16.map(p => p[1]),
+          crest: n => { const x = tm(n); return crest(x.raw || x.n, x.c); }, src: n => { const x = tm(n); return window.crestSrc(x.raw || x.n, x.c); }, bracket: true,
+          onDone: pairs => { st.r16 = pairs.map(p => p.slice()); Object.keys(st.w).forEach(k => { if (!k.startsWith('PO-')) delete st.w[k]; }); render(); }});
+        return;
+      }
       if (b.id === 'sm-r16') { st.r16 = null; st.rkey = ''; Object.keys(st.w).forEach(k => { if (!k.startsWith('PO-')) delete st.w[k]; }); render(); return; }
       if (b.dataset.g != null) {
         const gi = +b.dataset.g, n = b.dataset.n, pk = (st.pick[gi] || [null, null]).slice();
