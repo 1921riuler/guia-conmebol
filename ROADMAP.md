@@ -1,0 +1,60 @@
+# Roteiro do Guia Conmebol 2027
+
+Plano de melhorias e novidades, em fases. Marque `[x]` quando concluir e anote a data.
+
+## Fase 1 — Base do projeto (organização)
+- [x] Build único: o site (`index.html`) é a fonte; o artefato do claude.ai é gerado por `tools/build_artefato.py` (17/12/2026)
+- [x] Testes automáticos: `tools/checar.py` abre site e artefato no Chrome sem janela e confere erros e regras dos sorteios (17/12/2026)
+- [x] Código morto removido (sorteio "bolinha a bolinha" sem lugar na página) (17/12/2026)
+- [x] Rodapé: aviso de escudos atualizado (17/12/2026)
+- [x] Textos que citavam o antigo "Simulador da pré" (17/12/2026)
+- [x] "Atualizações e fontes": só as 8 mais recentes abertas (17/12/2026)
+- [ ] Resultados oficiais aparecem como "(seus placares)" nas decisões nacionais: trocar por "oficial"
+- [ ] Revisar os textos de regras que ainda citam o regulamento de 2026
+- [ ] Glossário curto (bolillero, bombo, pote, E1, C1, Fase 1…)
+
+## Fase 2 — Desempenho
+- [ ] Separar os dados grandes (ranking, projeção, Mundial) em arquivos JSON carregados sob demanda; o build continua embutindo tudo no artefato
+- [ ] Rodar as 10 mil simulações num Web Worker (sem travar o celular)
+- [ ] Carregar escudos só da aba aberta
+
+## Fase 3 — Idiomas (espanhol e inglês)
+- [ ] Estrutura de tradução: dicionário de textos da interface e seletor PT / ES / EN
+- [ ] Endereços próprios por idioma (`/es/`, `/en/`) com `hreflang`, gerados pelo build
+- [ ] Espanhol primeiro: menus, abas, botões, títulos, explicações das seções e simuladores
+- [ ] Inglês depois, com o mesmo dicionário
+- [ ] "Atualizações e fontes" continua em português (com aviso)
+
+## Fase 4 — Usabilidade
+- [ ] Nomes de exibição sem sufixos internos ("Nacional (URU)" → "Nacional", com o país à parte)
+- [ ] Avisar quando placares salvos forem descartados por mudança de confrontos
+- [ ] Link compartilhável do sorteio simulado
+- [ ] Busca única de clube ("onde ele está" nas duas copas)
+- [ ] Celular: globo e confrontos mais compactos; ranking sem rolagem lateral
+- [ ] Acessibilidade e contraste dos rótulos de pote no modo escuro
+- [ ] Revisar os quadros novos no modo escuro
+
+## Fase 5 — Calendário de dados
+- [ ] Regulamento oficial do sorteio dos grupos 2027 (Libertadores e Sula), quando sair
+- [ ] Data oficial do sorteio da Sula
+- [ ] Datas, horários e estádios da pré-Libertadores e da Fase 1 da Sula
+- [ ] Placares reais da pré (fevereiro) e da Fase 1 da Sula (março)
+- [ ] Força das projeções refeita depois da janela de janeiro/fevereiro
+- [ ] Conferir o mando da Fase 1 da Sula com o documento oficial
+- [ ] Sorteio real dos grupos (17/03): grupos oficiais e comparação com as simulações
+
+## Fase 6 — Novidades
+- [ ] Força atual (Elo) ao lado do ranking oficial
+- [ ] Calculadora do ranking 2028
+- [ ] Projeção × realidade a cada fase
+- [ ] Chance de dois clubes caírem no mesmo grupo; "grupo da morte"
+- [ ] Tabela dos grupos ao vivo durante a competição
+- [ ] Calendário dos brasileiros
+- [ ] Artilharia de 2027
+- [ ] Chances de título semana a semana
+- [ ] Premiação por fase
+- [ ] Confronto direto entre dois clubes (histórico 2019–2026)
+- [ ] Imagem para post do sorteio simulado
+- [ ] Bolão de palpites (guardado no navegador)
+- [ ] Viagens e altitude
+- [ ] Recordes e quiz do histórico

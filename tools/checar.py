@@ -1,0 +1,129 @@
+"""Testes automáticos do Guia: abre o site e o artefato no Chrome sem janela e confere o básico.
+
+Confere, nas duas versões:
+  - nenhum erro de JavaScript;
+  - pré-Libertadores e Fase 1 da Sula usando os confrontos oficiais;
+  - quadro do sorteio oficial da pré com 11 confrontos;
+  - 200 sorteios de grupos (Libertadores e Sula) respeitando as regras;
+  - página do clube carregando o histórico.
+
+Uso:  python tools/checar.py           (gera o artefato antes, com build_artefato.py)
+Sai com código 1 se algum teste falhar.
+"""
+import http.server
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_artefato  # noqa: E402
+
+CHROME = [
+    r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+    r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome', '/usr/bin/chromium',
+]
+
+TESTE_JS = r'''
+window.__errs = [];
+window.addEventListener('error', e => window.__errs.push(String(e.message) + ' (linha ' + e.lineno + ')'));
+window.addEventListener('unhandledrejection', e => window.__errs.push('promise: ' + String(e.reason)));
+setTimeout(() => { location.hash = '#clube/Cruzeiro'; }, 4000);
+setTimeout(() => {
+  const R = {};
+  const ok = (k, v, det) => { R[k] = {ok: !!v, det: det === undefined ? '' : String(det)}; };
+  try { ok('pre_oficial', window.preSim && window.preSim.ofi && window.preSim.ofi()); } catch (e) { ok('pre_oficial', false, e); }
+  try { ok('sula_oficial', window.sulSim && window.sulSim.ofi && window.sulSim.ofi()); } catch (e) { ok('sula_oficial', false, e); }
+  ok('quadro_pre_11', document.querySelectorAll('#lib-ofi-list .ofi-row').length === 11, document.querySelectorAll('#lib-ofi-list .ofi-row').length);
+  const regra = (mod, nome, campeao) => {
+    let ruins = 0, det = '';
+    for (let i = 0; i < 200; i++) {
+      mod.draw(); const G = mod.groups();
+      if (!G || G.length !== 8 || G.some(g => g.length !== 4)) { ruins++; det = 'grupos incompletos'; continue; }
+      if (G.some(g => g.some((t, k) => !t.ex && t.c && g.some((o, j) => j !== k && !o.ex && o.c === t.c)))) { ruins++; det = 'país repetido'; }
+      if (G.some(g => g.some((t, k) => t.pot !== k + 1))) { ruins++; det = 'pote fora de ordem'; }
+      if (campeao && !G[0][0].champ) { ruins++; det = 'campeão fora do Grupo A'; }
+    }
+    ok(nome, ruins === 0, ruins ? ruins + ' sorteios ruins: ' + det : '200 sorteios válidos');
+  };
+  try { regra(window.sorteioGrupos, 'grupos_libertadores', true); } catch (e) { ok('grupos_libertadores', false, e); }
+  try { regra(window.sorteioSul, 'grupos_sula', false); } catch (e) { ok('grupos_sula', false, e); }
+  const hist = (document.getElementById('cp-hist') || {}).textContent || '';
+  ok('historico_clube', hist.replace(/\s+/g, ' ').length > 200, hist.replace(/\s+/g, ' ').length + ' caracteres');
+  ok('sem_erros_js', window.__errs.length === 0, window.__errs.join(' | '));
+  document.title = 'RESULTADO ' + JSON.stringify(R);
+}, 12000);
+'''
+
+
+def chrome():
+    for c in CHROME:
+        if os.path.exists(c):
+            return c
+    raise SystemExit('Chrome não encontrado')
+
+
+def com_teste(html):
+    i = html.rindex('</body>')
+    return html[:i] + '<script>' + TESTE_JS + '</script>' + html[i:]
+
+
+def servidor(paginas):
+    class H(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **k):
+            super().__init__(*a, directory=str(RAIZ), **k)
+
+        def do_GET(self):
+            nome = self.path.split('?')[0].split('#')[0].lstrip('/')
+            if nome in paginas:
+                b = paginas[nome].encode('utf-8')
+                self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+                return
+            super().do_GET()
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+def rodar(url, perfil):
+    p = subprocess.run([chrome(), '--headless=new', '--disable-gpu', f'--user-data-dir={perfil}', '--virtual-time-budget=25000',
+                        '--window-size=1280,1000', '--dump-dom', url], capture_output=True, timeout=240)
+    dom = p.stdout.decode('utf-8', 'replace')
+    m = re.search(r'<title>RESULTADO (.*?)</title>', dom, re.S)
+    if not m:
+        return {'pagina_carregou': {'ok': False, 'det': 'o teste não terminou'}}
+    import html as H
+    return json.loads(H.unescape(m.group(1)))
+
+
+def main():
+    site = (RAIZ / 'index.html').read_text(encoding='utf-8')
+    art = build_artefato.build(site)
+    srv = servidor({'__site.html': com_teste(site), '__artefato.html': com_teste(art)})
+    base = f'http://127.0.0.1:{srv.server_address[1]}'
+    falhas = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for nome, pag in (('site', '__site.html'), ('artefato', '__artefato.html')):
+            print(f'\n== {nome} ==')
+            for k, v in rodar(f'{base}/{pag}', os.path.join(tmp, nome)).items():
+                print(f"  {'OK   ' if v['ok'] else 'FALHA'} {k}" + (f" — {v['det']}" if v['det'] else ''))
+                falhas += not v['ok']
+    srv.shutdown()
+    print('\nTudo certo.' if not falhas else f'\n{falhas} teste(s) falharam.')
+    sys.exit(1 if falhas else 0)
+
+
+if __name__ == '__main__':
+    main()
