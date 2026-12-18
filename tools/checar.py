@@ -7,7 +7,9 @@ Confere, nas duas versões:
   - 200 sorteios de grupos (Libertadores e Sula) respeitando as regras;
   - página do clube carregando o histórico.
 
-Uso:  python tools/checar.py           (gera o artefato antes, com build_artefato.py)
+Também roda os mesmos testes nas versões em espanhol e inglês (geradas por build_idiomas.py).
+
+Uso:  python tools/checar.py           (gera o artefato e os idiomas antes)
 Sai com código 1 se algum teste falhar.
 """
 import http.server
@@ -23,6 +25,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_artefato  # noqa: E402
+import build_idiomas  # noqa: E402
 
 CHROME = [
     r'C:\Program Files\Google\Chrome\Application\chrome.exe',
@@ -116,11 +119,17 @@ def rodar(url, perfil):
 def main():
     site = (RAIZ / 'index.html').read_text(encoding='utf-8')
     art = build_artefato.build(site)
-    srv = servidor({'__site.html': com_teste(site), '__artefato.html': com_teste(art)})
+    paginas = {'__site.html': com_teste(site), '__artefato.html': com_teste(art)}
+    versoes = [('site', '__site.html'), ('artefato', '__artefato.html')]
+    for lang in build_idiomas.IDIOMAS:
+        if (build_idiomas.I18N / f'{lang}.json').exists():
+            paginas[f'{lang}/__teste.html'] = com_teste(build_idiomas.build(site, lang)[0])
+            versoes.append((lang, f'{lang}/__teste.html'))
+    srv = servidor(paginas)
     base = f'http://127.0.0.1:{srv.server_address[1]}'
     falhas = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for nome, pag in (('site', '__site.html'), ('artefato', '__artefato.html')):
+        for nome, pag in versoes:
             print(f'\n== {nome} ==')
             for k, v in rodar(f'{base}/{pag}', os.path.join(tmp, nome)).items():
                 print(f"  {'OK   ' if v['ok'] else 'FALHA'} {k}" + (f" — {v['det']}" if v['det'] else ''))

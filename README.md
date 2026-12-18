@@ -2,7 +2,7 @@
 
 Projeção não oficial da Libertadores e da Sul-Americana 2027 e do ranking de clubes da Conmebol. Criado por Riuler (@1921riuler).
 
-Site: https://1921riuler.github.io/guia-conmebol/
+Site: https://1921riuler.github.io/guia-conmebol/ (em espanhol: `/es/`; em inglês: `/en/`)
 
 ## Estrutura
 
@@ -13,8 +13,12 @@ Site: https://1921riuler.github.io/guia-conmebol/
 | `escudos/` | Escudos dos clubes (webp/svg), usados pelo mapa `LOGOS`. |
 | `img/` | Ícones das competições. |
 | `capa.png` | Imagem de compartilhamento. |
+| `es/index.html`, `en/index.html` | Versões em espanhol e inglês. **Geradas** por `tools/build_idiomas.py`; não edite à mão. |
 | `tools/build_artefato.py` | Gera a versão do artefato do claude.ai (`dist/artefato.html`), com tudo embutido. |
-| `tools/checar.py` | Testes automáticos no site e no artefato. |
+| `tools/build_idiomas.py` | Gera `es/` e `en/` a partir do `index.html`, com os dicionários de `tools/i18n/`. |
+| `tools/i18n/es.json`, `en.json` | Dicionários: texto em português → tradução. Frases inteiras vencem palavras soltas. |
+| `tools/cobertura_idioma.py` | Lista o que ainda aparece em português numa versão traduzida. |
+| `tools/checar.py` | Testes automáticos no site, no artefato e nas versões ES e EN. |
 | `tools/artefato/` | Trechos que só existem no artefato (cabeçalho e aviso de endereço novo). |
 | `ROADMAP.md` | Plano de melhorias e novidades. |
 
@@ -22,9 +26,12 @@ Site: https://1921riuler.github.io/guia-conmebol/
 
 1. Edite `index.html` (e, se for o caso, `historico.json` ou `escudos/`).
 2. Atualize o carimbo "Última atualização", o selo "Projeção não oficial · data" e acrescente o item no topo de "Atualizações e fontes".
-3. Rode os testes: `python tools/checar.py` (precisa do Google Chrome).
-4. Gere o artefato: `python tools/build_artefato.py` e publique `dist/artefato.html` no claude.ai.
-5. Faça o commit e o push do site.
+3. Gere os idiomas: `python tools/build_idiomas.py`. Se ele listar textos "não encontrados", um texto mudou no site: atualize a chave nos dois dicionários. Texto novo entra em português até ganhar tradução; `python tools/cobertura_idioma.py es` (ou `en`) mostra o que falta.
+4. Rode os testes: `python tools/checar.py` (precisa do Google Chrome).
+5. Gere o artefato: `python tools/build_artefato.py` e publique `dist/artefato.html` no claude.ai.
+6. Faça o commit e o push do site (com `es/` e `en/`).
+
+Tradução: escreva "’" (apóstrofo curvo) no inglês, nunca "'", porque muitos textos ficam dentro de aspas simples no JavaScript (o build recusa). Não use palavra solta minúscula sem acento como chave (`potes`, `vagas`, `jogos`): ela também é id de seção e de aba. "Atualizações e fontes" fica em português nas três versões.
 
 Escudo novo: arquivo em `escudos/` e entrada no `LOGOS` (o build embute no artefato sozinho).
 

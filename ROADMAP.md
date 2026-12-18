@@ -25,11 +25,16 @@ Medição (Chrome com CPU 4× mais lenta, simulando celular): JavaScript na carg
 - [ ] Dados grandes (`PL`, `CLH`) como JSON processado só no uso: testado, ganho pequeno; só vale junto com a mudança acima
 
 ## Fase 3 — Idiomas (espanhol e inglês)
-- [ ] Estrutura de tradução: dicionário de textos da interface e seletor PT / ES / EN
-- [ ] Endereços próprios por idioma (`/es/`, `/en/`) com `hreflang`, gerados pelo build
-- [ ] Espanhol primeiro: menus, abas, botões, títulos, explicações das seções e simuladores
-- [ ] Inglês depois, com o mesmo dicionário
-- [ ] "Atualizações e fontes" continua em português (com aviso)
+- [x] Estrutura de tradução: dicionário de textos (`tools/i18n/`) e seletor PT / ES / EN
+- [x] Endereços próprios por idioma (`/es/`, `/en/`) com `hreflang`, gerados pelo build (`tools/build_idiomas.py`)
+- [x] Espanhol: menus, abas, botões, títulos, explicações das seções e simuladores
+- [x] Inglês, com o mesmo dicionário
+- [x] "Atualizações e fontes" continua em português (com aviso)
+- [x] Testes nas versões ES e EN (`checar.py`) e relatório do que falta (`cobertura_idioma.py`)
+- [ ] Fechar o que sobrou em português: textos curtos montados no código (ex.: "2017 a 2026"), nomes de fase vindos do histórico e números escritos no texto (no inglês, "10.804,6" ainda aparece no formato brasileiro)
+- [ ] Imagens para post (canvas) traduzidas
+- [x] Descrição (`description` e `og:description`) por idioma
+- [ ] Capa de compartilhamento (`capa.png`) por idioma
 
 ## Fase 4 — Usabilidade
 - [ ] Nomes de exibição sem sufixos internos ("Nacional (URU)" → "Nacional", com o país à parte)
