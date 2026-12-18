@@ -35,10 +35,15 @@ TESTE_JS = r'''
 window.__errs = [];
 window.addEventListener('error', e => window.__errs.push(String(e.message) + ' (linha ' + e.lineno + ')'));
 window.addEventListener('unhandledrejection', e => window.__errs.push('promise: ' + String(e.reason)));
-setTimeout(() => { location.hash = '#clube/Cruzeiro'; }, 4000);
+const R = {};
+const ok = (k, v, det) => { R[k] = {ok: !!v, det: det === undefined ? '' : String(det)}; };
+const txt = id => ((document.getElementById(id) || {}).textContent || '').replace(/\s+/g, ' ').trim();
+// seções de abas escondidas só montam quando a aba abre
+setTimeout(() => { location.hash = '#libertadores/projecao'; }, 4000);
+setTimeout(() => { ok('monte_libertadores', txt('ms-body').length > 200, txt('ms-body').length + ' caracteres'); location.hash = '#sul-americana/sorteios'; }, 6000);
+setTimeout(() => { const n = document.querySelectorAll('#ss-grid .sg-g').length; ok('sorteio_sula_na_aba', n === 8, n + ' grupos'); location.hash = '#sul-americana/projecao'; }, 8000);
+setTimeout(() => { ok('monte_sula', txt('sm-body').length > 200, txt('sm-body').length + ' caracteres'); location.hash = '#clube/Cruzeiro'; }, 10000);
 setTimeout(() => {
-  const R = {};
-  const ok = (k, v, det) => { R[k] = {ok: !!v, det: det === undefined ? '' : String(det)}; };
   try { ok('pre_oficial', window.preSim && window.preSim.ofi && window.preSim.ofi()); } catch (e) { ok('pre_oficial', false, e); }
   try { ok('sula_oficial', window.sulSim && window.sulSim.ofi && window.sulSim.ofi()); } catch (e) { ok('sula_oficial', false, e); }
   ok('quadro_pre_11', document.querySelectorAll('#lib-ofi-list .ofi-row').length === 11, document.querySelectorAll('#lib-ofi-list .ofi-row').length);
@@ -59,7 +64,7 @@ setTimeout(() => {
   ok('historico_clube', hist.replace(/\s+/g, ' ').length > 200, hist.replace(/\s+/g, ' ').length + ' caracteres');
   ok('sem_erros_js', window.__errs.length === 0, window.__errs.join(' | '));
   document.title = 'RESULTADO ' + JSON.stringify(R);
-}, 12000);
+}, 14000);
 '''
 
 

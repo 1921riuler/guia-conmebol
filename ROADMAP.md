@@ -14,9 +14,15 @@ Plano de melhorias e novidades, em fases. Marque `[x]` quando concluir e anote a
 - [ ] Glossário curto (bolillero, bombo, pote, E1, C1, Fase 1…)
 
 ## Fase 2 — Desempenho
-- [ ] Separar os dados grandes (ranking, projeção, Mundial) em arquivos JSON carregados sob demanda; o build continua embutindo tudo no artefato
-- [ ] Rodar as 10 mil simulações num Web Worker (sem travar o celular)
-- [ ] Carregar escudos só da aba aberta
+Medição (Chrome com CPU 4× mais lenta, simulando celular): JavaScript na carga caiu de 3,3 s para 1,15 s e layout de 3,6 s para 2,6 s.
+- [x] Monte sua Libertadores, Monte sua Sul-Americana e sorteio dos grupos da Sula só calculam quando a aba abre (17/12/2026)
+- [x] Busca do sorteio dos grupos com limite de passos (não explode quando os potes ainda estão incompletos) (17/12/2026)
+- [x] Globo do sorteio ao vivo só anima na tela; sem leituras que forçavam layout durante a carga (17/12/2026)
+- [x] Formatação de números com um formatador só (17/12/2026)
+- [x] Escudos já carregam sob demanda (`loading="lazy"`)
+- [ ] Rodar as 10 mil simulações da aba Projeção num Web Worker (medir antes: elas rodam ao abrir a aba e podem travar o celular)
+- [ ] Reduzir o primeiro layout: hoje é o maior custo que sobrou (texto e fontes da primeira tela)
+- [ ] Dados grandes (`PL`, `CLH`) como JSON processado só no uso: testado, ganho pequeno; só vale junto com a mudança acima
 
 ## Fase 3 — Idiomas (espanhol e inglês)
 - [ ] Estrutura de tradução: dicionário de textos da interface e seletor PT / ES / EN
