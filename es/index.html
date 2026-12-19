@@ -702,7 +702,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sudamericana y ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Proyección hasta la final →</a><span class="pill">Creado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última actualización: <time id="last-upd" datetime="2026-12-19T00:57-03:00"><b>sábado, 19/12/2026, a las 00:57</b></time> <span class="upd-tz">(hora de Brasilia)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última actualización: <time id="last-upd" datetime="2026-12-19T01:17-03:00"><b>sábado, 19/12/2026, a las 01:17</b></time> <span class="upd-tz">(hora de Brasilia)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quién entra en cada bombo del sorteo, quién empieza en la Pre-Libertadores y qué puede cambiar todavía hasta el final de los torneos nacionales.</p></div><div class="kpis"><div class="kpi"><span>Campeón 2026</span><b>Palmeiras</b><small>Tetracampeón, 1×0 a Estudiantes</small></div><div class="kpi"><span>Cupos directos</span><b>28</b><small>+ 4 que llegan de la Pre-Libertadores</small></div><div class="kpi"><span>En la Pre-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 y 3</small></div><div class="kpi"><span>Sorteo</span><b>17/03</b><small>Fase de grupos, fecha prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · terminada</span><b>28/11 · Montevideo</b></div>
@@ -1236,6 +1236,15 @@ window.liveDraw=function(cfg){
     <div id="h2h-body"><p class="cp-empty">O histórico carrega ao abrir a página.</p></div>
   </div>
 </section>
+<section id="cp-rec" data-toc="Récords">
+  <div class="sh"><div><span class="tag">Desde 1960</span><h2>Récords de la Libertadores y de la Sudamericana</h2></div><p>Mayores goleadas, partidos más locos, clubes más ganadores y los máximos goleadores, todo calculado sobre el historial completo.</p></div>
+  <div class="panel ch-p"><div class="seg ch-tabs" id="rec-tabs" role="group" aria-label="Competición"><button type="button" data-k="0" aria-pressed="false">Libertadores</button><button type="button" data-k="1" aria-pressed="false">Sudamericana</button><button type="button" data-k="a" aria-pressed="true">Las dos</button></div>
+  <div id="rec-body"><p class="cp-empty">O histórico carrega ao abrir a página.</p></div></div>
+</section>
+<section id="cp-quiz" data-toc="Quiz">
+  <div class="sh"><div><span class="tag">Quiz</span><h2>¿Cuánto sabes de Libertadores y Sudamericana?</h2></div><p>Diez preguntas sorteadas en cada ronda, con campeones, títulos y años. Tu mejor resultado queda guardado en este navegador.</p></div>
+  <div class="panel ch-p"><div id="qz-body"><p class="cp-empty">O histórico carrega ao abrir a página.</p></div></div>
+</section>
 <section id="cp-cur" data-toc="Curiosidades">
   <div class="sh"><div><span class="tag">Curiosidades</span><h2>Para contar en la sobremesa</h2></div><p>Números sacados de las campañas de 2017 a 2026.</p></div>
   <div class="panel cp-box"><ul class="cp-cur" id="cp-cur-l"></ul></div>
@@ -1268,6 +1277,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Actualizaciones y fuentes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Actualizaciones y fuentes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><p class="small muted" lang="es">Este historial de cambios se mantiene en portugués.</p><ul lang="pt-BR">
+    <li><b>Atualização de 19/12/2026, 01h17 (recordes e quiz).</b> A <b>Página do clube</b> ganhou duas seções feitas com o histórico desde 1960: <b>Recordes</b> (maiores goleadas, jogos com mais gols, mais títulos, mais jogos, melhor aproveitamento, mais gols em uma edição e maiores artilheiros, com filtro Libertadores / Sul-Americana / As duas) e um <b>Quiz</b> de 10 perguntas sorteadas sobre campeões, títulos e anos, com o seu recorde guardado no navegador.</li>
     <li><b>Atualização de 19/12/2026, 00h57 (imagem do sorteio e filtro no confronto direto).</b> Os sorteios simulados de grupos da Libertadores e da Sul-Americana ganharam o botão <b>Gerar imagem</b>: um cartaz 1080×1350 com os 8 grupos, os escudos e os potes, pronto para postar (no celular abre o compartilhamento; no computador baixa o PNG). O <b>Confronto direto</b> ganhou o filtro <b>Libertadores / Sul-Americana / As duas</b>: placar, jogos e comparação de campanhas passam a considerar só a competição escolhida.</li>
     <li><b>Atualização de 19/12/2026, 00h45 (confronto direto).</b> A <b>Página do clube</b> ganhou a seção <b>Confronto direto</b>: escolha dois clubes e veja quantas vezes cada um venceu o outro na Libertadores e na Sul-Americana desde 1960, o placar de cada jogo e a comparação das campanhas (participações, aproveitamento, gols, títulos e melhor campanha). Por padrão o segundo clube é o adversário que o primeiro mais enfrentou. Cada confronto tem link próprio (por exemplo, #clube/Cruzeiro/vs/Boca Juniors), e há um botão para trocar os clubes de lado. Edições com dados incompletos aparecem avisadas abaixo da lista de jogos. Nenhum número mudou.</li>
     <li><b>Atualização de 19/12/2026, 00h23 (quem cai com quem).</b> Nas abas de sorteio das duas copas, o novo quadro <b>Quem cai com quem</b> roda 3 mil sorteios simulados com os potes de agora. Escolha dois clubes e veja a chance de caírem no mesmo grupo, com quem o seu clube mais cai e quem tem mais chance de cair no <b>grupo da morte</b> (o grupo que soma mais pontos no ranking Conmebol). Clubes do mesmo pote nunca se encontram, e na Libertadores o campeão sempre abre o Grupo A. É uma simulação não oficial, com as regras dos últimos sorteios. Nenhum número mudou.</li>
@@ -4560,7 +4570,7 @@ window.clubeHist = (() => {
       </tbody></table></div>
       <h3 class="ch-h">Contra cada club <small>${pl(opps.length, 'rival', 'rivales')}</small></h3>
       <div class="ch-ctl"><label class="tog sel"><span>Buscar rival</span><input type="search" id="ch-oq" value="${esc(oq)}" placeholder="Nombre del club"></label></div>
-      <div class="tbl ch-t"><table><thead><tr><th class="l">Rival</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Goles</th><th>Aprov.</th><th class="l">Último partido</th></tr></thead><tbody>
+      <div class="tbl ch-t"><table><thead><tr><th class="l">Rival</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Goles</th><th>Rend.</th><th class="l">Último partido</th></tr></thead><tbody>
         ${oppsF.slice(0, nO).map(o => { const lm = H.m[o.last]; return `<tr class="ch-op" data-o="${o.i}" tabindex="0"><td class="l"><span class="ch-cl">${crest(nm(o.i), H.cl[o.i][1])}${esc(nm(o.i))}</span> <small class="muted">${esc(NATN[H.cl[o.i][1]] || H.cl[o.i][1] || '')}</small></td><td>${o.J}</td><td>${o.V}</td><td>${o.E}</td><td>${o.D}</td><td>${o.gf}:${o.ga}</td><td>${pct(o.V, o.E, o.J)}</td><td class="l"><small>${lm[1]} · ${esc(nm(lm[3]))} ${lm[5]}×${lm[6]} ${esc(nm(lm[4]))}</small></td></tr>`; }).join('') || '<tr><td colspan="8" class="l muted">Nenhum adversário com esse nome.</td></tr>'}
       </tbody></table></div>
       ${oppsF.length > nO ? `<div class="cp-acts"><button type="button" class="btn" id="ch-mo">Mostrar más rivales (${oppsF.length - nO})</button></div>` : ''}
@@ -4575,11 +4585,11 @@ window.clubeHist = (() => {
       <div class="tbl ch-t ch-jl"><table><thead><tr><th>Año</th><th class="l">Fase</th><th class="l">Partido</th></tr></thead><tbody>${jl.slice(0, nJ).map(mi => mrow(mi, ci, tab === 'a')).join('') || '<tr><td colspan="3" class="l muted">Nenhum jogo com esses filtros.</td></tr>'}</tbody></table></div>
       ${jl.length > nJ ? `<div class="cp-acts"><button type="button" class="btn" id="ch-mj">Mostrar más partidos (${jl.length - nJ})</button></div>` : ''}
       <h3 class="ch-h">Goleadores <small>${pl(reg, 'gol', 'goles')} com autor registrado de ${tot.gf}</small></h3>
-      ${art.length ? `<div class="tbl ch-t"><table><thead><tr><th>#</th><th class="l">Jogador</th><th>Goles</th><th>Partidos con gol</th><th class="l">Anos</th></tr></thead><tbody>${art.slice(0, nA).map((a, i) => `<tr><td>${i + 1}</td><td class="l"><button type="button" class="ch-pl" data-p="${a.p}"><b>${esc(H.p[a.p])}</b></button></td><td><b>${a.g}</b></td><td>${a.mg}</td><td class="l"><small>${ys(a.ys)}</small></td></tr>`).join('')}</tbody></table></div>
+      ${art.length ? `<div class="tbl ch-t"><table><thead><tr><th>#</th><th class="l">Jugador</th><th>Goles</th><th>Partidos con gol</th><th class="l">Anos</th></tr></thead><tbody>${art.slice(0, nA).map((a, i) => `<tr><td>${i + 1}</td><td class="l"><button type="button" class="ch-pl" data-p="${a.p}"><b>${esc(H.p[a.p])}</b></button></td><td><b>${a.g}</b></td><td>${a.mg}</td><td class="l"><small>${ys(a.ys)}</small></td></tr>`).join('')}</tbody></table></div>
         ${art.length > nA ? `<div class="cp-acts"><button type="button" class="btn" id="ch-ma">Mostrar más goleadores (${art.length - nA})</button></div>` : ''}` : '<p class="cp-empty">Sem gols com autor registrado.</p>'}
       <div id="ch-pl"></div>
       <h3 class="ch-h">Jogadores, 2021 a 2026 <small>estadísticas de Sofascore</small></h3>
-      ${sts.length ? `<div class="tbl ch-t"><table><thead><tr><th class="l">Jogador</th><th class="l">Anos</th><th>Partidos</th><th>Minutos</th><th>Goles</th><th>Assist.</th><th>Nota</th></tr></thead><tbody>${sts.slice(0, nP).map(s => `<tr><td class="l"><button type="button" class="ch-pl" data-p="${s.p}"><b>${esc(H.p[s.p])}</b></button></td><td class="l"><small>${ys(s.ys)}</small></td><td>${s.j}</td><td>${s.min.toLocaleString('es-ES')}</td><td>${s.g}</td><td>${s.a}</td><td>${s.nj ? (s.nw / s.nj).toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '–'}</td></tr>`).join('')}</tbody></table></div>
+      ${sts.length ? `<div class="tbl ch-t"><table><thead><tr><th class="l">Jugador</th><th class="l">Anos</th><th>Partidos</th><th>Minutos</th><th>Goles</th><th>Assist.</th><th>Nota</th></tr></thead><tbody>${sts.slice(0, nP).map(s => `<tr><td class="l"><button type="button" class="ch-pl" data-p="${s.p}"><b>${esc(H.p[s.p])}</b></button></td><td class="l"><small>${ys(s.ys)}</small></td><td>${s.j}</td><td>${s.min.toLocaleString('es-ES')}</td><td>${s.g}</td><td>${s.a}</td><td>${s.nj ? (s.nw / s.nj).toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '–'}</td></tr>`).join('')}</tbody></table></div>
         ${sts.length > nP ? `<div class="cp-acts"><button type="button" class="btn" id="ch-mp">Mostrar más jugadores (${sts.length - nP})</button></div>` : ''}` : `<p class="cp-empty">Sin estadísticas de jugadores en el período (Libertadores 2021 a 2026, Sudamericana 2022 a 2026).</p>`}
       <p class="cp-sub ch-note">Marcador de los 90 minutos, con prórroga cuando la hubo; los penales aparecen aparte y cuentan como empate. Fuentes: RSSSF (partidos y autores de los goles hasta 2018) y Sofascore (desde 2019). Autores de los goles todavía incompletos en: ${covLow.length ? covLow.join(', ') : 'ninguna edición'}. Hasta 2012 los autores aparecen como los registra RSSSF, muchas veces solo por el apellido; el mismo jugador puede aparecer con grafías distintas.</p>`;
   }
@@ -4719,9 +4729,9 @@ window.painelBra = (() => {
       <h3 class="ch-h">Los títulos brasileños <small>${pl(D.bt[0].length, 'Libertadores', 'Libertadores')} e ${pl(D.bt[1].length, 'Sudamericana', 'Sudamericanas')}</small></h3>
       <div class="br-chips">${chips(D.bt[0].concat(D.bt[1]).sort((a, b) => a[1] - b[1] || a[0] - b[0]))}</div>
       <h3 class="ch-h">Brasileños con más historia en las copas</h3>
-      <div class="tbl"><table class="br-t"><thead><tr><th>#</th><th class="l">Club</th><th>Lib.</th><th>Sul.</th><th>Participaciones</th><th>Partidos</th><th>V</th><th>E</th><th>D</th><th>Aprov.</th></tr></thead><tbody>${D.top.slice(0, 15).map((r, i) => `<tr><td>${i + 1}</td><td class="l"><span class="br-cl">${crest(r.n, 'BRA')}${link(r.n)}</span></td><td>${r.tl || ''}</td><td>${r.ts || ''}</td><td>${r.part}</td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${Math.round((r.V * 3 + r.E) / (r.J * 3) * 100)}%</td></tr>`).join('')}</tbody></table></div>
+      <div class="tbl"><table class="br-t"><thead><tr><th>#</th><th class="l">Club</th><th>Lib.</th><th>Sul.</th><th>Participaciones</th><th>Partidos</th><th>V</th><th>E</th><th>D</th><th>Rend.</th></tr></thead><tbody>${D.top.slice(0, 15).map((r, i) => `<tr><td>${i + 1}</td><td class="l"><span class="br-cl">${crest(r.n, 'BRA')}${link(r.n)}</span></td><td>${r.tl || ''}</td><td>${r.ts || ''}</td><td>${r.part}</td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${Math.round((r.V * 3 + r.E) / (r.J * 3) * 100)}%</td></tr>`).join('')}</tbody></table></div>
       <h3 class="ch-h">Brasileños contra cada país <small>Libertadores y Sudamericana, sin contar partidos entre brasileños</small></h3>
-      <div class="tbl"><table class="br-t"><thead><tr><th class="l">País</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Goles</th><th>Aprov.</th></tr></thead><tbody>${D.vc.map(r => `<tr><td class="l">${esc(NATN[r.c] || r.c)}</td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${r.gf}:${r.ga}</td><td>${Math.round((r.V * 3 + r.E) / (r.J * 3) * 100)}%</td></tr>`).join('')}</tbody></table></div>`;
+      <div class="tbl"><table class="br-t"><thead><tr><th class="l">País</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Goles</th><th>Rend.</th></tr></thead><tbody>${D.vc.map(r => `<tr><td class="l">${esc(NATN[r.c] || r.c)}</td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${r.gf}:${r.ga}</td><td>${Math.round((r.V * 3 + r.E) / (r.J * 3) * 100)}%</td></tr>`).join('')}</tbody></table></div>`;
     const A = D.arg;
     el2.innerHTML = `<div class="kpis br-k2">${[['Partidos', A.J], ['Victorias brasileñas', A.V], ['Empates', A.E], ['Victorias argentinas', A.D], ['Goles', A.gf + ':' + A.ga], ['Eliminatorias', `${A.kb}×${A.ka}`]].map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
       <p class="cp-sub">Marcador de los 90 minutos (con prórroga cuando la hubo). "Eliminatorias" cuenta los cruces de eliminación directa: cuántos superó el lado brasileño y cuántos el argentino.</p>
@@ -4890,7 +4900,7 @@ window.painelBra = (() => {
   }
   function footer(c, col){
     const upd = document.getElementById('last-upd'), dt = upd ? upd.getAttribute('datetime') : '';
-    c.T('Edição simulada, não oficial' + (dt ? ' · ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + '/' + dt.slice(0, 4) : '') + ' · 1921riuler.github.io/guia-conmebol', 40, 1306, '500 22px Inter, sans-serif', 'rgba(244,239,226,.6)');
+    c.T('Edición simulada, não oficial' + (dt ? ' · ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + '/' + dt.slice(0, 4) : '') + ' · 1921riuler.github.io/guia-conmebol', 40, 1306, '500 22px Inter, sans-serif', 'rgba(244,239,226,.6)');
     c.T('@1921riuler', 1040, 1308, '700 32px Inter, sans-serif', '#f4efe2', 'right');
     c.x.fillStyle = col; c.x.fillRect(0, c.H - 6, c.W, 6);
   }
@@ -5025,6 +5035,128 @@ window.painelBra = (() => {
   fix(document.body);
   new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) { if (nd.nodeType === 1) fix(nd); else if (nd.nodeType === 3 && nd.parentElement) fix(nd.parentElement); } })
     .observe(document.body, {childList: true, subtree: true});
+})();
+</script>
+<style id="f6-rec">
+#cp-rec .ch-t{max-height:none}
+#cp-rec .ch-t table{width:100%}
+#cp-rec .h2-t td.l,#cp-rec .h2-t th.l{text-align:left}
+#cp-rec .h2-t td,#cp-rec .h2-t th{white-space:normal}
+#cp-rec td small{display:block;color:var(--muted);font-size:.78rem}
+.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 22px}
+.rc-g .ch-h{margin-top:14px}
+.qz-n{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.qz-q{margin:0 0 12px;font-size:1.15rem;line-height:1.3}
+.qz-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.qz-o button{text-align:left;min-height:46px}
+.qz-o button.ok{background:#17803f;border-color:#17803f;color:#fff}
+.qz-o button.no{background:#b3261e;border-color:#b3261e;color:#fff}
+.qz-o button:disabled{cursor:default}
+.qz-f{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qz-f b{font-size:.95rem}
+.qz-big{font-family:var(--display,inherit);font-size:2.4rem;font-weight:800;margin:4px 0}
+</style>
+<script>
+window.recordes = (() => {
+  const CPN = ['Libertadores', 'Sudamericana'];
+  const PHN = {pre: 'Fase prévia', r1: '1ª fase', grupos: 'Fase de grupos', r2: '2ª fase', po: 'Playoffs', oitavas: 'Octavos', quartas: 'Cuartos', semi: 'Semifinal', final: 'Final'};
+  const NQ = 10, KEY = 'guia-conmebol-quiz-melhor';
+  let H = null, tab = 'a', quiz = null, S = null;
+  const nm = i => H.cl[i][0];
+  const inT = m => tab === 'a' || m[0] === +tab;
+  const ex = m => m[7] || '';
+  const tbl = (cols, rows) => '<div class="tbl ch-t"><table class="h2-t"><thead><tr>' + cols.map((c, i) => `<th${i && c[1] !== 'l' ? '' : ' class="l"'}>${c[0]}</th>`).join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map((c, i) => `<td${cols[i][1] === 'l' ? ' class="l"' : ''}>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+  const link = i => `<a class="cl-link" href="#clube/${encodeURIComponent(nm(i))}"><b>${esc(nm(i))}</b></a>`;
+  const jogo = m => `${esc(nm(m[3]))} <b class="ch-s">${m[5]}×${m[6]}</b> ${esc(nm(m[4]))}`;
+  const quando = m => `${jogo(m)}<small>${m[1]} · ${CPN[m[0]]} · ${PHN[H.ph[m[2]]]}</small>`;
+  function stats(){
+    const C = new Map(), E = new Map();
+    const get = (mp, k, f) => { let o = mp.get(k); if (!o) mp.set(k, o = f()); return o; };
+    H.m.forEach(m => { if (!inT(m) || ex(m).includes('w')) return;
+      [[m[3], m[5], m[6]], [m[4], m[6], m[5]]].forEach(([ci, gf, ga]) => {
+        const c = get(C, ci, () => ({ci, J: 0, V: 0, E: 0, D: 0, gf: 0, ga: 0, ed: new Set()}));
+        c.J++; c.gf += gf; c.ga += ga; if (gf > ga) c.V++; else if (gf === ga) c.E++; else c.D++; c.ed.add(m[0] + ':' + m[1]);
+        const e = get(E, ci + ':' + m[0] + ':' + m[1], () => ({ci, k: m[0], y: m[1], gf: 0, J: 0})); e.gf += gf; e.J++; }); });
+    const T = new Map(); Object.entries(H.ch).forEach(([k, ci]) => { const c = k.startsWith('lib') ? 0 : 1; if (tab !== 'a' && c !== +tab) return; const t = get(T, ci, () => [0, 0]); t[c]++; });
+    const A = new Map(), mc = new Map();
+    H.g.forEach(g => { const m = H.m[g[0]]; if (g[1] < 0 || !inT(m)) return; A.set(g[1], (A.get(g[1]) || 0) + g[3]); const k = g[1] + ':' + (g[2] ? m[4] : m[3]); mc.set(k, (mc.get(k) || 0) + g[3]); });
+    const clubeDe = new Map(); mc.forEach((n, k) => { const [p, c] = k.split(':').map(Number), o = clubeDe.get(p); if (!o || n > o[1]) clubeDe.set(p, [c, n]); });
+    return {C: [...C.values()], E: [...E.values()], T, A: [...A].map(([p, n]) => ({p, n, c: clubeDe.get(p)[0]}))};
+  }
+  function renderRec(){
+    const el = document.getElementById('rec-body'); if (!el || !H) return;
+    document.querySelectorAll('#rec-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === tab)));
+    S = stats();
+    const ms = H.m.filter(m => inT(m) && !ex(m).includes('w'));
+    const gol = ms.slice().sort((a, b) => Math.abs(b[5] - b[6]) - Math.abs(a[5] - a[6]) || b[5] + b[6] - a[5] - a[6] || b[1] - a[1]).slice(0, 8);
+    const mais = ms.slice().sort((a, b) => b[5] + b[6] - a[5] - a[6] || Math.abs(b[5] - b[6]) - Math.abs(a[5] - a[6]) || b[1] - a[1]).slice(0, 8);
+    const tit = [...S.T].sort((a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1] || b[1][0] - a[1][0] || nm(a[0]).localeCompare(nm(b[0]))).slice(0, 10);
+    const jg = S.C.slice().sort((a, b) => b.J - a.J).slice(0, 10);
+    const ap = S.C.filter(c => c.J >= 60).sort((a, b) => (b.V * 3 + b.E) / b.J - (a.V * 3 + a.E) / a.J).slice(0, 10);
+    const ed = S.E.filter(e => e.J >= 6).sort((a, b) => b.gf - a.gf || a.J - b.J || b.y - a.y).slice(0, 8);
+    const ar = S.A.sort((a, b) => b.n - a.n || H.p[a.p].localeCompare(H.p[b.p])).slice(0, 10);
+    const apv = c => Math.round((c.V * 3 + c.E) / (c.J * 3) * 100) + '%';
+    el.innerHTML = '<div class="rc-g"><div>' +
+      '<h3 class="ch-h">Mayores goleadas</h3>' + tbl([['Partido', 'l']], gol.map(m => [quando(m)])) + '</div><div>' +
+      '<h3 class="ch-h">Partidos con más goles</h3>' + tbl([['Partido', 'l']], mais.map(m => [quando(m)])) + '</div><div>' +
+      '<h3 class="ch-h">Más títulos</h3>' + tbl([['Club', 'l'], ['Libertadores'], ['Sudamericana'], ['Total']], tit.map(([ci, t]) => [link(ci), t[0], t[1], '<b>' + (t[0] + t[1]) + '</b>'])) + '</div><div>' +
+      '<h3 class="ch-h">Más partidos disputados</h3>' + tbl([['Club', 'l'], ['Ediciones'], ['Partidos'], ['Victorias'], ['Rend.']], jg.map(c => [link(c.ci), c.ed.size, c.J, c.V, apv(c)])) + '</div><div>' +
+      '<h3 class="ch-h">Mejor rendimiento <small>mínimo de 60 partidos</small></h3>' + tbl([['Club', 'l'], ['Partidos'], ['G-E-P'], ['Rend.']], ap.map(c => [link(c.ci), c.J, `${c.V}-${c.E}-${c.D}`, '<b>' + apv(c) + '</b>'])) + '</div><div>' +
+      '<h3 class="ch-h">Más goles en una edición <small>mínimo de 6 partidos</small></h3>' + tbl([['Club', 'l'], ['Edición', 'l'], ['Goles'], ['Partidos']], ed.map(e => [link(e.ci), CPN[e.k] + ' ' + e.y, '<b>' + e.gf + '</b>', e.J])) + '</div></div>' +
+      '<h3 class="ch-h">Máximos goleadores</h3>' + tbl([['Jugador', 'l'], ['Club con más goles', 'l'], ['Goles']], ar.map(a => [esc(H.p[a.p]), link(a.c), '<b>' + a.n + '</b>'])) +
+      '<p class="cp-empty">Solo entran partidos con marcador completo; los W.O. quedan fuera. Los goleadores suman solo goles con autor registrado, y las ediciones más antiguas tienen lagunas. Nombres iguales de clubes distintos pueden mezclarse.</p>';
+  }
+  // ---------- quiz ----------
+  const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function perguntas(){
+    const ch = [[], []]; Object.entries(H.ch).forEach(([k, ci]) => ch[k.startsWith('lib') ? 0 : 1].push([+k.slice(3), ci]));
+    ch.forEach(a => a.sort((x, y) => x[0] - y[0]));
+    const cnt = c => { const m = new Map(); ch[c].forEach(([, ci]) => m.set(ci, (m.get(ci) || 0) + 1)); return m; };
+    const TQ = [['¿Quién fue campeón de la Libertadores en ', ' en la Libertadores?', ' ganó su primer título de la Libertadores?', '¿Qué club tiene más títulos de la Libertadores?'], ['¿Quién fue campeón de la Sudamericana en ', ' en la Sudamericana?', ' ganó su primer título de la Sudamericana?', '¿Qué club tiene más títulos de la Sudamericana?']];
+    const mk = (t, op, ans) => { const o = shuf([ans].concat(op)); return {t, o, a: o.indexOf(ans)}; };
+    const qs = [], usado = new Set(), tries = {n: 0};
+    const novo = (id, f) => { if (usado.has(id)) return false; const q = f(); if (!q) return false; usado.add(id); qs.push(q); return true; };
+    const camp = () => { const c = rnd(2), [y, ci] = pick(ch[c]), ou = shuf([...new Set(ch[c].map(x => x[1]))].filter(x => x !== ci)).slice(0, 3);
+      return novo('c' + c + y, () => mk(TQ[c][0] + y + '?', ou.map(nm), nm(ci))); };
+    const titulos = () => { const c = rnd(2), m = cnt(c), L = [...m].filter(([, n]) => n >= 2); if (!L.length) return false; const [ci, n] = pick(L);
+      const ou = shuf([n - 2, n - 1, n + 1, n + 2, n + 3].filter(x => x >= 1 && x !== n)).slice(0, 3);
+      return novo('t' + c + ci, () => mk('¿Cuántos títulos tiene ' + nm(ci) + TQ[c][1], ou.map(String), String(n))); };
+    const primeiro = () => { const c = rnd(2), first = new Map(); ch[c].forEach(([y, ci]) => { if (!first.has(ci)) first.set(ci, y); });
+      const [ci, y] = pick([...first]), anos = ch[c].map(x => x[0]), ou = anos.filter(a => a !== y).sort((a, b) => Math.abs(a - y) - Math.abs(b - y)).slice(0, 8);
+      return novo('p' + c + ci, () => mk('¿En qué año ' + nm(ci) + TQ[c][2], shuf(ou).slice(0, 3).map(String), String(y))); };
+    const maior = c => { const m = [...cnt(c)].sort((a, b) => b[1] - a[1]); if (m.length < 4 || m[0][1] === m[1][1]) return false;
+      return novo('m' + c, () => mk(TQ[c][3], m.slice(1, 8).map(x => x[0]).sort(() => Math.random() - .5).slice(0, 3).map(nm), nm(m[0][0]))); };
+    maior(0); maior(1);
+    const plano = [camp, camp, camp, camp, titulos, titulos, primeiro, primeiro];
+    for (let g = 0; qs.length < NQ && g < 400; g++) (plano[qs.length % plano.length] || camp)();
+    return shuf(qs).slice(0, NQ);
+  }
+  function renderQuiz(){
+    const el = document.getElementById('qz-body'); if (!el || !H) return;
+    if (!quiz) quiz = {qs: perguntas(), i: 0, ok: 0, res: null};
+    const q = quiz.qs[quiz.i], melhor = +(localStorage.getItem(KEY) || 0);
+    if (quiz.i >= quiz.qs.length) {
+      const n = quiz.ok, msg = n >= 9 ? '¡Crack de la Conmebol!' : n >= 6 ? 'Bueno para la charla.' : 'Se puede mejorar. Mira los récords de arriba.';
+      el.innerHTML = `<p class="qz-n">Fin del quiz</p><div class="qz-big">Acertaste ${n}/${NQ}</div><p>${msg}</p><p class="qz-n">Tu récord: ${Math.max(melhor, n)}/${NQ}</p><div class="qz-f"><button type="button" class="btn" id="qz-novo">Jogar de novo</button></div>`;
+      return;
+    }
+    const r = quiz.res;
+    el.innerHTML = `<p class="qz-n">Pregunta ${quiz.i + 1}/${NQ} · ${quiz.ok}${quiz.ok === 1 ? ' acierto' : ' aciertos'}${melhor ? ' · Récord: ' + melhor + '/' + NQ : ''}</p><h3 class="qz-q">${esc(q.t)}</h3><div class="qz-o">` +
+      q.o.map((o, k) => `<button type="button" class="btn${r ? (k === q.a ? ' ok' : k === r.k ? ' no' : '') : ''}" data-k="${k}"${r ? ' disabled' : ''}>${esc(o)}</button>`).join('') + '</div>' +
+      (r ? `<div class="qz-f"><b>${r.k === q.a ? '¡Correcto!' : 'Incorrecto. La respuesta es ' + esc(q.o[q.a]) + '.'}</b><button type="button" class="btn" id="qz-prox">${quiz.i + 1 < NQ ? 'Siguiente pregunta' : 'Ver resultado'}</button></div>` : '');
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#rec-tabs button, #qz-body button'); if (!b || !H) return;
+    if (b.closest('#rec-tabs')) { tab = b.dataset.k; return renderRec(); }
+    if (b.id === 'qz-novo') { quiz = null; return renderQuiz(); }
+    if (b.id === 'qz-prox') { quiz.i++; quiz.res = null; if (quiz.i >= quiz.qs.length) { try { localStorage.setItem(KEY, String(Math.max(+(localStorage.getItem(KEY) || 0), quiz.ok))); } catch (x) {} } return renderQuiz(); }
+    if (b.dataset.k !== undefined && !quiz.res) { const k = +b.dataset.k; quiz.res = {k}; if (k === quiz.qs[quiz.i].a) quiz.ok++; renderQuiz(); const nx = document.getElementById('qz-prox'); if (nx) nx.focus(); }
+  });
+  function boot(){ if (H || !window.clubeHist) return; window.clubeHist.load().then(d => { H = d; renderRec(); renderQuiz(); }, () => {}); }
+  const vc = document.getElementById('v-clube');
+  if (vc) { new MutationObserver(() => { if (!vc.hidden) boot(); }).observe(vc, {attributes: true, attributeFilter: ['hidden']}); if (!vc.hidden) boot(); }
+  return {boot, get tab(){ return tab; }, get quiz(){ return quiz; }};
 })();
 </script>
 <style id="f4-tema">

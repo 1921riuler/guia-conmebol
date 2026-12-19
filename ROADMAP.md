@@ -75,4 +75,4 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [x] Imagem para post do sorteio simulado
 - [ ] Bolão de palpites (guardado no navegador)
 - [ ] Viagens e altitude
-- [ ] Recordes e quiz do histórico
+- [x] Recordes e quiz do histórico (seções Recordes e Quiz na Página do clube)
