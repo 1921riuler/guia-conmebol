@@ -20,7 +20,7 @@ Medição (Chrome com CPU 4× mais lenta, simulando celular): JavaScript na carg
 - [x] Globo do sorteio ao vivo só anima na tela; sem leituras que forçavam layout durante a carga (17/12/2026)
 - [x] Formatação de números com um formatador só (17/12/2026)
 - [x] Escudos já carregam sob demanda (`loading="lazy"`)
-- [ ] Rodar as 10 mil simulações da aba Projeção num Web Worker (medir antes: elas rodam ao abrir a aba e podem travar o celular)
+- [x] Simulações da aba Projeção em fatias de 24 ms (a tela não trava; maior parada 3,5 s → 0,45 s com CPU 4× mais lenta). Web Worker ficou desnecessário por ora.
 - [ ] Reduzir o primeiro layout: hoje é o maior custo que sobrou (texto e fontes da primeira tela)
 - [ ] Dados grandes (`PL`, `CLH`) como JSON processado só no uso: testado, ganho pequeno; só vale junto com a mudança acima
 
@@ -81,4 +81,4 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [x] Recordes e quiz do histórico (seções Recordes e Quiz na Página do clube)
 
 - [x] Jogo ao vivo: cronômetro, pausa para até 5 substituições, tática, intervalo, lesão e expulsão durante a partida
-- [ ] UX em etapas (pedido de 19/12): 1) celular e acessibilidade (feito) · 2) velocidade de abertura (carregar jogo/projeções sob demanda) · 3) primeira tela e navegação · 4) compartilhar e voltar (desafio do jogo, imagem, clube favorito)
+- [ ] UX em etapas (pedido de 19/12): 1) celular e acessibilidade (feito) · 2) velocidade de abertura (feito: content-visibility nas seções, observador de países em lote, simulações em fatias) · 3) primeira tela e navegação · 4) compartilhar e voltar (desafio do jogo, imagem, clube favorito)

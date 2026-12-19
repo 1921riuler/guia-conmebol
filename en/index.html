@@ -704,7 +704,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sudamericana and club ranking</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projection to the final →</a><span class="pill">Created by Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Last update: <time id="last-upd" datetime="2026-12-19T14:15-03:00"><b>Saturday, 19/12/2026, at 14:15</b></time> <span class="upd-tz">(Brasília time)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Last update: <time id="last-upd" datetime="2026-12-19T14:52-03:00"><b>Saturday, 19/12/2026, at 14:52</b></time> <span class="upd-tz">(Brasília time)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Who goes into each pot of the draw, who starts in the Libertadores qualifiers and what can still change before the national leagues end.</p></div><div class="kpis"><div class="kpi"><span>2026 champion</span><b>Palmeiras</b><small>Fourth title, 1–0 against Estudiantes</small></div><div class="kpi"><span>Direct spots</span><b>28</b><small>+ 4 from the qualifiers</small></div><div class="kpi"><span>In the qualifiers</span><b>19 clubs</b><small>Stages 1, 2 and 3</small></div><div class="kpi"><span>Draw</span><b>17/03</b><small>Group stage, expected date</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · finished</span><b>28/11 · Montevideo</b></div>
@@ -1318,6 +1318,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Updates and sources">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Updates and sources</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><p class="small muted" lang="en">This changelog is kept in Portuguese.</p><ul lang="pt-BR">
+    <li><b>Atualização de 19/12/2026, 14h52 (abertura mais rápida).</b> O site agora monta só o que está perto da tela: as seções de baixo da página são calculadas quando você chega nelas, e a marcação dos países nos nomes dos clubes deixou de rodar a cada mudança. As simulações de 10 mil edições na aba <b>Projeção</b> passaram a rodar em fatias curtas, então a tela não trava mais enquanto elas calculam e a porcentagem continua aparecendo. Em testes com o processador 4 vezes mais lento, a maior parada da Projeção caiu de 3,5 s para menos de meio segundo.</li>
     <li><b>Atualização de 19/12/2026, 14h15 (jogo ao vivo e acessibilidade).</b> No jogo <b>Monte seu time</b>, cada partida agora tem <b>cronômetro</b>: o relógio corre de 0’ a 90’ com os gols e lances aparecendo na hora, e você pode <b>pausar</b> para fazer substituições (até 5), trocar a tática, ou aproveitar o intervalo. Se um titular se machuca, o jogo pausa para a troca; expulsão deixa o time com um a menos. Dá para escolher a velocidade ou ir direto ao fim do jogo. Também melhorei o site no <b>celular e na acessibilidade</b>: nada mais passa da largura da tela em 320 px, links e botões têm área de toque maior, os textos de times eliminados e as tabelas rolantes ficaram legíveis para quem usa leitor de tela e teclado, e o contraste passou na auditoria automática nos modos claro e escuro.</li>
     <li><b>Atualização de 19/12/2026, 13h39 (Game: copa jogo a jogo).</b> O jogo <b>Monte seu time</b> foi reformulado. O sorteio agora só traz clubes que disputaram a copa escolhida naquele ano (Libertadores ou Sul-Americana), com elencos reais de cerca de 300 clubes-temporada tirados do ogol.com.br, de 1963 a 2026. Você monta 11 titulares e <b>5 reservas</b> num campo visual, escolhe o <b>capitão</b> e vê o <b>entrosamento</b> do time (jogadores do mesmo clube, da mesma época e craques de 90+). A copa é disputada <b>jogo a jogo</b>: escolha a tática, faça substituições, administre cansaço, lesões e expulsões, e acompanhe o grupo, o mata-mata e a final. Os adversários podem ser <b>clubes de todas as épocas</b> (como Santos 1963 ou Boca Juniors 2004) ou os clubes de hoje. No fim aparecem as conquistas, seu recorde e os pontos de ranking da campanha. As notas dos jogadores são estimativas.</li>
     <li><b>Atualização de 19/12/2026, 12h22 (Game: monte seu time).</b> Na aba <b>Game e Quiz</b>, o novo jogo <b>Monte seu time</b>: escolha a Libertadores ou a Sul-Americana, receba o elenco completo de um clube numa temporada (de 1963 a hoje, como Cruzeiro 1976, Internacional 1980 ou América de Cali 1985) e escolha um jogador por vez para montar o seu 4-3-3. Com os 11 escolhidos, seu time disputa a copa no formato real, contra clubes de hoje, e mostra a campanha e os pontos de ranking que ela valeria. Você tem 3 pulos para trocar o time sorteado. As notas dos jogadores históricos são estimativas e podem ser corrigidas.</li>
@@ -3572,8 +3573,8 @@ window.sulSim.refresh();
       st.textContent = 'Simulando…';
       const step = () => {
         if (id !== runId) return;
-        const lim = Math.min(N, done + 1000);
-        for (; done < lim; done++) {
+        const t0 = performance.now();
+        for (; done < N && ((done & 7) || performance.now() - t0 < 24); done++) {
           const e = edition(T); if (!e) continue;
           z.n++;
           e.G.forEach(g => g.forEach(t => { let m = GO.get(t); if (!m) GO.set(t, m = new Map()); g.forEach(o => { if (o !== t) m.set(o, (m.get(o) || 0) + 1); }); }));
@@ -3590,7 +3591,7 @@ window.sulSim.refresh();
           if (T.some(t => t.pot === 0 && t.r >= 2)) z.preO++;
         }
         st.textContent = done < N ? `Simulando… ${Math.round(done / N * 100)}%` : `${z.n.toLocaleString('en-GB')} simulated editions.`;
-        if (done < N) { setTimeout(step, 0); return; }
+        if (done < N) { window.ceder(step); return; }
         res = {cnt, z, P: T.P, sG, sA, tG, tA, oG, oA, xC, xS, GO};
         show(); mine();
       };
@@ -3928,8 +3929,8 @@ window.sulSim.refresh();
       let done = 0; stEl.textContent = 'Simulando…';
       const step = () => {
         if (id !== runId) return;
-        const lim = Math.min(N, done + 500);
-        for (; done < lim; done++) {
+        const t0 = performance.now();
+        for (; done < N && ((done & 7) || performance.now() - t0 < 24); done++) {
           const e = edition(T); if (!e) continue;
           z.n++;
           const touched = [];
@@ -3945,7 +3946,7 @@ window.sulSim.refresh();
           if (!T.includes(e.ch)) z.lib++; else if (e.ch.f1) z.f1++;
         }
         stEl.textContent = done < N ? `Simulando… ${Math.round(done / N * 100)}%` : `${z.n.toLocaleString('en-GB')} simulated editions.`;
-        if (done < N) { setTimeout(step, 0); return; }
+        if (done < N) { window.ceder(step); return; }
         res = {cnt, z, P, sG, sA, tG, tA, oG, oA, T, xC, xS, GO};
         show();
       };
@@ -5081,10 +5082,27 @@ window.painelBra = (() => {
     });
   }
   fix(document.body);
-  new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) { if (nd.nodeType === 1) fix(nd); else if (nd.nodeType === 3 && nd.parentElement) fix(nd.parentElement); } })
+  // junta as mudanças e trata tudo de uma vez quando o navegador estiver livre (antes rodava a cada inserção)
+  const fila = new Set(); let agendado = false;
+  const roda = () => { agendado = false; const L = [...fila]; fila.clear(); L.forEach(n => { if (n.isConnected && !L.some(o => o !== n && o.contains(n))) fix(n); }); };
+  new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) { const el = nd.nodeType === 1 ? nd : nd.nodeType === 3 ? nd.parentElement : null; if (el && !el.classList.contains('sfx') && !el.closest('.sfx')) fila.add(el); }
+    if (fila.size && !agendado) { agendado = true; if (window.requestIdleCallback) requestIdleCallback(roda, {timeout: 150}); else setTimeout(roda, 50); } })
     .observe(document.body, {childList: true, subtree: true});
 })();
 </script>
+<script>
+// ao navegar para uma seção, mede tudo com exatidão (modo completo) e só depois volta ao modo econômico
+(function(){ const orig = Element.prototype.scrollIntoView; let t = 0;
+  Element.prototype.scrollIntoView = function(a){ const h = document.documentElement; h.classList.add('cv-todas'); clearTimeout(t); const r = orig.call(this, a); t = setTimeout(() => h.classList.remove('cv-todas'), 1800); return r; };
+})();
+</script>
+<script>window.ceder = f => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); };</script>
+<style id="ux-speed">
+/* abertura mais rápida: o navegador só calcula o layout das seções quando elas chegam perto da tela */
+.view>section,.view .tabpane>section{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+.cv-todas .view>section{content-visibility:visible!important}
+@media print{.view>section,.view .tabpane>section{content-visibility:visible}}
+</style>
 <style id="ux-mobile">
 /* celular: nada passa da largura da tela, alvos de toque confortáveis */
 .ofi-list,.ofi-row,.ofi-cols>*,.pj-pl>*,.card>*{min-width:0}.card,.panel.card{min-width:0;max-width:100%;box-sizing:border-box}.card .tbl{max-width:100%}
