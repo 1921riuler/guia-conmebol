@@ -41,3 +41,11 @@ Tradução: escreva "’" (apóstrofo curvo) no inglês, nunca "'", porque muito
 Escudo novo: arquivo em `escudos/` e entrada no `LOGOS` (o build embute no artefato sozinho).
 
 Os escudos são reproduzidos só para identificar os clubes; os direitos são de cada clube. Não é um produto oficial da Conmebol.
+
+
+## Sugestões de melhoria (botão no topo)
+O formulário já está no `index.html`, mas o botão **Sugestões** só aparece quando a constante `SUG_URL` tem um endereço. Para ligar:
+1. Crie um formulário gratuito em formspree.io (ele envia cada sugestão para o seu e-mail).
+2. Cole o endereço (algo como `https://formspree.io/f/xxxxxxxx`) em `const SUG_URL = '';` no `index.html`.
+3. Rode `python tools/build_idiomas.py`, `python tools/checar.py` e `python tools/build_artefato.py`; atualize o carimbo e o changelog.
+O formulário exige nome, e-mail válido e texto de pelo menos 10 caracteres, aceita um envio por minuto por navegador e descarta robôs por um campo escondido.

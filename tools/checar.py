@@ -91,6 +91,11 @@ setTimeout(() => {
       ok('ranking_2028', !!api && rows >= 20 && out === 6 && b > a && document.querySelectorAll('#r28-cen .r28-chip').length >= 1 && !!document.getElementById('r28-fill') && api.pts28(0, 6, 8, 3) === 2460 && api.pts28(0, 0, 0, 0) === 25, rows + ' linhas, campeão ' + b + ' > grupos ' + a); }
     { const ft = document.querySelectorAll('#fz-t tbody tr').length, fd = document.querySelectorAll('#fz-dest li').length, fr = window.forcaRank;
       ok('forca_ranking', !!fr && ft === 20 && fd === 10 && fr.L.length > 100 && fr.L.every(x => x.f >= 1 && x.p >= 1), ft + ' linhas, ' + (fr ? fr.L.length : 0) + ' clubes'); }
+    { const sg = window.sugestoes, bs = [...document.querySelectorAll('.sug-open')], off = bs.length === 2 && bs.every(b => b.hidden);
+      let rej = false, acc = false; if (sg) { const f = document.getElementById('sug-f'); f.nome.value = 'Ana'; f.mensagem.value = 'Uma sugestão com texto suficiente.'; f.email.value = 'sem-arroba'; rej = !!sg.valida(); f.email.value = 'ana@exemplo.com'; acc = !sg.valida(); f.reset(); }
+      ok('sugestoes_form', !!sg && off && !sg.ativo && rej && acc, 'escondido sem endereço; e-mail inválido barrado'); }
+    { const nav = document.querySelector('.comp[data-go="jogos"]'), vw = document.getElementById('v-jogos'), r = window.recordes, qz = r && r.quiz;
+      ok('jogos_view', !!nav && !!vw && !!vw.querySelector('#jg-quiz') && !document.querySelector('#v-clube #jg-quiz') && !!qz && qz.seed > 0 && qz.seed < 2147483647 && qz.qs.length === 10, 'aba Game e Quiz, semente ' + (qz ? qz.seed : '–')); }
     ok('imagem_sorteio', typeof window.imagemGrupos === 'object' && !!document.getElementById('sg-img') && !!document.getElementById('ss-img'), 'botões e módulo'); }
   ok('busca_clube', document.querySelectorAll('#busca-lista option').length > 200 && !!document.getElementById('busca-clube'), document.querySelectorAll('#busca-lista option').length + ' clubes');
   ok('etiqueta_pais', document.querySelectorAll('.sfx').length > 0 && !!document.querySelector('.sfx .pp'), document.querySelectorAll('.sfx').length + ' etiquetas');

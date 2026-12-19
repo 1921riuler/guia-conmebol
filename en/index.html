@@ -682,9 +682,10 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </script>
 </head><body data-comp="lib">
 <div class="scrim" id="scrim"></div>
-<div class="topbar"><button type="button" id="menu-btn" aria-controls="side" aria-expanded="false">Menu</button><div class="logo"><i></i><span>Guia Conmebol 2027</span></div><nav class="lang-sw" aria-label="Idioma"><a href="https://1921riuler.github.io/guia-conmebol/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="https://1921riuler.github.io/guia-conmebol/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="https://1921riuler.github.io/guia-conmebol/en/" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav></div>
+<div class="topbar"><button type="button" id="menu-btn" aria-controls="side" aria-expanded="false">Menu</button><div class="logo"><i></i><span>Guia Conmebol 2027</span></div><button type="button" class="sug-open" hidden>Suggestions</button><nav class="lang-sw" aria-label="Idioma"><a href="https://1921riuler.github.io/guia-conmebol/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="https://1921riuler.github.io/guia-conmebol/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="https://1921riuler.github.io/guia-conmebol/en/" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav></div>
 <div class="app">
 <aside class="sidebar" id="side">
+  <button type="button" class="sug-open sug-side" hidden>Suggestions</button>
   <nav class="lang-sw" aria-label="Idioma"><a href="https://1921riuler.github.io/guia-conmebol/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="https://1921riuler.github.io/guia-conmebol/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="https://1921riuler.github.io/guia-conmebol/en/" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav>
   <div class="logo"><i></i><div>Guia Conmebol 2027<small>Unofficial projection · 19/12/2026</small></div></div>
   <form class="busca" role="search"><input id="busca-clube" type="search" list="busca-lista" placeholder="Search club…" aria-label="Search a club: opens its page, with both cups" autocomplete="off" enterkeyhint="go"><datalist id="busca-lista"></datalist></form>
@@ -694,6 +695,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
     <button type="button" class="comp" data-go="rank" style="--c:#3aa17e"><span class="dot"></span><b>Conmebol ranking</b><small>307 clubs, how it is calculated</small></button>
     <button type="button" class="comp" data-go="clube" style="--c:#e8e2d0"><span class="dot"></span><b>Club page</b><small>Everything about a club in one link</small></button>
     <button type="button" class="comp" data-go="bra" style="--c:#2f9e57"><span class="dot"></span><b>Brazilians</b><small>Brazil’s clubs in both cups</small></button>
+    <button type="button" class="comp" data-go="jogos" style="--c:#f0883e"><span class="dot"></span><b>Game and Quiz</b><small>Questions, friend challenges and the game</small></button>
     <button type="button" class="comp" data-go="mun" style="--c:#8a6cff"><span class="dot"></span><b>Club World Cup 2029</b><small>Race for the spots, all confederations</small></button>
     <a class="comp pj-go" href="#libertadores/projecao" data-proj="lib" style="--c:#e0584f"><span class="dot"></span><b>Projection</b><small>Who reaches the final, top scorer and team of the tournament</small></a>
   </nav>
@@ -702,7 +704,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sudamericana and club ranking</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projection to the final →</a><span class="pill">Created by Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Last update: <time id="last-upd" datetime="2026-12-19T11:36-03:00"><b>Saturday, 19/12/2026, at 11:36</b></time> <span class="upd-tz">(Brasília time)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Last update: <time id="last-upd" datetime="2026-12-19T11:59-03:00"><b>Saturday, 19/12/2026, at 11:59</b></time> <span class="upd-tz">(Brasília time)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Who goes into each pot of the draw, who starts in the Libertadores qualifiers and what can still change before the national leagues end.</p></div><div class="kpis"><div class="kpi"><span>2026 champion</span><b>Palmeiras</b><small>Fourth title, 1–0 against Estudiantes</small></div><div class="kpi"><span>Direct spots</span><b>28</b><small>+ 4 from the qualifiers</small></div><div class="kpi"><span>In the qualifiers</span><b>19 clubs</b><small>Stages 1, 2 and 3</small></div><div class="kpi"><span>Draw</span><b>17/03</b><small>Group stage, expected date</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · finished</span><b>28/11 · Montevideo</b></div>
@@ -902,7 +904,7 @@ window.liveDraw=function(cfg){
   var k=0,busy=false,auto=false,last=null;
   var ov=document.createElement('div');ov.className='ldr';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',cfg.title);
   var sz=window.innerWidth<520?140:185;
-  ov.innerHTML='<div class="ldr-in"><button type="button" class="ldr-x" data-a="x" aria-label="Fechar">\u00d7</button><h3>'+esc(cfg.title)+'</h3>'
+  ov.innerHTML='<div class="ldr-in"><button type="button" class="ldr-x" data-a="x" aria-label="Close">\u00d7</button><h3>'+esc(cfg.title)+'</h3>'
    +'<div class="ldr-pots"><div><h4>'+esc(cfg.nameA)+'</h4><div class="ldr-g" data-g="a"></div></div><div><h4>'+esc(cfg.nameB)+'</h4><div class="ldr-g" data-g="b"></div></div></div>'
    +'<div class="ldr-ball" aria-live="polite"></div><ol class="ldr-ties"></ol><div class="ldr-brw"></div><div class="ldr-ctl"></div></div>';
   document.body.appendChild(ov);
@@ -926,7 +928,7 @@ window.liveDraw=function(cfg){
     for(var i=0;i<n;i++){ if(i<iB)h+='<li><span>'+(i+1)+'</span><b>'+esc(A[i])+'</b> \u00d7 <b>'+esc(B[i])+'</b></li>'; else if(i<iA)h+='<li class="p"><span>'+(i+1)+'</span><b>'+esc(A[i])+'</b> \u00d7 ?</li>'; }
     q('.ldr-ties').innerHTML=h;
     q('.ldr-brw').innerHTML=(done&&cfg.bracket)?bracket():'';
-    q('.ldr-ctl').innerHTML=done?'<button type="button" class="btn pri" data-a="apply">Aplicar no simulador</button><button type="button" class="btn" data-a="x">Fechar</button>'
+    q('.ldr-ctl').innerHTML=done?'<button type="button" class="btn pri" data-a="apply">Aplicar no simulador</button><button type="button" class="btn" data-a="x">Close</button>'
       :'<button type="button" class="btn pri" data-a="next"'+(busy?' disabled':'')+'>Sortear bolinha</button><button type="button" class="btn" data-a="auto"'+((busy&&!auto)?' disabled':'')+'>'+(auto?'Pausar':'Autom\u00e1tico')+'</button><button type="button" class="btn" data-a="skip">See result</button>';
   }
   function step(){
@@ -1273,13 +1275,16 @@ window.liveDraw=function(cfg){
   <div class="panel ch-p"><div class="seg ch-tabs" id="rec-tabs" role="group" aria-label="Competition"><button type="button" data-k="0" aria-pressed="false">Libertadores</button><button type="button" data-k="1" aria-pressed="false">Sudamericana</button><button type="button" data-k="a" aria-pressed="true">Both</button></div>
   <div id="rec-body"><p class="cp-empty">O histórico carrega ao abrir a página.</p></div></div>
 </section>
-<section id="cp-quiz" data-toc="Quiz">
-  <div class="sh"><div><span class="tag">Quiz</span><h2>How much do you know about the Libertadores and the Sudamericana?</h2></div><p>Ten random questions each round, about champions, titles and years. Your best score is saved in this browser.</p></div>
-  <div class="panel ch-p"><div id="qz-body"><p class="cp-empty">O histórico carrega ao abrir a página.</p></div></div>
-</section>
 <section id="cp-cur" data-toc="Fun facts">
   <div class="sh"><div><span class="tag">Fun facts</span><h2>Talking points</h2></div><p>Numbers taken from the 2017–2026 campaigns.</p></div>
   <div class="panel cp-box"><ul class="cp-cur" id="cp-cur-l"></ul></div>
+</section>
+</div>
+<div class="view" data-view="jogos" id="v-jogos" hidden>
+<header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Game and Quiz</b></div><h1><span class="mark"></span>Game and Quiz</h1><p class="lede">Test what you know about both cups and challenge your friends with the same quiz. Coming soon: the game where you build a team with players from today and from the past and play the Libertadores.</p></div></header>
+<section id="jg-quiz" data-toc="Quiz">
+  <div class="sh"><div><span class="tag">Quiz</span><h2>How much do you know about the Libertadores and the Sudamericana?</h2></div><p>Ten random questions each round, about champions, titles and years. At the end, generate a link and challenge a friend: they play the same questions and see who scored more. Your best score is saved in this browser.</p></div>
+  <div class="panel ch-p"><div id="qz-body"><p class="cp-empty">O histórico carrega ao abrir a página.</p></div></div>
 </section>
 </div>
 <div class="view" data-view="bra" id="v-bra" hidden>
@@ -1309,6 +1314,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Updates and sources">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Updates and sources</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><p class="small muted" lang="en">This changelog is kept in Portuguese.</p><ul lang="pt-BR">
+    <li><b>Atualização de 19/12/2026, 11h59 (Game e Quiz).</b> Nova aba <b>Game e Quiz</b> no menu. O quiz saiu da Página do clube e ganhou o <b>desafio aos amigos</b>: no fim das 10 perguntas você gera um link (com o seu nome, se quiser) e o amigo joga exatamente as mesmas perguntas, vendo no final quem fez mais pontos. O jogo de montar um time com jogadores de hoje e de antigamente para disputar a Libertadores vem a seguir.</li>
     <li><b>Atualização de 19/12/2026, 11h36 (força atual ao lado do ranking).</b> Na aba <b>Ranking Conmebol</b>, a nova seção <b>Força atual ao lado do ranking</b> compara a posição de cada clube no ranking de dez anos com a força do modelo da projeção (Elo das copas de 2022 a 2026 mais o elenco de agora). Mostra quem o ranking subestima e quem superestima, e dá para filtrar por país. Clubes sem dado próprio, que só recebem a força padrão do país, ficam de fora.</li>
     <li><b>Atualização de 19/12/2026, 11h20 (calculadora do ranking 2028 com vários clubes).</b> A <b>Calculadora do ranking 2028</b> agora trabalha com um <b>cenário</b>: você define o que cada clube faz em 2027 (copa, fase, vitórias, empates e título nacional), e a lista de clubes do cenário aparece abaixo dos controles. O botão <b>Preencher com o cenário mais provável</b> monta uma Libertadores e uma Sul-Americana inteiras (campeão, vice, semifinalistas e assim por diante) a partir das projeções, e a opção de seguir a projeção passou a somar também a <b>Sul-Americana</b>, que antes ficava zerada. As médias de pontos por fase vêm das edições de 2022 a 2026.</li>
     <li><b>Atualização de 19/12/2026, 10h45 (calculadora do ranking 2028).</b> Na aba <b>Ranking Conmebol</b>, a nova <b>Calculadora do ranking 2028</b> deixa você escolher um clube, a copa de 2027, até onde ele vai, as vitórias e os empates (e se ele é campeão nacional) e mostra os pontos e a posição no ranking de 2028, com o clube logo acima e logo abaixo. Dá para marcar que os outros clubes seguem a projeção da Libertadores 2027. É uma estimativa: as campanhas de 2017 a 2026 foram recalculadas com a tabela da Conmebol (130 clubes batem exatamente com o ranking do Guia) e a parte do coeficiente histórico é uma suposição, explicada na página.</li>
@@ -2531,7 +2537,7 @@ window.sulSim.refresh();
   const NOTE = {
     BRA: 'A 38ª e última rodada terminou em 2/12 e os placares abaixo são os oficiais (não podem ser alterados). Com eles, o Grêmio (16º) e o Mirassol (15º) escaparam do rebaixamento, que ficou com Botafogo, Internacional, Remo e Chapecoense. O Bahia terminou em 5º e vai direto à group stage; Athletico-PR (6º) e Santos (7º) jogam a Libertadores qualifiers, e o Bragantino (8º) vai à Sudamericana. Critérios: points, wins, saldo e gols pró.',
     ARG: 'Single matches. Semi-final 1 ended on 6/12: River Plate 6–1 Independiente, at the Monumental (Ángel Correa scored four). A semifinal 2 também terminou em 6/12: Rosario Central 2×0 Boca no Gigante de Arroyito (Di María, de pênalti, e Pizarro). A final, em 12/12, terminou 0×0 no tempo normal e na prorrogação, e o River Plate foi champion nos pênaltis (4×2); o VAR anulou um gol de cada lado, de Copetti para o Rosario aos 55 minutos e de Almada para o River aos 77 (Sofascore). Os placares são oficiais e não podem ser alterados. Com o título, o River ganha +25 points no ranking e entra na group stage; o Rosario Central já estava classificado.',
-    PER: 'Semi-final finished: a ida terminou 0×0 em Huancayo e, na volta, em 4/12, o Universitario beat Sport Huancayo por 3×1 no Monumental (Alex Valera fez dois gols, de pênalti e antes do intervalo; Sanguinetti descontou; Jairo Concha fechou). O Universitario vai to the final contra o Alianza Lima, e o Huancayo é o Peru 3 (Stage 2 da pré). Final: na ida, em 8/12, no Monumental, Universitario 0×1 Alianza Lima, gol de Paolo Guerrero no fim do jogo; Alex Valera, do Universitario, foi expulso (Sofascore, Jornada, América TV e La República). A volta é no domingo, 13/12, às 19h (Brasília time), no Alejandro Villanueva, com o Alianza mandante; a volta terminou Alianza Lima 0×1 Universitario, com o agregado em 1×1, e o Alianza Lima foi Peruvian champion nos pênaltis (6×5) (Sofascore); os placares são oficiais e não podem ser alterados. Os dois finalistas já estão na group stage; a final vale o título e os +50 points no ranking (a página parte do Alianza champion). Versão simplificada: empate no agregado vai aos pênaltis.',
+    PER: 'Semi-final finished: a ida terminou 0×0 em Huancayo e, na volta, em 4/12, o Universitario beat Sport Huancayo por 3×1 no Monumental (Alex Valera got dois gols, de pênalti e antes do intervalo; Sanguinetti descontou; Jairo Concha fechou). O Universitario vai to the final contra o Alianza Lima, e o Huancayo é o Peru 3 (Stage 2 da pré). Final: na ida, em 8/12, no Monumental, Universitario 0×1 Alianza Lima, gol de Paolo Guerrero no fim do jogo; Alex Valera, do Universitario, foi expulso (Sofascore, Jornada, América TV e La República). A volta é no domingo, 13/12, às 19h (Brasília time), no Alejandro Villanueva, com o Alianza mandante; a volta terminou Alianza Lima 0×1 Universitario, com o agregado em 1×1, e o Alianza Lima foi Peruvian champion nos pênaltis (6×5) (Sofascore); os placares são oficiais e não podem ser alterados. Os dois finalistas já estão na group stage; a final vale o título e os +50 points no ranking (a página parte do Alianza champion). Versão simplificada: empate no agregado vai aos pênaltis.',
     VEN: 'Táchira (Clausura) e Carabobo (Apertura) decidiram o título em ida e volta. A ida, em 5/12, com o Táchira mandante, terminou Táchira 0×1 Carabobo (Ezequiel Neira, de cabeça, aos 38 minutos; fonte única, El Nacional). A volta, em 12/12, com o Carabobo mandante, terminou 1×1 (José Agustín Pérez abriu para o Táchira aos 22 minutos e Joshuan Berríos empatou aos 26; Sofascore). O Carabobo é o Venezuelan champion (2×1 no agregado), vai à group stage com +50 points title chance, e o Táchira, vice, joga a pré. Os placares são oficiais e não podem ser alterados.',
     CHI: 'A última rodada terminou em 6/12 (fonte única: En Cancha; os placares não puderam ser cruzados com uma segunda fonte): U. de Concepción 0×3 U. Católica, Cobresal 1×0 Colo-Colo, U. de Chile 0×1 Unión La Calera e O\'Higgins 2×1 Coquimbo Unido. A tabela abaixo já soma esses jogos. Regra usada: Colo-Colo e U. de Chile são Chile 1 e 2; o Coquimbo Unido (champion of the Copa de la Liga) é o Chile 3; o 3º do campeonato (a U. Católica) joga um jogo único contra o champion of the Copa Chile, e o vencedor é o Chile 4 in the Libertadores e o perdedor vai à Sudamericana. As outras vagas of the Sudamericana são os melhores da tabela fora of the Libertadores. Copa Chile: as semifinais terminaram em 10/12, com Colo-Colo 3×0 O\'Higgins (agregado 8×2) e U. de Chile 3×0 Coquimbo (agregado 5×0) (Sofascore). A final, Colo-Colo × U. de Chile, começou às 18h de Brasília de 13/12; terminou 1×1 e a U. de Chile foi campeã nos pênaltis (3×2) (Sofascore); o placar é oficial. Como os dois finalistas já estão in the Libertadores, a página passa a vaga do play-off ao melhor da tabela ainda sem vaga, o Everton, em qualquer resultado da final; Play-off em 14/12 (U. Católica 1×3 Everton, Sofascore); o placar é oficial. Everton é o Chile 4 in the Libertadores e a U. Católica vai à Sudamericana.',
     COL: 'Finalización, cuadrangulares. Group A: a rodada 5 terminou em 6/12 (Medellín 2×0 Nacional, gols de Quintero e Simarra; Once Caldas 0×1 Santa Fe, gol de Omar Fernández aos 39 minutos). Medellín tem 9 points (SG +1), Santa Fe 8 (+3), Nacional 6 e Once Caldas 4; Rodada 6, em 9/12: Santa Fe 2×0 Medellín, no El Campín, e Atlético Nacional 2×2 Once Caldas (Sofascore). O Santa Fe (11 points) é o finalista do Group A; Medellín (9), Nacional (7) e Once Caldas (5) estão eliminados. Group B: encerrado em 8/12, com América 1×2 Bucaramanga no Pascual Guerrero e Millonarios 2×2 Deportivo Cali no El Campín (Infobae, GolCaracol, Win Sports e Semana). O Bucaramanga (11 points) é o finalista do grupo; Millonarios (9), América (6) e Deportivo Cali (4) estão eliminados. A final é Santa Fe × Bucaramanga em ida e volta (Sofascore): ida no domingo, 13/12, às 20h30 de Brasília, no El Campín, com o Santa Fe mandante (terminou Santa Fe 0×2 Bucaramanga, gols de Fabry Castro aos 67 e de Emerson Batalla aos 77 minutos; placar oficial, Sofascore), e volta na quarta, 16/12, às 18h, com o Bucaramanga mandante. Draw no agregado vai aos pênaltis. Critérios: points, saldo e gols pró. O champion marca a opção do simulador de potes e ganha +25 points. Abaixo, a final da Copa Colombia em ida e volta: ida em 19/12, no Pascual Guerrero (América de Cali mandante), e volta em 22/12, no Palogrande (Once Caldas mandante); o champion vai à Sudamericana (se for o América, que já está in the qualifiers, a vaga passa ao próximo da reclassificação). Versão simplificada: empate vai aos pênaltis.',
@@ -2892,7 +2898,7 @@ window.sulSim.refresh();
 </script>
 <script>
 {
-  const VIEWS = {lib: 'libertadores', sul: 'sul-americana', rank: 'ranking', mun: 'mundial-2029', clube: 'clube', bra: 'Brazilian', log: 'atualizacoes'};
+  const VIEWS = {lib: 'libertadores', sul: 'sul-americana', rank: 'ranking', mun: 'mundial-2029', clube: 'clube', bra: 'Brazilian', jogos: 'jogos', log: 'atualizacoes'};
   const BACK = Object.fromEntries(Object.entries(VIEWS).map(([k, v]) => [v, k]));
   const TABS = {
     lib: [['vagas', 'Spots and pots', 'Matches left, My club, pots and qualifiers'], ['sorteios', 'Draws', 'Official qualifier ties and groups'], ['projecao', 'Projection', 'Chances to the final and Build your Libertadores']],
@@ -4641,7 +4647,7 @@ window.clubeHist = (() => {
     const L = [...by.values()].sort((a, b) => a.y - b.y || a.k - b.k);
     const tg = [0, 0]; L.forEach(r => { tg[r.k] += Math.max(r.g, r.gs || 0); });
     const clubs = [...new Set(L.map(r => r.c))];
-    document.getElementById('ch-pl').innerHTML = `<div class="panel ch-pp"><div class="ch-pph"><h3>${esc(H.p[p])}</h3><button type="button" class="btn" id="ch-plx" aria-label="Fechar">Fechar ✕</button></div>
+    document.getElementById('ch-pl').innerHTML = `<div class="panel ch-pp"><div class="ch-pph"><h3>${esc(H.p[p])}</h3><button type="button" class="btn" id="ch-plx" aria-label="Close">Close ✕</button></div>
       <p class="cp-sub">${pl(tg[0], 'goal', 'goals')} in the Libertadores e ${pl(tg[1], 'goal', 'goals')} in the Sudamericana, por ${clubs.map(c => esc(nm(c))).join(', ')}.${S.length ? '' : ' Matches e minutos só existem para 2021 em diante.'}</p>
       <div class="tbl ch-t"><table><thead><tr><th>Year</th><th class="l">Copa</th><th class="l">Club</th><th>Goals</th><th>Matches</th><th>Minutos</th><th>Assist.</th></tr></thead><tbody>${L.map(r => `<tr><td>${r.y}</td><td class="l">${CPN[r.k]}</td><td class="l">${link(r.c)}</td><td>${Math.max(r.g, r.gs || 0)}</td><td>${r.j ?? '–'}</td><td>${r.min != null ? r.min.toLocaleString('en-GB') : '–'}</td><td>${r.a ?? '–'}</td></tr>`).join('')}</tbody></table></div></div>`;
     document.getElementById('ch-pl').scrollIntoView({behavior: 'smooth', block: 'nearest'});
@@ -5072,6 +5078,89 @@ window.painelBra = (() => {
     .observe(document.body, {childList: true, subtree: true});
 })();
 </script>
+<style id="f6-jogos">
+body[data-comp="jogos"]{--side:#241608;--side-fg:#fff3e6;--side-muted:#cfae8c;--brand:#f0883e;--brand-ink:#a8520f;--accent:#a8520f;--accent-soft:#fdeedd}
+:root:not([data-theme="light"]) body[data-comp="jogos"]{--accent:#f5a468;--accent-soft:#33200f;--brand-ink:#f5a468}
+:root[data-theme="dark"] body[data-comp="jogos"]{--accent:#f5a468;--accent-soft:#33200f;--brand-ink:#f5a468}
+.qz-d{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:.9rem}
+.qz-nome{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;margin:10px 0;max-width:320px}
+.qz-nome input{font:inherit;font-weight:400;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+</style>
+<style id="f6-sug">
+.sug-open{font:600 .72rem/1 var(--body,system-ui);letter-spacing:.04em;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:inherit;cursor:pointer;white-space:nowrap}
+.sug-open[hidden]{display:none}
+.sug-open:hover{background:rgba(255,255,255,.1)}
+.topbar .sug-open{margin-left:auto}
+.topbar .sug-open+.lang-sw{margin-left:0}
+.sug-side{align-self:flex-start;margin:0 0 8px}
+@media (max-width:400px){.topbar .sug-open{padding:6px 8px;font-size:.68rem}}
+#sug{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);width:min(92vw,480px);padding:0}
+#sug::backdrop{background:rgba(0,0,0,.55)}
+#sug form{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+#sug h2{margin:0;font-size:1.25rem}
+#sug p{margin:0;font-size:.88rem;color:var(--muted)}
+#sug label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600}
+#sug input:not(.sug-hp),#sug textarea{font:inherit;font-weight:400;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+#sug textarea{resize:vertical;min-height:120px}
+#sug .sug-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#sug-m{min-height:1.3em;color:var(--fg)!important;font-weight:600}
+#sug-m.err{color:#b3261e!important}
+:root[data-theme="dark"] #sug-m.err{color:#ff8a80!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sug-m.err{color:#ff8a80!important}}
+.sug-b{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<dialog id="sug" aria-labelledby="sug-h">
+  <form id="sug-f" novalidate>
+    <h2 id="sug-h">Suggestions for improvement</h2>
+    <p>Tell us what the Guide could have or what is wrong. A valid e-mail is required and is only used to reply, if needed.</p>
+    <label>Your name<input name="nome" id="sug-n" required maxlength="80" autocomplete="name"></label>
+    <label>Your e-mail<input name="email" id="sug-e" type="email" required maxlength="120" autocomplete="email" inputmode="email"></label>
+    <label>Your suggestion<textarea name="mensagem" id="sug-t" required minlength="10" maxlength="2000" rows="6"></textarea></label>
+    <input type="text" name="_gotcha" id="sug-hp" class="sug-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="sug-m" role="status" aria-live="polite"></p>
+    <div class="sug-b"><button type="submit" class="btn" id="sug-s">Send suggestion</button><button type="button" class="btn" id="sug-x">Close</button></div>
+  </form>
+</dialog>
+<script>
+/* Para ligar as sugestões: crie um formulário em formspree.io e cole o endereço dele aqui (algo como https://formspree.io/f/xxxxxxxx). Vazio = o botão fica escondido. */
+const SUG_URL = '';
+window.sugestoes = (() => {
+  const dlg = document.getElementById('sug'); if (!dlg) return null;
+  const f = document.getElementById('sug-f'), msg = document.getElementById('sug-m'), btn = document.getElementById('sug-s'), KEY = 'guia-conmebol-sug-ts';
+  const url = () => window.__SUG_URL || SUG_URL;
+  const EMAIL = /^[^\s@<>()\[\]\\,;:"]+@[^\s@<>()\[\]\\,;:"]+\.[A-Za-z]{2,}$/;
+  const dizer = (t, erro) => { msg.textContent = t; msg.className = erro ? 'err' : ''; };
+  function ligar(){ document.querySelectorAll('.sug-open').forEach(b => { b.hidden = !url(); }); }
+  function abrir(){ if (!url()) return; dizer(''); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); document.getElementById('sug-n').focus(); }
+  function fechar(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function valida(){
+    const n = f.nome.value.trim(), e = f.email.value.trim(), t = f.mensagem.value.trim();
+    if (n.length < 2) return ['Please fill in your name.', f.nome];
+    if (!EMAIL.test(e)) return ['Enter a valid e-mail.', f.email];
+    if (t.length < 10) return ['Write at least 10 characters in the suggestion.', f.mensagem];
+    return null;
+  }
+  document.addEventListener('click', ev => { if (ev.target.closest('.sug-open')) abrir(); if (ev.target.id === 'sug-x') fechar(); if (ev.target === dlg) fechar(); });
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const bad = valida(); if (bad) { dizer(bad[0], true); bad[1].focus(); return; }
+    if (f._gotcha.value) { dizer('Thank you! Your suggestion was sent.'); return; }          // robô: finge que enviou
+    let ult = 0; try { ult = +localStorage.getItem(KEY) || 0; } catch (x) {}
+    if (Date.now() - ult < 60000) { dizer('Wait a minute before sending another suggestion.', true); return; }
+    btn.disabled = true; dizer('Sending…');
+    try {
+      const r = await fetch(url(), {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({name: f.nome.value.trim(), email: f.email.value.trim(), message: f.mensagem.value.trim(), _subject: 'Suggestion for the Conmebol Guide 2027', idioma: document.documentElement.lang || 'en-GB', pagina: location.href.split('#')[0]})});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (x) {}
+      f.reset(); dizer('Thank you! Your suggestion was sent.');
+    } catch (x) { dizer('Could not send right now. Please try again shortly.', true); }
+    btn.disabled = false;
+  });
+  ligar();
+  return {ligar, abrir, valida, get ativo(){ return !!url(); }};
+})();
+</script>
 <style id="f6-forca">
 .fz-dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 18px;margin-bottom:12px}
 .fz-dest h3{margin:0 0 4px;font-size:.95rem}
@@ -5328,15 +5417,19 @@ window.recordes = (() => {
       '<p class="cp-empty">Only matches with a full score count; walkovers are left out. Scorers add up only goals with a recorded author, and the oldest editions have gaps. Identical names at different clubs may get mixed.</p>';
   }
   // ---------- quiz ----------
-  const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
+  let R = Math.random;
+  const rnd = n => Math.floor(R() * n), pick = a => a[rnd(a.length)];
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function perguntas(){
+  const mulberry = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  function perguntas(seed){
+    R = mulberry(seed);
+    try {
     const ch = [[], []]; Object.entries(H.ch).forEach(([k, ci]) => ch[k.startsWith('lib') ? 0 : 1].push([+k.slice(3), ci]));
     ch.forEach(a => a.sort((x, y) => x[0] - y[0]));
     const cnt = c => { const m = new Map(); ch[c].forEach(([, ci]) => m.set(ci, (m.get(ci) || 0) + 1)); return m; };
     const TQ = [['Who won the Libertadores in ', ' have in the Libertadores?', ' win its first Libertadores title?', 'Which club has the most Libertadores titles?'], ['Who won the Sudamericana in ', ' have in the Sudamericana?', ' win its first Sudamericana title?', 'Which club has the most Sudamericana titles?']];
     const mk = (t, op, ans) => { const o = shuf([ans].concat(op)); return {t, o, a: o.indexOf(ans)}; };
-    const qs = [], usado = new Set(), tries = {n: 0};
+    const qs = [], usado = new Set();
     const novo = (id, f) => { if (usado.has(id)) return false; const q = f(); if (!q) return false; usado.add(id); qs.push(q); return true; };
     const camp = () => { const c = rnd(2), [y, ci] = pick(ch[c]), ou = shuf([...new Set(ch[c].map(x => x[1]))].filter(x => x !== ci)).slice(0, 3);
       return novo('c' + c + y, () => mk(TQ[c][0] + y + '?', ou.map(nm), nm(ci))); };
@@ -5347,36 +5440,59 @@ window.recordes = (() => {
       const [ci, y] = pick([...first]), anos = ch[c].map(x => x[0]), ou = anos.filter(a => a !== y).sort((a, b) => Math.abs(a - y) - Math.abs(b - y)).slice(0, 8);
       return novo('p' + c + ci, () => mk('In what year did ' + nm(ci) + TQ[c][2], shuf(ou).slice(0, 3).map(String), String(y))); };
     const maior = c => { const m = [...cnt(c)].sort((a, b) => b[1] - a[1]); if (m.length < 4 || m[0][1] === m[1][1]) return false;
-      return novo('m' + c, () => mk(TQ[c][3], m.slice(1, 8).map(x => x[0]).sort(() => Math.random() - .5).slice(0, 3).map(nm), nm(m[0][0]))); };
+      return novo('m' + c, () => mk(TQ[c][3], shuf(m.slice(1, 8).map(x => x[0])).slice(0, 3).map(nm), nm(m[0][0]))); };
     maior(0); maior(1);
     const plano = [camp, camp, camp, camp, titulos, titulos, primeiro, primeiro];
     for (let g = 0; qs.length < NQ && g < 400; g++) (plano[qs.length % plano.length] || camp)();
     return shuf(qs).slice(0, NQ);
+    } finally { R = Math.random; }
   }
+  const nomeLimpo = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+  const novoQuiz = (seed, de) => { seed = seed || (Math.floor(Math.random() * 2147483646) + 1); quiz = {seed, qs: perguntas(seed), i: 0, ok: 0, res: null, de: de || null}; };
+  const linkDesafio = (n, nome) => 'https://1921riuler.github.io/guia-conmebol/' + ({es: 'es/', en: 'en/'}[(document.documentElement.lang || '').slice(0, 2)] || '') + '?desafio=' + quiz.seed.toString(36) + (nome ? '&de=' + encodeURIComponent(nome) : '') + '&placar=' + n + '#jogos';
   function renderQuiz(){
     const el = document.getElementById('qz-body'); if (!el || !H) return;
-    if (!quiz) quiz = {qs: perguntas(), i: 0, ok: 0, res: null};
+    if (!quiz) novoQuiz(pend && pend.seed, pend && pend.de ? pend.de : null), pend = null;
     const q = quiz.qs[quiz.i], melhor = +(localStorage.getItem(KEY) || 0);
+    const banner = quiz.de ? `<p class="qz-d"><b>${esc(quiz.de.nome)}</b> got ${quiz.de.placar}/10 on this quiz. Can you beat it?</p>` : '';
     if (quiz.i >= quiz.qs.length) {
       const n = quiz.ok, msg = n >= 9 ? 'Conmebol ace!' : n >= 6 ? 'Good for the banter.' : 'Room to improve. Check the records above.';
-      el.innerHTML = `<p class="qz-n">Quiz over</p><div class="qz-big">You got ${n}/${NQ}</div><p>${msg}</p><p class="qz-n">Your best: ${Math.max(melhor, n)}/${NQ}</p><div class="qz-f"><button type="button" class="btn" id="qz-novo">Jogar de novo</button></div>`;
+      let nome = ''; try { nome = localStorage.getItem('guia-conmebol-quiz-nome') || ''; } catch (x) {}
+      const vs = quiz.de ? `<p class="qz-d">You: <b>${n}/10</b> · ${esc(quiz.de.nome)}: <b>${quiz.de.placar}/10</b>. ${n > quiz.de.placar ? 'You won the challenge!' : n === quiz.de.placar ? 'Tie!' : 'The challenger won this time.'}</p>` : '';
+      el.innerHTML = `<p class="qz-n">Quiz over</p><div class="qz-big">You got ${n}/10</div>${vs}<p>${msg}</p><p class="qz-n">Your best: ${Math.max(melhor, n)}/10</p>` +
+        `<label class="qz-nome">Your name in the challenge (optional)<input id="qz-nome" maxlength="20" value="${esc(nome)}" autocomplete="nickname"></label>` +
+        `<div class="qz-f"><button type="button" class="btn pri" id="qz-des">Challenge a friend</button><button type="button" class="btn" id="qz-novo">Jogar de novo</button></div><p class="qz-n" id="qz-msg" role="status" aria-live="polite"></p>`;
       return;
     }
     const r = quiz.res;
-    el.innerHTML = `<p class="qz-n">Question ${quiz.i + 1}/${NQ} · ${quiz.ok}${quiz.ok === 1 ? ' correct' : ' correct'}${melhor ? ' · Best: ' + melhor + '/' + NQ : ''}</p><h3 class="qz-q">${esc(q.t)}</h3><div class="qz-o">` +
+    el.innerHTML = banner + `<p class="qz-n">Question ${quiz.i + 1}/10 · ${quiz.ok}${quiz.ok === 1 ? ' correct' : ' correct'}${melhor ? ' · Best: ' + melhor + '/10' : ''}</p><h3 class="qz-q">${esc(q.t)}</h3><div class="qz-o">` +
       q.o.map((o, k) => `<button type="button" class="btn${r ? (k === q.a ? ' ok' : k === r.k ? ' no' : '') : ''}" data-k="${k}"${r ? ' disabled' : ''}>${esc(o)}</button>`).join('') + '</div>' +
       (r ? `<div class="qz-f"><b>${r.k === q.a ? 'Correct!' : 'Wrong. The answer is ' + esc(q.o[q.a]) + '.'}</b><button type="button" class="btn" id="qz-prox">${quiz.i + 1 < NQ ? 'Next question' : 'See result'}</button></div>` : '');
+  }
+  async function desafiar(){
+    const inp = document.getElementById('qz-nome'), nome = nomeLimpo(inp && inp.value), msg = document.getElementById('qz-msg');
+    try { localStorage.setItem('guia-conmebol-quiz-nome', nome); } catch (x) {}
+    const url = linkDesafio(quiz.ok, nome), txt = (nome || 'Fiz') ;
+    const ttl = 'I got ' + quiz.ok + '/10 on the Libertadores and Sudamericana quiz. Can you beat it?';
+    try { if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({title: 'Conmebol Guide 2027 quiz', text: ttl, url}); return; } } catch (x) { if (x && x.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(ttl + ' ' + url); if (msg) msg.textContent = 'Challenge link copied. Paste it into WhatsApp or anywhere you like.'; }
+    catch (x) { if (msg) msg.textContent = url; }
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('#rec-tabs button, #qz-body button'); if (!b || !H) return;
     if (b.closest('#rec-tabs')) { tab = b.dataset.k; return renderRec(); }
-    if (b.id === 'qz-novo') { quiz = null; return renderQuiz(); }
+    if (b.id === 'qz-novo') { novoQuiz(); return renderQuiz(); }
+    if (b.id === 'qz-des') return desafiar();
     if (b.id === 'qz-prox') { quiz.i++; quiz.res = null; if (quiz.i >= quiz.qs.length) { try { localStorage.setItem(KEY, String(Math.max(+(localStorage.getItem(KEY) || 0), quiz.ok))); } catch (x) {} } return renderQuiz(); }
     if (b.dataset.k !== undefined && !quiz.res) { const k = +b.dataset.k; quiz.res = {k}; if (k === quiz.qs[quiz.i].a) quiz.ok++; renderQuiz(); const nx = document.getElementById('qz-prox'); if (nx) nx.focus(); }
   });
+  // desafio recebido por link: ?desafio=<semente>&de=<nome>&placar=<n>
+  let pend = null;
+  { const q = new URLSearchParams(location.search), raw = q.get('desafio'), s = raw && /^[0-9a-z]{1,7}$/.test(raw) ? parseInt(raw, 36) : 0, pl = parseInt(q.get('placar'), 10);
+    if (s > 0 && s < 2147483647) { pend = {seed: s, de: pl >= 0 && pl <= 10 ? {nome: nomeLimpo(q.get('de')) || 'A friend', placar: pl} : null}; setTimeout(() => { if (window.goSec) window.goSec('jg-quiz'); }, 0); } }
   function boot(){ if (H || !window.clubeHist) return; window.clubeHist.load().then(d => { H = d; renderRec(); renderQuiz(); }, () => {}); }
-  const vc = document.getElementById('v-clube');
-  if (vc) { new MutationObserver(() => { if (!vc.hidden) boot(); }).observe(vc, {attributes: true, attributeFilter: ['hidden']}); if (!vc.hidden) boot(); }
+  ['v-clube', 'v-jogos'].forEach(id => { const vw = document.getElementById(id);
+    if (vw) { new MutationObserver(() => { if (!vw.hidden) boot(); }).observe(vw, {attributes: true, attributeFilter: ['hidden']}); if (!vw.hidden) boot(); } });
   return {boot, get tab(){ return tab; }, get quiz(){ return quiz; }};
 })();
 </script>

@@ -74,5 +74,8 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [x] Confronto direto entre dois clubes (na Página do clube; histórico desde 1960; link #clube/A/vs/B)
 - [x] Imagem para post do sorteio simulado
 - [ ] Bolão de palpites (guardado no navegador)
+- [ ] Sugestões de melhoria: formulário pronto e escondido; falta criar o formulário (Formspree) e colar o endereço em `SUG_URL` no index.html (veja o README)
+- [x] Área Game e Quiz: aba nova; quiz com desafio aos amigos por link (semente no link, mesmas perguntas)
+- [ ] Jogo "7-0" na aba Game e Quiz: a cada jogada sorteia um clube-temporada com o elenco completo (ex.: América de Cali 1985, Internacional 1980, Cruzeiro 2001, São Caetano 2004), a pessoa escolhe um jogador, monta o time e disputa a Libertadores simulada; elencos de antigamente em lista curada (muitas equipes, não só lendas), os de hoje vêm do scout do Monte seu time
 - [ ] Viagens e altitude
 - [x] Recordes e quiz do histórico (seções Recordes e Quiz na Página do clube)
