@@ -702,7 +702,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sudamericana y ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Proyección hasta la final →</a><span class="pill">Creado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última actualización: <time id="last-upd" datetime="2026-12-19T11:20-03:00"><b>sábado, 19/12/2026, a las 11:20</b></time> <span class="upd-tz">(hora de Brasilia)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última actualización: <time id="last-upd" datetime="2026-12-19T11:36-03:00"><b>sábado, 19/12/2026, a las 11:36</b></time> <span class="upd-tz">(hora de Brasilia)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quién entra en cada bombo del sorteo, quién empieza en la Pre-Libertadores y qué puede cambiar todavía hasta el final de los torneos nacionales.</p></div><div class="kpis"><div class="kpi"><span>Campeón 2026</span><b>Palmeiras</b><small>Tetracampeón, 1×0 a Estudiantes</small></div><div class="kpi"><span>Cupos directos</span><b>28</b><small>+ 4 que llegan de la Pre-Libertadores</small></div><div class="kpi"><span>En la Pre-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 y 3</small></div><div class="kpi"><span>Sorteo</span><b>17/03</b><small>Fase de grupos, fecha prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · terminada</span><b>28/11 · Montevideo</b></div>
@@ -1148,6 +1148,18 @@ window.liveDraw=function(cfg){
     </table></div>
   </div>
 </section>
+<section id="rank-forca" data-toc="Fuerza × ranking">
+  <div class="sh"><div><span class="tag">Hoy × 10 años</span><h2>Fuerza actual junto al ranking</h2></div><p>El ranking de la Conmebol suma diez años de campañas. La fuerza mide el momento: el Elo de las copas de 2022 a 2026 más el plantel de ahora. Donde las dos posiciones se alejan, el ranking está atrasado o adelantado respecto al equipo.</p></div>
+  <div class="panel">
+    <div class="fz-dest" id="fz-dest"></div>
+    <div class="toolbar">
+      <label for="fz-c">País</label><select id="fz-c"></select>
+      <label for="fz-n">Mostrar</label><select id="fz-n"><option value="20" selected>20 primeiros</option><option value="50">50 primeros</option><option value="400">Todos</option></select>
+    </div>
+    <div class="tbl"><table id="fz-t"><thead><tr><th>#</th><th class="l">Club</th><th class="l">Fuerza</th><th>Ranking 2027</th><th>Diferencia</th></tr></thead><tbody></tbody></table></div>
+    <p class="cp-empty" id="fz-nt">La fuerza es la del modelo de la proyección (la misma de las pestañas Libertadores y Sudamericana), en escala de 0 a 100 entre los clubes listados. Los clubes sin dato propio (que reciben solo la fuerza estándar del país) quedan fuera. La posición en el ranking se cuenta solo entre los clubes que tienen fuerza calculada. Diferencia positiva: el equipo está mejor de lo que muestra el ranking. Negativa: el ranking todavía refleja un pasado mejor.</p>
+  </div>
+</section>
 <section id="rank-calculo" data-toc="Cómo se calcula">
   <div class="sh"><div><span class="tag">Regulamento</span><h2>Como a Conmebol calcula</h2></div><p>Tres partes: rendimiento continental de los últimos 10 años, coeficiente histórico desde 1960 y bonificación de campeón nacional.</p></div>
   <div class="rules"><div class="panel card">
@@ -1297,6 +1309,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Actualizaciones y fuentes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Actualizaciones y fuentes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><p class="small muted" lang="es">Este historial de cambios se mantiene en portugués.</p><ul lang="pt-BR">
+    <li><b>Atualização de 19/12/2026, 11h36 (força atual ao lado do ranking).</b> Na aba <b>Ranking Conmebol</b>, a nova seção <b>Força atual ao lado do ranking</b> compara a posição de cada clube no ranking de dez anos com a força do modelo da projeção (Elo das copas de 2022 a 2026 mais o elenco de agora). Mostra quem o ranking subestima e quem superestima, e dá para filtrar por país. Clubes sem dado próprio, que só recebem a força padrão do país, ficam de fora.</li>
     <li><b>Atualização de 19/12/2026, 11h20 (calculadora do ranking 2028 com vários clubes).</b> A <b>Calculadora do ranking 2028</b> agora trabalha com um <b>cenário</b>: você define o que cada clube faz em 2027 (copa, fase, vitórias, empates e título nacional), e a lista de clubes do cenário aparece abaixo dos controles. O botão <b>Preencher com o cenário mais provável</b> monta uma Libertadores e uma Sul-Americana inteiras (campeão, vice, semifinalistas e assim por diante) a partir das projeções, e a opção de seguir a projeção passou a somar também a <b>Sul-Americana</b>, que antes ficava zerada. As médias de pontos por fase vêm das edições de 2022 a 2026.</li>
     <li><b>Atualização de 19/12/2026, 10h45 (calculadora do ranking 2028).</b> Na aba <b>Ranking Conmebol</b>, a nova <b>Calculadora do ranking 2028</b> deixa você escolher um clube, a copa de 2027, até onde ele vai, as vitórias e os empates (e se ele é campeão nacional) e mostra os pontos e a posição no ranking de 2028, com o clube logo acima e logo abaixo. Dá para marcar que os outros clubes seguem a projeção da Libertadores 2027. É uma estimativa: as campanhas de 2017 a 2026 foram recalculadas com a tabela da Conmebol (130 clubes batem exatamente com o ranking do Guia) e a parte do coeficiente histórico é uma suposição, explicada na página.</li>
     <li><b>Atualização de 19/12/2026, 01h17 (recordes e quiz).</b> A <b>Página do clube</b> ganhou duas seções feitas com o histórico desde 1960: <b>Recordes</b> (maiores goleadas, jogos com mais gols, mais títulos, mais jogos, melhor aproveitamento, mais gols em uma edição e maiores artilheiros, com filtro Libertadores / Sul-Americana / As duas) e um <b>Quiz</b> de 10 perguntas sorteadas sobre campeões, títulos e anos, com o seu recorde guardado no navegador.</li>
@@ -5057,6 +5070,52 @@ window.painelBra = (() => {
   fix(document.body);
   new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) { if (nd.nodeType === 1) fix(nd); else if (nd.nodeType === 3 && nd.parentElement) fix(nd.parentElement); } })
     .observe(document.body, {childList: true, subtree: true});
+})();
+</script>
+<style id="f6-forca">
+.fz-dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 18px;margin-bottom:12px}
+.fz-dest h3{margin:0 0 4px;font-size:.95rem}
+.fz-dest ol{margin:0;padding-left:20px;font-size:.88rem}
+.fz-dest li{margin:2px 0}
+.fz-dest .up{color:#17803f}.fz-dest .dn{color:#b3261e}
+#fz-t .up{color:#17803f}#fz-t .dn{color:#b3261e}
+.fz-bar{display:inline-block;height:8px;border-radius:4px;background:var(--side,#d4a62a);vertical-align:middle;margin-right:8px}
+:root[data-theme="dark"] .fz-dest .up,:root[data-theme="dark"] #fz-t .up{color:#5fd08a}:root[data-theme="dark"] .fz-dest .dn,:root[data-theme="dark"] #fz-t .dn{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fz-dest .up,:root:not([data-theme="light"]) #fz-t .up{color:#5fd08a}:root:not([data-theme="light"]) .fz-dest .dn,:root:not([data-theme="light"]) #fz-t .dn{color:#ff8a80}}
+</style>
+<script>
+window.forcaRank = (() => {
+  const el = id => document.getElementById(id);
+  if (typeof DATA === 'undefined' || !el('fz-t') || !window.projLib || !window.projLib.api || !window.projLib.api.PJ) return null;
+  const PJ = window.projLib.api.PJ, T = PJ.t || {};
+  const byName = new Map(); DATA.ranking.forEach(r => { const o = byName.get(r.n); if (!o || r.b > o.b) byName.set(r.n, r); });
+  const L = [];
+  Object.entries(T).forEach(([k, v]) => {
+    let r = byName.get(k);
+    if (k === 'Libertad (EQU)') r = DATA.ranking.find(x => x.n === 'Libertad' && x.c === 'EQU');
+    if (!r || L.some(x => x.r === r)) return;
+    if (PJ.pad && PJ.pad[r.c] !== undefined && Math.abs(v[0] - PJ.pad[r.c]) < 1e-4) return;     // força padrão do país: clube sem dado próprio
+    L.push({r, s: v[0]});
+  });
+  const max = Math.max(...L.map(x => x.s)), min = Math.min(...L.map(x => x.s));
+  L.forEach(x => { x.i = (x.s - min) / (max - min) * 100; });
+  L.sort((a, b) => b.s - a.s); L.forEach((x, i) => { x.f = i + 1; });
+  [...L].sort((a, b) => b.r.b - a.r.b).forEach((x, i) => { x.p = i + 1; x.d = x.p - x.f; });
+  const seta = d => d > 0 ? `<span class="up">▲ ${d}</span>` : d < 0 ? `<span class="dn">▼ ${-d}</span>` : '=';
+  const nome = x => `<a class="cl-link" href="#clube/${encodeURIComponent(x.r.n)}"><b>${esc(x.r.n)}</b></a>`;
+  const fc = el('fz-c'), fn = el('fz-n'), src = el('fc');
+  if (src) [...src.options].forEach(o => fc.add(new Option(o.textContent, o.value))); else fc.add(new Option('Todos', ''));
+  function render(){
+    const c = fc.value, N = +fn.value;
+    const lista = L.filter(x => !c || x.r.c === c);
+    el('fz-t').tBodies[0].innerHTML = lista.slice(0, N).map(x => `<tr><td class="pos">${x.f}</td><td class="l"><div class="clubcell">${crest(x.r.n, x.r.c)}<div>${nome(x)}</div></div></td><td class="l"><span class="fz-bar" style="width:${Math.max(2, Math.round(x.i * 0.9))}px"></span>${Math.round(x.i)}</td><td>${x.p}º</td><td>${seta(x.d)}</td></tr>`).join('');
+  }
+  const top = L.filter(x => x.f <= 40 || x.p <= 40);
+  const sobe = [...top].sort((a, b) => b.d - a.d).slice(0, 5), desce = [...top].sort((a, b) => a.d - b.d).slice(0, 5);
+  const li = x => `<li>${nome(x)} <small>fuerza #${x.f}, ranking #${x.p}</small> ${seta(x.d)}</li>`;
+  el('fz-dest').innerHTML = `<div><h3>El ranking subestima</h3><ol>${sobe.map(li).join('')}</ol></div><div><h3>El ranking sobreestima</h3><ol>${desce.map(li).join('')}</ol></div>`;
+  fc.addEventListener('change', render); fn.addEventListener('change', render); render();
+  return {L, render};
 })();
 </script>
 <style id="f6-r28">
