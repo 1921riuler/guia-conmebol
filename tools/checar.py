@@ -97,23 +97,27 @@ setTimeout(() => {
     { const nav = document.querySelector('.comp[data-go="jogos"]'), vw = document.getElementById('v-jogos'), r = window.recordes, qz = r && r.quiz;
       ok('jogos_view', !!nav && !!vw && !!vw.querySelector('#jg-quiz') && !document.querySelector('#v-clube #jg-quiz') && !!qz && qz.seed > 0 && qz.seed < 2147483647 && qz.qs.length === 10, 'aba Game e Quiz, semente ' + (qz ? qz.seed : '–')); }
     { const J = window.jogoCopa; let det = '', bom = !!J;
-      if (J) { const body = document.getElementById('gm-body');
-        for (const copa of [0, 1]) {
-          document.querySelector('#gm-body [data-copa="' + copa + '"]').click();
-          document.getElementById('gm-ini').click();
-          let guarda = 0;
-          while (J.S.fase === 'draft' && guarda++ < 40) {
-            const b = body.querySelector('.gm-pl:not([disabled])');
-            if (!b) { J.S.pulos > 0 ? document.getElementById('gm-pular').click() : (bom = false, det = 'sem jogador disponível'); if (!b && J.S.pulos <= 0) break; continue; }
-            b.click(); }
-          if (J.S.fase !== 'pronto') { bom = false; det += ' draft não fechou (' + J.S.picks.length + ')'; break; }
-          const pos = {}; J.S.picks.forEach(x => { pos[x.p] = (pos[x.p] || 0) + 1; });
-          if (pos.GOL !== 1 || pos.ZAG !== 2 || pos.LAT !== 2 || pos.MEI !== 3 || pos.ATA !== 3) { bom = false; det += ' formação ' + JSON.stringify(pos); }
-          document.getElementById('gm-jogar').click();
-          const R = J.S.res; if (!R || J.S.fase !== 'fim' || !R.meus.length || R.k < 1 || R.k > 6 || R.tab.length !== 4 || !body.querySelector('.gm-res')) { bom = false; det += ' simulação'; }
-          document.getElementById('gm-reiniciar').click(); }
-        const ks = []; for (let i = 0; i < 300; i++) { J.comecar(); const f = J.forca(); ks.push(J.disputar().k); }
-        det += ' campanhas: ' + [1,2,3,4,5,6].map(k => ks.filter(x => x === k).length).join('/'); }
+      if (J) { const body = document.getElementById('gm-body'), clk = id => { const e = document.getElementById(id); if (e && !e.disabled) { e.click(); return true; } return false; };
+        const fim = {};
+        for (const copa of [0, 1, 0, 1]) {
+          document.querySelector('#gm-body [data-copa="' + copa + '"]').click(); clk('gm-ini');
+          let g = 0, mal = 0;
+          while (J.S.fase === 'draft' && g++ < 80) {
+            const bs = [...body.querySelectorAll('.gm-pl:not([disabled])')];
+            if (!bs.length) { if (!clk('gm-pular')) { bom = false; det += ' travou no sorteio'; break; } continue; }
+            const t = J.S.atual; if (!t.copas.includes(copa)) mal++;
+            bs.sort((x, y) => +y.firstChild.textContent - +x.firstChild.textContent)[0].click(); }
+          if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
+          if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
+          clk('gm-copa'); let rod = 0;
+          while ((J.S.fase === 'pre' || J.S.fase === 'pos') && rod++ < 40) {
+            if (J.S.fase === 'pos') { clk('gm-prox'); continue; }
+            if (!clk('gm-jogar')) { clk('gm-auto'); if (!clk('gm-jogar')) { bom = false; det += ' sem como escalar'; break; } } }
+          if (J.S.fase !== 'fim' || !body.querySelector('.gm-res2')) { bom = false; det += ' copa não terminou (' + J.S.fase + ',' + rod + ')'; break; }
+          (fim[copa] = fim[copa] || []).push(J.S.T.k); clk('gm-rejogar'); }
+        // sorteio só traz clubes que jogaram a copa escolhida naquele ano
+        for (const c of [0, 1]) { const n = J.pool.filter(e => e.copas.includes(c)).length; if (n < 8) { bom = false; det += ' poucos elencos na copa ' + c; } }
+        det += ' campanhas ' + JSON.stringify(fim); }
       ok('jogo_copa', bom, det); }
     ok('imagem_sorteio', typeof window.imagemGrupos === 'object' && !!document.getElementById('sg-img') && !!document.getElementById('ss-img'), 'botões e módulo'); }
   ok('busca_clube', document.querySelectorAll('#busca-lista option').length > 200 && !!document.getElementById('busca-clube'), document.querySelectorAll('#busca-lista option').length + ' clubes');

@@ -76,6 +76,6 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [ ] Bolão de palpites (guardado no navegador)
 - [ ] Sugestões de melhoria: formulário pronto e escondido; falta criar o formulário (Formspree) e colar o endereço em `SUG_URL` no index.html (veja o README)
 - [x] Área Game e Quiz: aba nova; quiz com desafio aos amigos por link (semente no link, mesmas perguntas)
-- [x] Jogo "Monte seu time" na aba Game e Quiz (Libertadores ou Sul-Americana): elencos de 30 clubes-temporada de 1963 a 2024 + 105 elencos de hoje; 4-3-3, 3 pulos, copa simulada. Dados em `tools/jogo/elencos.py` (`--gravar` atualiza o index.html); revisão em `dados/ELENCOS_REVISAO.md`. **Falta:** revisar os elencos (4 de confiança B), ampliar a lista (Cruzeiro 2001, e outros), e o link de desafio do jogo.
+- [x] Jogo "Monte seu time" (Libertadores ou Sul-Americana): sorteio só de clubes que jogaram a copa no ano; 233 elencos históricos (ogol.com.br, 1963-2026) + 73 de hoje; 11 titulares + 5 reservas, capitão, entrosamento, tática, cansaço, lesão, expulsão; copa jogo a jogo; adversários de todas as épocas ou de hoje; conquistas e recorde local. Código em `tools/jogo/` (`jogo.js`, `jogo.css`, `aplicar.py`; dados: `slugs.py`, `montar_ogol.py`, `elencos.py --gravar`). **Falta:** link de desafio do jogo; conferir notas estimadas (zagueiro/lateral nem sempre separados); mais clubes fora do ogol (34 sem endereço).
 - [ ] Viagens e altitude
 - [x] Recordes e quiz do histórico (seções Recordes e Quiz na Página do clube)

@@ -133,9 +133,41 @@ def xi_medio(lista):
         tot += l[:k]
     return sum(tot) / 11
 
+def _norm(s):
+    import unicodedata, re
+    return re.sub(r'[^a-z ]', '', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()).strip()
+
+def participacao():
+    """{(copa, ano): {clube}} a partir do historico.json (quem disputou alguma partida)."""
+    h = json.load(open(RAIZ / 'historico.json', encoding='utf8')); cl = h['cl']; S = {}
+    for c, y, ph, a, b, *_ in h['m']:
+        S.setdefault((c, y), set()).update((cl[a][0], cl[b][0]))
+    return S
+
+def historicos():
+    """Elencos do ogol (se houver) + os escritos à mão; notas dos craques escritas à mão valem sobre as estimadas."""
+    out, tem = [], {}
+    f = RAIZ / 'dados' / 'elencos_ogol.json'
+    og = json.load(open(f, encoding='utf8'))['elencos'] if f.exists() else []
+    man = {(e['clube'], e['ano']): e for e in E}
+    for e in og:
+        m = man.get((e['clube'], e['ano']))
+        if m:
+            nm = {_norm(j['n']).split()[-1]: j for j in m['jogadores']}
+            for j in e['jogadores']:
+                k = _norm(j['n']).split()[-1] if _norm(j['n']) else ''
+                if k in nm: j['nota'] = max(j['nota'], nm[k]['nota']) if nm[k]['nota'] >= 85 else nm[k]['nota']
+            e['conf'] = 'O+M'
+        out.append(e); tem[(e['clube'], e['ano'])] = 1
+    out += [e for e in E if (e['clube'], e['ano']) not in tem]
+    S = participacao()
+    for e in out:
+        e['copas'] = [c for c in (0, 1) if e['clube'] in S.get((c, e['ano']), ())]
+    return [e for e in out if e['copas']]
+
 def montar():
     import numpy as np
-    PL, PJ, DATA = dados_do_guia()
+    PL, PJ, DATA = dados_do_guia(); S = participacao()
     hoje, X, Y = [], [], []
     for clube, pl in PL.items():
         lista = [(p[0], POS[p[1]], int(round(nota_hoje(p[2])))) for p in pl
@@ -143,9 +175,10 @@ def montar():
         v = xi_medio(lista)
         if v is None: continue
         lista.sort(key=lambda x: -x[2])
-        hoje.append({'clube': clube, 'jogadores': [list(x) for x in lista[:16]]})
+        copas = [c for c in (0, 1) if clube in S.get((c, 2026), ())]
         s = PJ['t'].get(clube)
         if s: X.append(v); Y.append(s[0])
+        if copas: hoje.append({'clube': clube, 'copas': copas, 'jogadores': [list(x) for x in lista[:20]]})
     b, a = np.polyfit(np.array(X), np.array(Y), 1)
     rk = {}
     for r in DATA['ranking']:
@@ -153,24 +186,25 @@ def montar():
     opp = sorted([(rk[n], v) for n, v in PJ['t'].items() if n in rk], key=lambda x: -x[0]['b'])[:64]
     opp = [[r['n'], r['c'], v[0], v[1]] for r, v in opp]
     pj = {k: PJ[k] for k in ('mu', 'casa', 'alt', 'sig')}
-    return {'hist': E, 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj}
+    alt = {n: v[1] for n, v in PJ['t'].items() if v[1] >= 1500}
+    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj}
 
 def main():
     import sys, re
     (RAIZ / 'dados').mkdir(exist_ok=True)
     B = montar()
-    (RAIZ / 'dados' / 'elencos_historicos.json').write_text(json.dumps({'v': 1, 'elencos': E}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+    (RAIZ / 'dados' / 'elencos_historicos.json').write_text(json.dumps({'v': 1, 'elencos': B['hist']}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     L = ['# Elencos históricos do jogo: para revisar', '',
          'Lista escrita de memória. Confiança: **A** = nomes seguros; **M** = nomes certos mas pode faltar ou sobrar alguém; **B** = incerto, conferir com cuidado.',
          'Nota de 55 a 99 (opinião minha, no auge do jogador naquela temporada). Posições: GOL, ZAG, LAT, MEI, ATA.', '']
-    for e in E:
+    for e in B['hist']:
         L += [f"## {e['clube']} {e['ano']} ({e['pais']}) · {e['campanha']} · confiança {e['conf']}", '',
               '| Jogador | Pos. | Nota |', '|---|---|---|'] + [f"| {j['n']} | {j['p']} | {j['nota']} |" for j in e['jogadores']] + ['']
     (RAIZ / 'dados' / 'ELENCOS_REVISAO.md').write_text('\n'.join(L), encoding='utf8')
     from collections import Counter
-    print(len(E), 'elencos históricos;', sum(len(e['jogadores']) for e in E), 'jogadores;', dict(Counter(e['conf'] for e in E)))
+    print(len(B['hist']), 'elencos históricos;', sum(len(e['jogadores']) for e in B['hist']), 'jogadores;', dict(Counter(e['conf'] for e in B['hist'])), '; Lib', sum(1 for e in B['hist'] if 0 in e['copas']), '; Sul', sum(1 for e in B['hist'] if 1 in e['copas']))
     print(len(B['hoje']), 'elencos de hoje; ab =', B['ab'], '; adversários:', len(B['opp']))
-    for e in E:
+    for e in B['hist']:
         c = Counter(j['p'] for j in e['jogadores'])
         faltam = [p for p in VAGAS if not c[p]]
         if faltam: print('  sem', faltam, 'em', e['id'])
