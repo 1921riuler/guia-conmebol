@@ -79,6 +79,8 @@ setTimeout(() => {
     const cols = document.querySelectorAll('#' + i + '-out .gc-l'), morte = cols[1] ? [...cols[1].querySelectorAll('li b')].map(e => e.textContent) : [];
     ok('chance_grupo_' + i.slice(3), cols.length === 2 && morte.length >= 4 && morte.filter(v => v === '100%').length === 0 && new Set(morte).size > 1, morte.join(' '));
   });
+  { const hb = document.getElementById('h2h-body'), a = document.getElementById('h2h-a'), b = document.getElementById('h2h-b');
+    ok('confronto_direto', !!hb && !!a && !!b && a.value === 'Cruzeiro' && b.value && b.value !== a.value && hb.querySelectorAll('.h2-sc').length === 1 && hb.querySelectorAll('.h2-t tbody tr').length === 7 && hb.querySelectorAll('.ch-r').length > 0, a && b ? a.value + ' × ' + b.value : 'sem seção'); }
   ok('busca_clube', document.querySelectorAll('#busca-lista option').length > 200 && !!document.getElementById('busca-clube'), document.querySelectorAll('#busca-lista option').length + ' clubes');
   ok('etiqueta_pais', document.querySelectorAll('.sfx').length > 0 && !!document.querySelector('.sfx .pp'), document.querySelectorAll('.sfx').length + ' etiquetas');
   try { window.avisar('teste'); ok('aviso', !!document.getElementById('aviso') && document.getElementById('aviso').classList.contains('on')); } catch (e) { ok('aviso', false, e); }

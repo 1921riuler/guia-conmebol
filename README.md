@@ -24,6 +24,7 @@ Site: https://1921riuler.github.io/guia-conmebol/ (em espanhol: `/es/`; em ingl�
 
 ## Parâmetros de link
 - `?clube=Nome#libertadores`: abre o "Meu clube" já com o clube escolhido.
+- `#clube/Nome/vs/Outro`: abre a Página do clube com a seção "Confronto direto" já com os dois clubes (o endereço é atualizado quando você troca o segundo clube).
 - `?sorteio=…#libertadores/sorteios` e `?sorteio-sul=…#sul-americana/sorteios`: reabrem um sorteio de grupos. São 32 dígitos (o grupo de cada clube, pote a pote, em ordem alfabética) e uma marca dos potes. Se os potes mudaram, o site faz um sorteio novo e avisa. O botão "Copiar link deste sorteio" gera o link.
 
 ## Como atualizar
