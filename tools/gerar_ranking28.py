@@ -45,6 +45,7 @@ def pts(cup, y, ci, s):
 
 per = collections.defaultdict(lambda: collections.defaultdict(float))   # (nome,país) -> ano -> pontos
 stop = collections.defaultdict(list)                                     # fase em que parou (Libertadores 2022-2026)
+stopS = collections.defaultdict(list)                                    # idem, Sul-Americana
 for (ci, cup, y), s in st.items():
     v, _ = pts(cup, y, ci, s)
     per[tuple(cl[ci])][y] += v
@@ -52,9 +53,16 @@ for (ci, cup, y), s in st.items():
         P = s['ph']; champ = ch.get('lib' + str(y)) == ci
         k = 6 if champ else 5 if 'final' in P else 4 if 'semi' in P else 3 if 'quartas' in P else 2 if 'oitavas' in P else 1 if 'grupos' in P else 0
         stop[k].append((v, s.get('V', 0), s.get('E', 0)))
+    if cup == 1 and y >= 2022:
+        P = s['ph']; champ = ch.get('sul' + str(y)) == ci
+        k = 6 if champ else 5 if 'final' in P else 4 if 'semi' in P else 3 if 'quartas' in P else 2 if 'oitavas' in P else 1 if [x for x in P if x != 'pre'] else 0
+        stopS[k].append((v, s.get('V', 0), s.get('E', 0)))
 avg = [round(sum(x[0] for x in stop[k]) / len(stop[k]), 1) for k in range(7)]
 avgV = [round(sum(x[1] for x in stop[k]) / len(stop[k]), 1) for k in range(7)]
 avgE = [round(sum(x[2] for x in stop[k]) / len(stop[k]), 1) for k in range(7)]
+avgS = [round(sum(x[0] for x in stopS[k]) / len(stopS[k]), 1) for k in range(7)]
+avgVS = [round(sum(x[1] for x in stopS[k]) / len(stopS[k]), 1) for k in range(7)]
+avgES = [round(sum(x[2] for x in stopS[k]) / len(stopS[k]), 1) for k in range(7)]
 
 out, exatos, difs = {}, 0, []
 for r in D['ranking']:
@@ -69,8 +77,9 @@ for r in D['ranking']:
 print(f'clubes com pontos: {len(out)} de {len(D["ranking"])}; janela exata: {exatos}; erro médio: {sum(difs)/len(difs):.1f}; > 100: {sum(d > 100 for d in difs)}')
 print('média de pontos por fase (pré, grupos, oitavas, quartas, semi, vice, campeão):', avg)
 print('V médio:', avgV, 'E médio:', avgE)
+print('Sul-Americana (pontos, V, E):', avgS, avgVS, avgES)
 if '--gravar' in sys.argv:
-    blob = '/*R28*/const R28 = ' + json.dumps({'y': out, 'avg': avg, 'v': avgV, 'e': avgE}, separators=(',', ':')) + ';/*R28fim*/'
+    blob = '/*R28*/const R28 = ' + json.dumps({'y': out, 'avg': avg, 'v': avgV, 'e': avgE, 'avgS': avgS, 'vs': avgVS, 'es': avgES}, separators=(',', ':')) + ';/*R28fim*/'
     pat = re.compile(r'/\*R28\*/.*?/\*R28fim\*/', re.S)
     if not pat.search(src):
         sys.exit('marcador /*R28*/ não encontrado em index.html')

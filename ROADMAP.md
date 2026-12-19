@@ -63,7 +63,7 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 
 ## Fase 6 — Novidades
 - [ ] Força atual (Elo) ao lado do ranking oficial
-- [x] Calculadora do ranking 2028 (aba Ranking; estimativa, tools/gerar_ranking28.py refaz os dados)
+- [x] Calculadora do ranking 2028 (aba Ranking; cenário com vários clubes e cenário mais provável das duas copas; estimativa, tools/gerar_ranking28.py refaz os dados)
 - [ ] Projeção × realidade a cada fase
 - [x] Chance de dois clubes caírem no mesmo grupo; "grupo da morte" (quadro "Quem cai com quem" nas abas de sorteio; 3 mil sorteios; grupo da morte = maior soma de pontos do ranking)
 - [ ] Tabela dos grupos ao vivo durante a competição
