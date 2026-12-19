@@ -691,5 +691,18 @@
   "6 clubes": "6 clubs",
   "Libertadores simuladas": "simulated Libertadores",
   "Ranking Conmebol": "Conmebol ranking",
-  "Potes do sorteio da Libertadores e da Sul-Americana 2027, pré-Libertadores, chances por clube e simulador com os jogos que faltam. Atualizado a cada rodada.": "Draw pots for the 2027 Libertadores and Sudamericana, the qualifiers, chances by club and a simulator with the matches left. Updated every round."
+  "Potes do sorteio da Libertadores e da Sul-Americana 2027, pré-Libertadores, chances por clube e simulador com os jogos que faltam. Atualizado a cada rodada.": "Draw pots for the 2027 Libertadores and Sudamericana, the qualifiers, chances by club and a simulator with the matches left. Updated every round.",
+  "Buscar clube…": "Search club…",
+  "Buscar clube: abre a página dele, com as duas copas": "Search a club: opens its page, with both cups",
+  "Nenhum clube encontrado com “": "No club found for “",
+  "Copiar link deste sorteio": "Copy link to this draw",
+  "Link copiado!": "Link copied!",
+  "Copie o link deste sorteio:": "Copy this draw’s link:",
+  "Os confrontos da pré-Libertadores mudaram com o cenário novo. Placares descartados: ": "The Libertadores qualifier ties changed with the new scenario. Scores discarded: ",
+  "Os confrontos da Fase 1 da Sul-Americana mudaram com o cenário novo. Placares descartados: ": "The Sudamericana Stage 1 ties changed with the new scenario. Scores discarded: ",
+  "; mantidos: ": "; kept: ",
+  "Este é o sorteio do link que você abriu. Use “Sortear de uma vez” para fazer outro.": "This is the draw from the link you opened. Use “Draw all at once” to make another.",
+  "O sorteio do link foi feito com outros potes (o cenário mudou desde então). Mostrando um sorteio novo.": "The draw in the link was made with different pots (the scenario has changed since). Showing a new draw.",
+  "Toque na linha (fora do nome) para ver as outras colunas; o nome abre a página do clube.": "Tap the row (outside the name) to see the other columns; the name opens the club page.",
+  "Nenhum clube encontrado com esse filtro.": "No club matches this filter."
 }

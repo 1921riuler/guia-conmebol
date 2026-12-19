@@ -22,6 +22,10 @@ Site: https://1921riuler.github.io/guia-conmebol/ (em espanhol: `/es/`; em ingl�
 | `tools/artefato/` | Trechos que só existem no artefato (cabeçalho e aviso de endereço novo). |
 | `ROADMAP.md` | Plano de melhorias e novidades. |
 
+## Parâmetros de link
+- `?clube=Nome#libertadores`: abre o "Meu clube" já com o clube escolhido.
+- `?sorteio=…#libertadores/sorteios` e `?sorteio-sul=…#sul-americana/sorteios`: reabrem um sorteio de grupos. São 32 dígitos (o grupo de cada clube, pote a pote, em ordem alfabética) e uma marca dos potes. Se os potes mudaram, o site faz um sorteio novo e avisa. O botão "Copiar link deste sorteio" gera o link.
+
 ## Como atualizar
 
 1. Edite `index.html` (e, se for o caso, `historico.json` ou `escudos/`).

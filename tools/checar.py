@@ -65,6 +65,18 @@ setTimeout(() => {
   try { regra(window.sorteioSul, 'grupos_sula', false); } catch (e) { ok('grupos_sula', false, e); }
   const hist = (document.getElementById('cp-hist') || {}).textContent || '';
   ok('historico_clube', hist.replace(/\s+/g, ' ').length > 200, hist.replace(/\s+/g, ' ').length + ' caracteres');
+  // link do sorteio: o código gerado tem de reabrir os mesmos grupos, e um código de outros potes é recusado
+  const linkVolta = (mod, nome) => {
+    try {
+      const G = mod.groups(), L = window.linkSorteio, P = [0, 1, 2, 3].map(q => G.map(g => g[q])), cod = L.cod(G, P, 'x'), G2 = L.ler(cod, P, 'x');
+      const igual = G2 && G.every((g, i) => g.every((t, q) => G2[i][q] && G2[i][q].n === t.n));
+      ok(nome, igual && L.ler(cod, P, 'y') === null, cod);
+    } catch (e) { ok(nome, false, e); }
+  };
+  linkVolta(window.sorteioGrupos, 'link_sorteio_libertadores'); linkVolta(window.sorteioSul, 'link_sorteio_sula');
+  ok('busca_clube', document.querySelectorAll('#busca-lista option').length > 200 && !!document.getElementById('busca-clube'), document.querySelectorAll('#busca-lista option').length + ' clubes');
+  ok('etiqueta_pais', document.querySelectorAll('.sfx').length > 0 && !!document.querySelector('.sfx .pp'), document.querySelectorAll('.sfx').length + ' etiquetas');
+  try { window.avisar('teste'); ok('aviso', !!document.getElementById('aviso') && document.getElementById('aviso').classList.contains('on')); } catch (e) { ok('aviso', false, e); }
   ok('sem_erros_js', window.__errs.length === 0, window.__errs.join(' | '));
   document.title = 'RESULTADO ' + JSON.stringify(R);
 }, 14000);

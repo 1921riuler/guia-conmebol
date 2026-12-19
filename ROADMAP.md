@@ -37,13 +37,14 @@ Medição (Chrome com CPU 4× mais lenta, simulando celular): JavaScript na carg
 - [ ] Capa de compartilhamento (`capa.png`) por idioma
 
 ## Fase 4 — Usabilidade
-- [ ] Nomes de exibição sem sufixos internos ("Nacional (URU)" → "Nacional", com o país à parte)
-- [ ] Avisar quando placares salvos forem descartados por mudança de confrontos
-- [ ] Link compartilhável do sorteio simulado
-- [ ] Busca única de clube ("onde ele está" nas duas copas)
-- [ ] Celular: globo e confrontos mais compactos; ranking sem rolagem lateral
-- [ ] Acessibilidade e contraste dos rótulos de pote no modo escuro
-- [ ] Revisar os quadros novos no modo escuro
+- [x] Nomes de exibição sem sufixos internos ("Nacional (URU)" → "Nacional", com o país à parte)
+- [x] Avisar quando placares salvos forem descartados por mudança de confrontos
+- [x] Link compartilhável do sorteio simulado
+- [x] Busca única de clube ("onde ele está" nas duas copas)
+- [x] Celular: ranking sem rolagem lateral, grupos em 2 colunas, topo compacto
+- [ ] Celular: globo do sorteio ao vivo e confrontos da pré mais compactos; 320px ainda passa até 23px da largura
+- [x] Acessibilidade e contraste dos rótulos de pote no modo escuro
+- [x] Revisar os quadros novos no modo escuro
 
 ## Fase 5 — Calendário de dados
 - [ ] Regulamento oficial do sorteio dos grupos 2027 (Libertadores e Sula), quando sair
