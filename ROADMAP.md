@@ -47,9 +47,15 @@ Medição (Chrome com CPU 4× mais lenta, simulando celular): JavaScript na carg
 - [x] Revisar os quadros novos no modo escuro
 
 ## Fase 5 — Calendário de dados
+Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a fonte primária, conmebol.com, não foi lida):
+- Sorteio dos grupos da Libertadores e da Sula: 17/03/2027 (a Libertadores já diz isso no Guia; a aba da Sula diz só "março").
+- Fase 1 da Sula: 2 a 11/03. Pré-Libertadores: 3/02 a 10/03. Grupos: de 6/04 a 26 ou 27/05 (as fontes divergem em um dia).
+- Final da Sula: 20/11/2027.
+- NÃO publicados até agora: regulamento do sorteio dos grupos, estádios e horários dos jogos da pré e da Fase 1 da Sula.
+
 - [ ] Regulamento oficial do sorteio dos grupos 2027 (Libertadores e Sula), quando sair
-- [ ] Data oficial do sorteio da Sula
-- [ ] Datas, horários e estádios da pré-Libertadores e da Fase 1 da Sula
+- [ ] Data oficial do sorteio da Sula: provável 17/03; confirmar em conmebol.com antes de escrever "17/03" na aba da Sula
+- [ ] Datas, horários e estádios da pré-Libertadores e da Fase 1 da Sula (datas já estão no Guia; faltam horários e estádios)
 - [ ] Placares reais da pré (fevereiro) e da Fase 1 da Sula (março)
 - [ ] Força das projeções refeita depois da janela de janeiro/fevereiro
 - [ ] Conferir o mando da Fase 1 da Sula com o documento oficial
@@ -59,7 +65,7 @@ Medição (Chrome com CPU 4× mais lenta, simulando celular): JavaScript na carg
 - [ ] Força atual (Elo) ao lado do ranking oficial
 - [ ] Calculadora do ranking 2028
 - [ ] Projeção × realidade a cada fase
-- [ ] Chance de dois clubes caírem no mesmo grupo; "grupo da morte"
+- [x] Chance de dois clubes caírem no mesmo grupo; "grupo da morte" (quadro "Quem cai com quem" nas abas de sorteio; 3 mil sorteios; grupo da morte = maior soma de pontos do ranking)
 - [ ] Tabela dos grupos ao vivo durante a competição
 - [ ] Calendário dos brasileiros
 - [ ] Artilharia de 2027

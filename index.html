@@ -686,7 +686,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 <div class="app">
 <aside class="sidebar" id="side">
   <nav class="lang-sw" aria-label="Idioma"><a href="https://1921riuler.github.io/guia-conmebol/" hreflang="pt-BR" lang="pt-BR" data-l="pt" aria-current="page">PT</a><a href="https://1921riuler.github.io/guia-conmebol/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="https://1921riuler.github.io/guia-conmebol/en/" hreflang="en" lang="en" data-l="en">EN</a></nav>
-  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Projeção não oficial · 18/12/2026</small></div></div>
+  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Projeção não oficial · 19/12/2026</small></div></div>
   <form class="busca" role="search"><input id="busca-clube" type="search" list="busca-lista" placeholder="Buscar clube…" aria-label="Buscar clube: abre a página dele, com as duas copas" autocomplete="off" enterkeyhint="go"><datalist id="busca-lista"></datalist></form>
   <nav class="comps" aria-label="Competições">
     <button type="button" class="comp" data-go="lib" style="--c:#d4a62a"><span class="dot ic ic-lib"></span><b>Libertadores</b><small>Potes, sorteios e projeção</small></button>
@@ -702,7 +702,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-18T23:37-03:00"><b>sexta-feira, 18/12/2026, às 23h37</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-19T00:23-03:00"><b>sábado, 19/12/2026, às 00h23</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -962,6 +962,12 @@ window.liveDraw=function(cfg){
       <div class="sgl-ctl"><button type="button" class="btn pri" id="sgl-next">Sortear bolinha</button><button type="button" class="btn" id="sgl-auto">Automático</button><button type="button" class="btn" id="sgl-skip">Ver resultado</button></div>
     </div>
     <div class="sg-grid" id="sg-grid"></div>
+    <div class="gc" id="gc-lib">
+      <h3>Quem cai com quem</h3>
+      <p class="gc-n">Roda 3 mil sorteios simulados com os potes de agora e conta quantas vezes dois clubes caem no mesmo grupo. Clubes do mesmo pote nunca se encontram.</p>
+      <div class="gc-ctl"><label>Clube A <select id="gc-lib-a"></select></label><label>Clube B <select id="gc-lib-b"></select></label><button type="button" class="btn pri" id="gc-lib-go">Calcular chances</button></div>
+      <div id="gc-lib-out" aria-live="polite"></div>
+    </div>
     <p class="mc-note">Simulação não oficial. O regulamento do sorteio de 2027 ainda não foi publicado; a página usa as regras dos últimos sorteios.</p>
   </div>
 </section>
@@ -1071,6 +1077,12 @@ window.liveDraw=function(cfg){
       <div class="sgl-ctl"><button type="button" class="btn pri" id="ssl-next">Sortear bolinha</button><button type="button" class="btn" id="ssl-auto">Automático</button><button type="button" class="btn" id="ssl-skip">Ver resultado</button></div>
     </div>
     <div class="sg-grid" id="ss-grid"></div>
+    <div class="gc" id="gc-sul">
+      <h3>Quem cai com quem</h3>
+      <p class="gc-n">Roda 3 mil sorteios simulados com os potes de agora e conta quantas vezes dois clubes caem no mesmo grupo. Clubes do mesmo pote nunca se encontram.</p>
+      <div class="gc-ctl"><label>Clube A <select id="gc-sul-a"></select></label><label>Clube B <select id="gc-sul-b"></select></label><button type="button" class="btn pri" id="gc-sul-go">Calcular chances</button></div>
+      <div id="gc-sul-out" aria-live="polite"></div>
+    </div>
     <p class="mc-note">Simulação não oficial, com as regras dos últimos sorteios da Sul-Americana.</p>
   </div>
 </section>
@@ -1248,6 +1260,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 19/12/2026, 00h23 (quem cai com quem).</b> Nas abas de sorteio das duas copas, o novo quadro <b>Quem cai com quem</b> roda 3 mil sorteios simulados com os potes de agora. Escolha dois clubes e veja a chance de caírem no mesmo grupo, com quem o seu clube mais cai e quem tem mais chance de cair no <b>grupo da morte</b> (o grupo que soma mais pontos no ranking Conmebol). Clubes do mesmo pote nunca se encontram, e na Libertadores o campeão sempre abre o Grupo A. É uma simulação não oficial, com as regras dos últimos sorteios. Nenhum número mudou.</li>
     <li><b>Atualização de 18/12/2026, 23h37 (usabilidade).</b> Modo escuro com contraste corrigido: botões dourados e selos de pote com texto legível, e fundos claros que apareciam no escuro agora seguem o tema. Os placares da pré-Libertadores e da Fase 1 da Sul-Americana deixaram de se perder ao recarregar a página; quando os confrontos mudam, o Guia mantém os placares dos jogos que continuam iguais e avisa quantos foram descartados. Novo botão <b>Copiar link deste sorteio</b> nos sorteios de grupos das duas copas: o link reabre exatamente os mesmos grupos. Nova <b>busca de clube</b> na barra lateral, que abre a página do clube. Nomes como “Nacional (URU)” aparecem como “Nacional”, com o país numa etiqueta pequena. No celular, o ranking mostra só as colunas principais (toque na linha para ver o resto), os grupos do sorteio ficam em duas colunas e o topo ficou mais compacto. Nenhum número mudou.</li>
     <li><b>Atualização de 17/12/2026, 23h08 (espanhol e inglês).</b> O Guia ganhou versões em espanhol (<a href="https://1921riuler.github.io/guia-conmebol/es/">/es/</a>) e em inglês (<a href="https://1921riuler.github.io/guia-conmebol/en/">/en/</a>), com o seletor PT · ES · EN no topo da barra lateral; ao trocar de idioma, a página continua na mesma aba. Cerca de 30% das visitas vêm de fora do Brasil, principalmente do Peru, do Chile, da Holanda, da Argentina e do Uruguai. As três versões têm os mesmos números e simuladores; esta lista de atualizações continua em português. Nenhum número mudou.</li>
     <li><b>Atualização de 17/12/2026, 22h14 (página mais rápida).</b> A página abre mais rápido, principalmente no celular: num teste que simula um celular, o trabalho até a página ficar pronta caiu quase pela metade. O que mudou: o "Monte sua Libertadores", o "Monte sua Sul-Americana" e o sorteio dos grupos da Sula só calculam quando a aba deles é aberta; o globo do sorteio ao vivo só anima quando está na tela; a formatação dos números ficou mais leve; e a página deixou de ser redesenhada à toa durante a carga. Nenhum número mudou.</li>
@@ -1723,6 +1736,68 @@ window.linkSorteio = {
     return () => tentar(ready);
   }
 };
+// quem cai com quem: roda vários sorteios de grupos e conta quantas vezes dois clubes ficam juntos e quem cai no grupo mais forte
+window.chanceGrupo = {
+  N: 3000,
+  pct(v){ const x = v * 100; if (x >= 99.95) return '100%'; if (x >= 10) return Math.round(x) + '%'; if (x === 0) return '0%'; if (x < 0.05) return '<0,1%'; return x.toFixed(1).replace('.', ',') + '%'; },
+  ligar(o){
+    const $ = id => document.getElementById(id), a = $(o.id + '-a'), b = $(o.id + '-b'), go = $(o.id + '-go'), out = $(o.id + '-out');
+    if (!a || !b || !go || !out) return;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+    const pts = n => { const r = (typeof DATA !== 'undefined' ? DATA.ranking : []).find(x => x.n === n); return r ? r.b : 0; };
+    let cache = null, busy = false;
+    const nomes = P => P.flat().filter(t => !t.ph).map(t => t.n).sort((x, y) => x.localeCompare(y, 'pt'));
+    function opcoes(P){
+      const ns = nomes(P), key = ns.join('|'); if (a.dataset.k === key) return;
+      a.dataset.k = key; const va = a.value, vb = b.value, me = o.me && o.me();
+      a.innerHTML = b.innerHTML = ns.map(n => `<option>${esc(n)}</option>`).join('');
+      a.value = ns.includes(va) ? va : (ns.includes(me) ? me : P[0][0].n);
+      const potA = P.findIndex(pt => pt.some(t => t.n === a.value)), cA = (P.flat().find(t => t.n === a.value) || {}).c, cand = P.flat().filter((t, i) => !t.ph && t.n !== a.value && P.findIndex(pt => pt.includes(t)) !== potA), outro = cand.find(t => t.c !== cA && P.findIndex(pt => pt.includes(t)) === (potA === 0 ? 1 : 0)) || cand.find(t => t.c !== cA) || cand[0] || P[1][0];
+      b.value = ns.includes(vb) && vb !== a.value && P.findIndex(pt => pt.some(t => t.n === vb)) !== potA ? vb : outro.n;
+    }
+    function rodar(P, fim){
+      const forca = {}; let soma = 0, k = 0;
+      P.flat().forEach(t => { if (!t.ph) { forca[t.n] = pts(t.n); if (t.pot === 4) { soma += forca[t.n]; k++; } } });
+      const pre = (window.__PRE || []).map(t => t.pts).filter(v => v != null), media4 = pre.length ? pre.reduce((u, v) => u + v, 0) / pre.length : (k ? soma / k : 1500);
+      const together = {}, morte = {}; let feitos = 0;
+      const passo = () => {
+        for (let i = 0; i < 100 && feitos < this.N; i++, feitos++) {
+          const G = o.tirar(P); if (!G) continue;
+          let best = -1, bi = -1;
+          G.forEach((g, gi) => { const s = g.reduce((u, t) => u + (t.ph ? media4 : (forca[t.n] || 0)), 0); if (s > best) { best = s; bi = gi; } });
+          G.forEach((g, gi) => {
+            const ns = g.filter(t => !t.ph).map(t => t.n);
+            if (gi === bi) ns.forEach(n => { morte[n] = (morte[n] || 0) + 1; });
+            ns.forEach(x => ns.forEach(y => { if (x !== y) { (together[x] = together[x] || {})[y] = (together[x][y] || 0) + 1; } }));
+          });
+        }
+        out.innerHTML = `<p class="gc-st">Sorteando… ${feitos}/${this.N}</p>`;
+        if (feitos < this.N) setTimeout(passo, 0); else fim({together, morte, n: this.N});
+      };
+      passo();
+    }
+    const mostra = () => {
+      if (!cache) return; const A = a.value, B = b.value, R = cache.r, n = R.n, pc = v => this.pct(v / n);
+      const par = A === B ? '<p>Escolha dois clubes diferentes.</p>' : ((R.together[A] || {})[B]
+        ? `<p class="gc-big"><b>${esc(A)}</b> e <b>${esc(B)}</b> caem no mesmo grupo em <b>${pc(R.together[A][B])}</b> dos sorteios.</p>`
+        : `<p class="gc-big"><b>${esc(A)}</b> e <b>${esc(B)}</b> não caíram juntos em nenhum dos ${n} sorteios (mesmo pote ou mesmo país).</p>`);
+      const mates = Object.entries(R.together[A] || {}).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      const morte = Object.entries(R.morte).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      const lista = l => '<ol class="gc-l">' + l.map(([nm, v]) => `<li><span>${esc(nm)}</span><b>${pc(v)}</b></li>`).join('') + '</ol>';
+      out.innerHTML = par + `<div class="gc-cols"><div><h4>Com quem ${esc(A)} mais cai</h4>${lista(mates)}</div><div><h4>Grupo da morte</h4><p class="gc-n">Chance de cair no grupo mais forte, o que soma mais pontos no ranking Conmebol.</p>${lista(morte)}</div></div>`;
+    };
+    const calcular = () => {
+      if (busy) return; const P = o.pools(); if (!P) return; opcoes(P);
+      if (cache && cache.sig === o.sig()) { mostra(); return; }
+      busy = true; go.disabled = true;
+      rodar.call(this, P, r => { cache = {sig: o.sig(), r}; busy = false; go.disabled = false; mostra(); });
+    };
+    go.addEventListener('click', calcular.bind(this));
+    [a, b].forEach(s => s.addEventListener('change', () => { if (cache && cache.sig === o.sig()) mostra(); }));
+    const abrir = () => { const P = o.pools(); if (P) opcoes(P); };
+    setTimeout(abrir, 0); setTimeout(abrir, 3000);
+  }
+};
 window.placarFeito = r => r && ['a1', 'b1', 'a2', 'b2'].some(f => r[f] !== '' && r[f] != null);
 // ===== Simulador da pré-Libertadores: confrontos oficiais, placares; vencedores da Fase 3 vão ao pote 4 =====
 window.preSim = (() => {
@@ -2118,8 +2193,9 @@ window.sulSim.refresh();
     }
     return P;
   }
-  function draw(){
-    const P = pools(); if (!P || P.some(p => p.length !== 8)) { groups = null; return; }
+  function draw(){ groups = tirar(pools()); }
+  function tirar(P){
+    if (!P || P.some(p => p.length !== 8)) return null;
     for (let tries = 0; tries < 50; tries++) {
       const G = Array.from({length: 8}, () => []);
       shuffle(P[0]).forEach((t, i) => G[i].push(t));
@@ -2141,9 +2217,9 @@ window.sulSim.refresh();
         };
         ok = place(0);
       }
-      if (ok) { groups = G; return; }
+      if (ok) return G;
     }
-    groups = null;
+    return null;
   }
   const cr = t => t.ph ? '<span class="crest"></span>' : crest(t.n, t.c);
   function show(){
@@ -2210,6 +2286,7 @@ window.sulSim.refresh();
   bAuto.addEventListener('click', () => { stepAuto = !stepAuto; bAuto.textContent = stepAuto ? 'Pausar' : 'Automático'; if (stepAuto) nextBall(); });
   $('ssl-skip').addEventListener('click', () => { stepEnd(); show(); });
   window.sorteioSul = {refresh, draw: () => { draw(); show(); }, groups: () => groups};
+  window.chanceGrupo.ligar({id: 'gc-sul', pools, tirar, sig: () => sig});
   refresh();
 })();
 </script>
@@ -2984,8 +3061,8 @@ window.sulSim.refresh();
       }
       return P;
     }
-    function draw(){
-      const P = pools(); if (!P) return;
+    function draw(){ const P = pools(); if (!P) return; groups = tirar(P); }
+    function tirar(P){
       for (let tries = 0; tries < 50; tries++) {
         const G = Array.from({length: 8}, () => []);
         const champ = P[0].find(t => t.champ) || P[0][0];
@@ -3008,9 +3085,9 @@ window.sulSim.refresh();
           };
           ok = list.length === 8 && place(0);
         }
-        if (ok) { groups = G; return; }
+        if (ok) return G;
       }
-      groups = null;
+      return null;
     }
     function show(){
       if (!groups) { grid.innerHTML = '<p class="mc-note">Não foi possível montar os grupos com os potes atuais.</p>'; meEl.textContent = ''; return; }
@@ -3074,6 +3151,7 @@ window.sulSim.refresh();
     bAuto.addEventListener('click', () => { stepAuto = !stepAuto; bAuto.textContent = stepAuto ? 'Pausar' : 'Automático'; if (stepAuto) nextBall(); });
     $('sgl-skip').addEventListener('click', () => { stepEnd(); show(); });
     window.sorteioGrupos = {refresh, draw: () => { draw(); show(); }, groups: () => groups};
+    window.chanceGrupo.ligar({id: 'gc-lib', pools, tirar, sig: () => sig, me: () => window.meuClube ? window.meuClube.get() : null});
     refresh();
   })();
 
@@ -4788,6 +4866,20 @@ window.painelBra = (() => {
 #scode{color:color-mix(in srgb,var(--accent) 78%,var(--fg))}
 body[data-comp="sul"]{--brand:#5b95ff}
 .mc-pot span{color:var(--night);opacity:.72}
+#f4-gc-ph{}
+.gc{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.gc h3{margin:0 0 4px;font-size:1.15rem}
+.gc-n{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.gc-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.gc-ctl label{display:grid;gap:4px;font-size:.8rem;color:var(--muted);min-width:0;flex:1 1 200px}
+.gc-ctl select{width:100%;min-width:0}
+.gc-st{color:var(--muted);font-size:.88rem}
+.gc-big{margin:14px 0 6px;font-size:1.02rem}
+.gc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:10px}
+.gc-cols h4{margin:0 0 6px;font-size:.95rem}
+.gc-l{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.gc-l li{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;border-radius:8px;background:var(--surface-2);font-size:.88rem}
+.gc-l b{font-variant-numeric:tabular-nums}
 #aviso{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);max-width:min(560px,calc(100vw - 24px));padding:12px 16px;border-radius:12px;background:var(--fg);color:var(--bg);font-size:.88rem;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:90;opacity:0;transition:transform .25s,opacity .25s;cursor:pointer}
 #aviso.on{transform:translate(-50%,0);opacity:1}
 @media (prefers-reduced-motion: reduce){#aviso{transition:none}}

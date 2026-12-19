@@ -45,7 +45,7 @@ const txt = id => ((document.getElementById(id) || {}).textContent || '').replac
 setTimeout(() => { location.hash = '#libertadores/projecao'; }, 4000);
 setTimeout(() => { ok('monte_libertadores', txt('ms-body').length > 200, txt('ms-body').length + ' caracteres'); location.hash = '#sul-americana/sorteios'; }, 6000);
 setTimeout(() => { const n = document.querySelectorAll('#ss-grid .sg-g').length; ok('sorteio_sula_na_aba', n === 8, n + ' grupos'); location.hash = '#sul-americana/projecao'; }, 8000);
-setTimeout(() => { ok('monte_sula', txt('sm-body').length > 200, txt('sm-body').length + ' caracteres'); location.hash = '#clube/Cruzeiro'; }, 10000);
+setTimeout(() => { ok('monte_sula', txt('sm-body').length > 200, txt('sm-body').length + ' caracteres'); ['gc-lib-go', 'gc-sul-go'].forEach(i => { const b = document.getElementById(i); if (b) b.click(); }); location.hash = '#clube/Cruzeiro'; }, 10000);
 setTimeout(() => {
   try { ok('pre_oficial', window.preSim && window.preSim.ofi && window.preSim.ofi()); } catch (e) { ok('pre_oficial', false, e); }
   try { ok('sula_oficial', window.sulSim && window.sulSim.ofi && window.sulSim.ofi()); } catch (e) { ok('sula_oficial', false, e); }
@@ -74,6 +74,11 @@ setTimeout(() => {
     } catch (e) { ok(nome, false, e); }
   };
   linkVolta(window.sorteioGrupos, 'link_sorteio_libertadores'); linkVolta(window.sorteioSul, 'link_sorteio_sula');
+  // quem cai com quem: sem pontos de ranking o grupo A ganhava todos os empates e o campeão aparecia com 100%
+  ['gc-lib', 'gc-sul'].forEach(i => {
+    const cols = document.querySelectorAll('#' + i + '-out .gc-l'), morte = cols[1] ? [...cols[1].querySelectorAll('li b')].map(e => e.textContent) : [];
+    ok('chance_grupo_' + i.slice(3), cols.length === 2 && morte.length >= 4 && morte.filter(v => v === '100%').length === 0 && new Set(morte).size > 1, morte.join(' '));
+  });
   ok('busca_clube', document.querySelectorAll('#busca-lista option').length > 200 && !!document.getElementById('busca-clube'), document.querySelectorAll('#busca-lista option').length + ' clubes');
   ok('etiqueta_pais', document.querySelectorAll('.sfx').length > 0 && !!document.querySelector('.sfx .pp'), document.querySelectorAll('.sfx').length + ' etiquetas');
   try { window.avisar('teste'); ok('aviso', !!document.getElementById('aviso') && document.getElementById('aviso').classList.contains('on')); } catch (e) { ok('aviso', false, e); }

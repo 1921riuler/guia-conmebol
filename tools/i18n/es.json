@@ -663,5 +663,21 @@
   "Este é o sorteio do link que você abriu. Use “Sortear de uma vez” para fazer outro.": "Este es el sorteo del enlace que abriste. Usa “Sortear todo de una vez” para hacer otro.",
   "O sorteio do link foi feito com outros potes (o cenário mudou desde então). Mostrando um sorteio novo.": "El sorteo del enlace se hizo con otros bombos (el escenario cambió desde entonces). Mostrando un sorteo nuevo.",
   "Toque na linha (fora do nome) para ver as outras colunas; o nome abre a página do clube.": "Toca la fila (fuera del nombre) para ver las otras columnas; el nombre abre la página del club.",
-  "Nenhum clube encontrado com esse filtro.": "Ningún club encontrado con ese filtro."
+  "Nenhum clube encontrado com esse filtro.": "Ningún club encontrado con ese filtro.",
+  "Quem cai com quem": "Quién cae con quién",
+  "Roda 3 mil sorteios simulados com os potes de agora e conta quantas vezes dois clubes caem no mesmo grupo. Clubes do mesmo pote nunca se encontram.": "Corre 3 mil sorteos simulados con los bombos de ahora y cuenta cuántas veces dos clubes caen en el mismo grupo. Los clubes del mismo bombo nunca se encuentran.",
+  "Clube A": "Club A",
+  "Clube B": "Club B",
+  "Calcular chances": "Calcular probabilidades",
+  "Sorteando…": "Sorteando…",
+  "Escolha dois clubes diferentes.": "Elige dos clubes diferentes.",
+  "</b> e <b>": "</b> y <b>",
+  " caem no mesmo grupo em ": " caen en el mismo grupo en ",
+  " dos sorteios.": " de los sorteos.",
+  " não caíram juntos em nenhum dos ": " no cayeron juntos en ninguno de los ",
+  " sorteios (mesmo pote ou mesmo país).": " sorteos (mismo bombo o mismo país).",
+  "Com quem ": "Con quién ",
+  " mais cai": " cae más",
+  "Grupo da morte": "Grupo de la muerte",
+  "Chance de cair no grupo mais forte, o que soma mais pontos no ranking Conmebol.": "Probabilidad de caer en el grupo más fuerte, el que suma más puntos en el ranking Conmebol."
 }

@@ -704,5 +704,21 @@
   "Este é o sorteio do link que você abriu. Use “Sortear de uma vez” para fazer outro.": "This is the draw from the link you opened. Use “Draw all at once” to make another.",
   "O sorteio do link foi feito com outros potes (o cenário mudou desde então). Mostrando um sorteio novo.": "The draw in the link was made with different pots (the scenario has changed since). Showing a new draw.",
   "Toque na linha (fora do nome) para ver as outras colunas; o nome abre a página do clube.": "Tap the row (outside the name) to see the other columns; the name opens the club page.",
-  "Nenhum clube encontrado com esse filtro.": "No club matches this filter."
+  "Nenhum clube encontrado com esse filtro.": "No club matches this filter.",
+  "Quem cai com quem": "Who lands with whom",
+  "Roda 3 mil sorteios simulados com os potes de agora e conta quantas vezes dois clubes caem no mesmo grupo. Clubes do mesmo pote nunca se encontram.": "Runs 3,000 simulated draws with today’s pots and counts how often two clubs land in the same group. Clubs from the same pot never meet.",
+  "Clube A": "Club A",
+  "Clube B": "Club B",
+  "Calcular chances": "Calculate odds",
+  "Sorteando…": "Drawing…",
+  "Escolha dois clubes diferentes.": "Pick two different clubs.",
+  "</b> e <b>": "</b> and <b>",
+  " caem no mesmo grupo em ": " land in the same group in ",
+  " dos sorteios.": " of the draws.",
+  " não caíram juntos em nenhum dos ": " did not land together in any of the ",
+  " sorteios (mesmo pote ou mesmo país).": " draws (same pot or same country).",
+  "Com quem ": "Who ",
+  " mais cai": " most often lands with",
+  "Grupo da morte": "Group of death",
+  "Chance de cair no grupo mais forte, o que soma mais pontos no ranking Conmebol.": "Chance of landing in the strongest group, the one with the most Conmebol ranking points."
 }
