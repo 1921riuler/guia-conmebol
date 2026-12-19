@@ -96,6 +96,25 @@ setTimeout(() => {
       ok('sugestoes_form', !!sg && off && !sg.ativo && rej && acc, 'escondido sem endereço; e-mail inválido barrado'); }
     { const nav = document.querySelector('.comp[data-go="jogos"]'), vw = document.getElementById('v-jogos'), r = window.recordes, qz = r && r.quiz;
       ok('jogos_view', !!nav && !!vw && !!vw.querySelector('#jg-quiz') && !document.querySelector('#v-clube #jg-quiz') && !!qz && qz.seed > 0 && qz.seed < 2147483647 && qz.qs.length === 10, 'aba Game e Quiz, semente ' + (qz ? qz.seed : '–')); }
+    { const J = window.jogoCopa; let det = '', bom = !!J;
+      if (J) { const body = document.getElementById('gm-body');
+        for (const copa of [0, 1]) {
+          document.querySelector('#gm-body [data-copa="' + copa + '"]').click();
+          document.getElementById('gm-ini').click();
+          let guarda = 0;
+          while (J.S.fase === 'draft' && guarda++ < 40) {
+            const b = body.querySelector('.gm-pl:not([disabled])');
+            if (!b) { J.S.pulos > 0 ? document.getElementById('gm-pular').click() : (bom = false, det = 'sem jogador disponível'); if (!b && J.S.pulos <= 0) break; continue; }
+            b.click(); }
+          if (J.S.fase !== 'pronto') { bom = false; det += ' draft não fechou (' + J.S.picks.length + ')'; break; }
+          const pos = {}; J.S.picks.forEach(x => { pos[x.p] = (pos[x.p] || 0) + 1; });
+          if (pos.GOL !== 1 || pos.ZAG !== 2 || pos.LAT !== 2 || pos.MEI !== 3 || pos.ATA !== 3) { bom = false; det += ' formação ' + JSON.stringify(pos); }
+          document.getElementById('gm-jogar').click();
+          const R = J.S.res; if (!R || J.S.fase !== 'fim' || !R.meus.length || R.k < 1 || R.k > 6 || R.tab.length !== 4 || !body.querySelector('.gm-res')) { bom = false; det += ' simulação'; }
+          document.getElementById('gm-reiniciar').click(); }
+        const ks = []; for (let i = 0; i < 300; i++) { J.comecar(); const f = J.forca(); ks.push(J.disputar().k); }
+        det += ' campanhas: ' + [1,2,3,4,5,6].map(k => ks.filter(x => x === k).length).join('/'); }
+      ok('jogo_copa', bom, det); }
     ok('imagem_sorteio', typeof window.imagemGrupos === 'object' && !!document.getElementById('sg-img') && !!document.getElementById('ss-img'), 'botões e módulo'); }
   ok('busca_clube', document.querySelectorAll('#busca-lista option').length > 200 && !!document.getElementById('busca-clube'), document.querySelectorAll('#busca-lista option').length + ' clubes');
   ok('etiqueta_pais', document.querySelectorAll('.sfx').length > 0 && !!document.querySelector('.sfx .pp'), document.querySelectorAll('.sfx').length + ' etiquetas');

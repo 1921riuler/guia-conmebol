@@ -76,6 +76,6 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [ ] Bolão de palpites (guardado no navegador)
 - [ ] Sugestões de melhoria: formulário pronto e escondido; falta criar o formulário (Formspree) e colar o endereço em `SUG_URL` no index.html (veja o README)
 - [x] Área Game e Quiz: aba nova; quiz com desafio aos amigos por link (semente no link, mesmas perguntas)
-- [ ] Jogo "7-0" na aba Game e Quiz: a cada jogada sorteia um clube-temporada com o elenco completo (ex.: América de Cali 1985, Internacional 1980, Cruzeiro 2001, São Caetano 2004), a pessoa escolhe um jogador, monta o time e disputa a Libertadores simulada; elencos de antigamente em lista curada (muitas equipes, não só lendas), os de hoje vêm do scout do Monte seu time
+- [x] Jogo "Monte seu time" na aba Game e Quiz (Libertadores ou Sul-Americana): elencos de 30 clubes-temporada de 1963 a 2024 + 105 elencos de hoje; 4-3-3, 3 pulos, copa simulada. Dados em `tools/jogo/elencos.py` (`--gravar` atualiza o index.html); revisão em `dados/ELENCOS_REVISAO.md`. **Falta:** revisar os elencos (4 de confiança B), ampliar a lista (Cruzeiro 2001, e outros), e o link de desafio do jogo.
 - [ ] Viagens e altitude
 - [x] Recordes e quiz do histórico (seções Recordes e Quiz na Página do clube)
