@@ -72,7 +72,7 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [ ] Chances de título semana a semana
 - [ ] Premiação por fase
 - [x] Confronto direto entre dois clubes (na Página do clube; histórico desde 1960; link #clube/A/vs/B)
-- [ ] Imagem para post do sorteio simulado
+- [x] Imagem para post do sorteio simulado
 - [ ] Bolão de palpites (guardado no navegador)
 - [ ] Viagens e altitude
 - [ ] Recordes e quiz do histórico

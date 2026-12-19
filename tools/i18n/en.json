@@ -740,5 +740,11 @@
   "Melhor campanha": "Best campaign",
   "Jogos entre os dois": "Matches between the two",
   "Ano": "Year",
-  "Edições com jogos que podem faltar nos dados: ": "Editions with matches that may be missing from the data: "
+  "Edições com jogos que podem faltar nos dados: ": "Editions with matches that may be missing from the data: ",
+  ": nunca se enfrentaram nesta competição.": ": have never met in this competition.",
+  "SORTEIO SIMULADO": "SIMULATED DRAW",
+  "GRUPO ": "GROUP ",
+  "Simulação não oficial": "Unofficial simulation",
+  "Termine o sorteio ao vivo (ou clique em “Ver resultado”) para gerar a imagem.": "Finish the live draw (or click “Ver resultado”) to generate the image.",
+  "Gerando…": "Generating…"
 }

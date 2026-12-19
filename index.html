@@ -702,7 +702,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-19T00:45-03:00"><b>sábado, 19/12/2026, às 00h45</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-19T00:57-03:00"><b>sábado, 19/12/2026, às 00h57</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -780,7 +780,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
     <p>Veja como seria o sorteio, bolinha a bolinha: um clube de cada pote por grupo e nunca dois do mesmo país (exceto os 4 que vêm da pré). Simulação; o sorteio oficial é em 17/03.</p></div>
   <div class="panel sg" id="sg">
 <style>.sgl{margin:12px 0;padding:14px;border-radius:14px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.07)}.sgl-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.sgl-hd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.sgl-ball{display:flex;align-items:center;gap:14px;justify-content:center;min-height:84px;margin:12px 0;padding:12px 16px;border-radius:14px;border:2px solid rgba(128,128,128,.4);text-align:left}.sgl-ball.fix{border-color:var(--c,currentColor);animation:sglpop .35s ease-out}.sgl-ball b{font-size:clamp(18px,4.5vw,26px);line-height:1.15}.sgl-ball b.roll{opacity:.55;font-style:italic;font-weight:600}.sgl-ball small{display:block;font-size:13px;opacity:.75;margin-top:3px;font-weight:500}.sgl-ball .crest{width:52px;height:52px;flex:none}.sgl-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}@keyframes sglpop{from{transform:scale(.94);opacity:.5}to{transform:none;opacity:1}}</style>
-    <div class="sg-top"><button type="button" class="btn pri" id="sg-live">Sorteio ao vivo</button><button type="button" class="btn" id="sg-draw">Sortear de uma vez</button><button type="button" class="btn" id="sg-link">Copiar link deste sorteio</button><span class="sg-me" id="sg-me"></span></div>
+    <div class="sg-top"><button type="button" class="btn pri" id="sg-live">Sorteio ao vivo</button><button type="button" class="btn" id="sg-draw">Sortear de uma vez</button><button type="button" class="btn" id="sg-link">Copiar link deste sorteio</button><button type="button" class="btn" id="sg-img">Gerar imagem</button><span class="sg-me" id="sg-me"></span></div>
 <style>.ldr{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:12px}.ldr-in{position:relative;width:100%;max-width:680px;max-height:92vh;overflow:auto;background:Canvas;color:CanvasText;border-radius:16px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}.ldr-in h3{margin:0 28px 10px 0;font-size:18px}.ldr-x{position:absolute;top:8px;right:10px;font-size:24px;line-height:1;background:none;border:0;color:inherit;cursor:pointer}.ldr-pots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ldr-pots>div{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:8px;min-height:60px}.ldr-pots h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.8}.ldr-chip{display:inline-block;margin:2px;padding:3px 8px;border-radius:999px;border:1px solid rgba(128,128,128,.45);font-size:12.5px}.ldr-none{opacity:.5}.ldr-ball{display:flex;align-items:center;justify-content:center;gap:14px;min-height:86px;margin:12px 0;padding:12px;border-radius:14px;border:2px solid rgba(128,128,128,.4);text-align:left}.ldr-ball.fix{border-color:currentColor;animation:sglpop .35s ease-out}.ldr-ball.roll{opacity:.6;font-style:italic}.ldr-ball b{font-size:clamp(17px,4.5vw,24px);line-height:1.15}.ldr-ball small{display:block;font-size:13px;opacity:.75;margin-top:3px}.ldr-c .crest{width:50px;height:50px;display:inline-block}.ldr-ties{margin:0 0 8px;padding:0;list-style:none}.ldr-ties li{padding:6px 4px;border-bottom:1px solid rgba(128,128,128,.25);font-size:14px}.ldr-ties li span{display:inline-block;width:22px;opacity:.55}.ldr-ties li.p{opacity:.65}.ldr-br{margin:10px 0;font-size:13.5px}.ldr-br h4{margin:0 0 6px}.ldr-br p{margin:4px 0}.ldr-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}@media(max-width:520px){.ldr-pots{gap:6px}.ldr-pots>div{padding:4px}}</style>
 <script>
 window.globo=function(host,o){
@@ -1069,7 +1069,7 @@ window.liveDraw=function(cfg){
   <div class="sh"><div><span class="tag">Simulação · sorteio real em março</span><h2>Sorteio dos grupos</h2></div>
     <p>Veja como seria o sorteio, bolinha a bolinha: um clube de cada pote por grupo e nunca dois do mesmo país (exceto os 4 que caem da Libertadores). Os potes seguem os placares da Fase 1 acima; onde ainda não há placar, entra o favorito pelo ranking. Os 4 eliminados da Fase 3 da Libertadores vêm do simulador da pré.</p></div>
   <div class="panel sg" id="ss">
-    <div class="sg-top"><button type="button" class="btn pri" id="ss-live">Sorteio ao vivo</button><button type="button" class="btn" id="ss-draw">Sortear de uma vez</button><button type="button" class="btn" id="ss-link">Copiar link deste sorteio</button><span class="sg-me" id="ss-me"></span></div>
+    <div class="sg-top"><button type="button" class="btn pri" id="ss-live">Sorteio ao vivo</button><button type="button" class="btn" id="ss-draw">Sortear de uma vez</button><button type="button" class="btn" id="ss-link">Copiar link deste sorteio</button><button type="button" class="btn" id="ss-img">Gerar imagem</button><span class="sg-me" id="ss-me"></span></div>
     <div class="sgl" id="ss-live-box" hidden>
       <div class="sgl-hd"><span id="ssl-pot"></span><span id="ssl-cnt"></span></div>
       <div id="ssl-globo"></div>
@@ -1231,6 +1231,7 @@ window.liveDraw=function(cfg){
 <section id="cp-h2h" data-toc="Confronto direto">
   <div class="sh"><div><span class="tag">Frente a frente</span><h2>Confronto direto</h2></div><p>Escolha dois clubes e veja o retrospecto entre eles na Libertadores e na Sul-Americana desde 1960, cada jogo e a comparação das campanhas.</p></div>
   <div class="panel ch-p">
+    <div class="seg ch-tabs" id="h2h-tabs" role="group" aria-label="Competição"><button type="button" data-k="0" aria-pressed="false">Libertadores</button><button type="button" data-k="1" aria-pressed="false">Sul-Americana</button><button type="button" data-k="a" aria-pressed="true">As duas</button></div>
     <div class="ch-ctl h2-ctl"><label class="tog sel"><span>Clube A</span><select id="h2h-a" aria-label="Clube A"></select></label><button type="button" class="btn" id="h2h-sw" aria-label="Trocar os clubes" title="Trocar os clubes">⇄</button><label class="tog sel"><span>Clube B</span><select id="h2h-b" aria-label="Clube B"></select></label><button type="button" class="mc-share" id="h2h-share">Copiar link deste confronto</button></div>
     <div id="h2h-body"><p class="cp-empty">O histórico carrega ao abrir a página.</p></div>
   </div>
@@ -1267,6 +1268,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 19/12/2026, 00h57 (imagem do sorteio e filtro no confronto direto).</b> Os sorteios simulados de grupos da Libertadores e da Sul-Americana ganharam o botão <b>Gerar imagem</b>: um cartaz 1080×1350 com os 8 grupos, os escudos e os potes, pronto para postar (no celular abre o compartilhamento; no computador baixa o PNG). O <b>Confronto direto</b> ganhou o filtro <b>Libertadores / Sul-Americana / As duas</b>: placar, jogos e comparação de campanhas passam a considerar só a competição escolhida.</li>
     <li><b>Atualização de 19/12/2026, 00h45 (confronto direto).</b> A <b>Página do clube</b> ganhou a seção <b>Confronto direto</b>: escolha dois clubes e veja quantas vezes cada um venceu o outro na Libertadores e na Sul-Americana desde 1960, o placar de cada jogo e a comparação das campanhas (participações, aproveitamento, gols, títulos e melhor campanha). Por padrão o segundo clube é o adversário que o primeiro mais enfrentou. Cada confronto tem link próprio (por exemplo, #clube/Cruzeiro/vs/Boca Juniors), e há um botão para trocar os clubes de lado. Edições com dados incompletos aparecem avisadas abaixo da lista de jogos. Nenhum número mudou.</li>
     <li><b>Atualização de 19/12/2026, 00h23 (quem cai com quem).</b> Nas abas de sorteio das duas copas, o novo quadro <b>Quem cai com quem</b> roda 3 mil sorteios simulados com os potes de agora. Escolha dois clubes e veja a chance de caírem no mesmo grupo, com quem o seu clube mais cai e quem tem mais chance de cair no <b>grupo da morte</b> (o grupo que soma mais pontos no ranking Conmebol). Clubes do mesmo pote nunca se encontram, e na Libertadores o campeão sempre abre o Grupo A. É uma simulação não oficial, com as regras dos últimos sorteios. Nenhum número mudou.</li>
     <li><b>Atualização de 18/12/2026, 23h37 (usabilidade).</b> Modo escuro com contraste corrigido: botões dourados e selos de pote com texto legível, e fundos claros que apareciam no escuro agora seguem o tema. Os placares da pré-Libertadores e da Fase 1 da Sul-Americana deixaram de se perder ao recarregar a página; quando os confrontos mudam, o Guia mantém os placares dos jogos que continuam iguais e avisa quantos foram descartados. Novo botão <b>Copiar link deste sorteio</b> nos sorteios de grupos das duas copas: o link reabre exatamente os mesmos grupos. Nova <b>busca de clube</b> na barra lateral, que abre a página do clube. Nomes como “Nacional (URU)” aparecem como “Nacional”, com o país numa etiqueta pequena. No celular, o ranking mostra só as colunas principais (toque na linha para ver o resto), os grupos do sorteio ficam em duas colunas e o topo ficou mais compacto. Nenhum número mudou.</li>
@@ -1806,6 +1808,72 @@ window.chanceGrupo = {
     setTimeout(abrir, 0); setTimeout(abrir, 3000);
   }
 };
+// imagem do sorteio de grupos (1080×1350): 8 grupos em 2 colunas; usada pelos sorteios da Libertadores e da Sul-Americana
+window.imagemGrupos = {
+  srcOf: (n, c) => { const h = crest(n, c, true), m = h.match(/src="([^"]+)"/); return m ? m[1] : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" ')); },
+  loadImg: src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; }),
+  wm(x, cx, cy){ x.save(); x.globalAlpha = .1; x.fillStyle = '#ffffff'; x.font = '800 92px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; try { x.letterSpacing = '4px'; } catch (e) {} x.translate(cx, cy); x.rotate(-0.3); x.fillText('@1921riuler', 0, 0); x.restore(); },
+  ligar(btn, cfg){
+    if (!btn) return; let dl2 = null;
+    if (window.claude && typeof window.claude.use === 'function') { btn.hidden = true; window.claude.use('downloads').then(d => { if (d) { dl2 = d; btn.hidden = false; } }, () => {}); }
+    btn.addEventListener('click', async () => {
+      const c = cfg(); if (c.erro) { window.avisar(c.erro); return; }
+      const t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando…';
+      try { await this.gerar(c, dl2); } finally { btn.disabled = false; btn.textContent = t0; }
+    });
+  },
+  async gerar(c, dl2){
+    const G = c.groups, imgs = {};
+    try { await Promise.all(['800 100px "Barlow Condensed"', '700 36px "Barlow Condensed"', '600 24px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
+    await Promise.all(G.flat().filter(t => !t.ph).map(async t => { imgs[t.n] = await this.loadImg(this.srcOf(t.n, t.c)); }));
+    const W = 1080, Ht = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = Ht;
+    const x = cv.getContext('2d'), gold = c.cor || '#d4a62a';
+    let g = x.createLinearGradient(0, 0, 0, Ht); g.addColorStop(0, '#17130a'); g.addColorStop(.5, '#0f0e0b'); g.addColorStop(1, '#0b0b0b');
+    x.fillStyle = g; x.fillRect(0, 0, W, Ht);
+    x.save(); x.globalAlpha = .06; x.fillStyle = gold;
+    for (let i = -7; i <= 7; i++) { x.beginPath(); x.moveTo(540, 120); x.lineTo(540 + i * 170 - 34, Ht); x.lineTo(540 + i * 170 + 34, Ht); x.closePath(); x.fill(); }
+    x.restore();
+    const T = (txt, X, Y, font, color, align, ls) => { x.font = font; x.fillStyle = color; x.textAlign = align || 'center'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(txt, X, Y); };
+    const fit = (im, cx, cy, bw, bh) => { if (!im) return; const r = Math.min(bw / im.width, bh / im.height), w = im.width * r, h = im.height * r; x.drawImage(im, cx - w / 2, cy - h / 2, w, h); };
+    T(c.kicker, 540, 76, '600 28px Inter, sans-serif', gold, 'center', '5px');
+    T('SORTEIO SIMULADO', 540, 176, '800 104px "Barlow Condensed", sans-serif', '#f4efe2', 'center', '3px');
+    const CW = 495, CH = 244, GAP = 12;
+    G.forEach((grp, gi) => {
+      const col = gi % 2, row = gi >> 1, X = 30 + col * (CW + 30), Y = 226 + row * (CH + GAP);
+      const mine = c.me && grp.some(t => t.n === c.me);
+      x.fillStyle = 'rgba(255,255,255,.07)'; x.beginPath(); x.roundRect(X, Y, CW, CH, 16); x.fill();
+      x.fillStyle = mine ? gold : 'rgba(0,0,0,.5)'; x.beginPath(); x.roundRect(X, Y, CW, 44, [16, 16, 0, 0]); x.fill();
+      T('GRUPO ' + 'ABCDEFGH'[gi], X + 18, Y + 34, '800 34px "Barlow Condensed", sans-serif', mine ? '#141414' : '#f4efe2', 'left', '2px');
+      if (mine) T(c.me, X + CW - 16, Y + 31, '700 20px Inter, sans-serif', '#141414', 'right');
+      if (mine) { x.strokeStyle = gold; x.lineWidth = 3; x.beginPath(); x.roundRect(X + 1.5, Y + 1.5, CW - 3, CH - 3, 15); x.stroke(); }
+      grp.forEach((t, k) => {
+        const y = Y + 44 + k * 50, me = c.me && t.n === c.me;
+        if (t.ph) { x.save(); x.strokeStyle = 'rgba(244,239,226,.35)'; x.setLineDash([4, 4]); x.lineWidth = 1.5; x.beginPath(); x.roundRect(X + 20, y + 8, 30, 34, [4, 4, 14, 14]); x.stroke(); x.restore(); }
+        else fit(imgs[t.n], X + 36, y + 25, 34, 38);
+        let fs = 25; const f = () => `${me ? 700 : 600} ${fs}px Inter, sans-serif`; x.font = f();
+        while (x.measureText(t.n).width > 320 && fs > 15) { fs -= 1; x.font = f(); }
+        T(t.n, X + 66, y + 33, f(), t.ph ? 'rgba(244,239,226,.55)' : me ? gold : '#f4efe2', 'left');
+        const bd = c.badge(t), pc = t.ex ? '#c9bfa8' : ['#d4a62a', '#8f8f8f', '#7d8a99', '#b88446'][t.pot - 1];
+        x.fillStyle = pc; x.beginPath(); x.roundRect(X + CW - 76, y + 11, 60, 28, 8); x.fill();
+        T(bd, X + CW - 46, y + 32, '700 18px Inter, sans-serif', '#141414', 'center');
+      });
+    });
+    this.wm(x, 600, 760);
+    const upd = (document.getElementById('last-upd') || {}).getAttribute ? document.getElementById('last-upd').getAttribute('datetime') : '';
+    const dt = upd ? upd.slice(8, 10) + '/' + upd.slice(5, 7) + '/' + upd.slice(0, 4) : '';
+    T('Simulação não oficial' + (dt ? ' · ' + dt : '') + ' · 1921riuler.github.io/guia-conmebol', 40, 1306, '500 22px Inter, sans-serif', 'rgba(244,239,226,.6)', 'left');
+    T('@1921riuler', 1040, 1308, '700 32px Inter, sans-serif', '#f4efe2', 'right');
+    x.fillStyle = gold; x.fillRect(0, Ht - 6, W, 6);
+    return new Promise(ok => cv.toBlob(async blob => {
+      if (!blob) return ok(cv);
+      const file = new File([blob], `guia-conmebol-sorteio-${c.slug}.png`, {type: 'image/png'});
+      if (dl2) { try { await dl2.save({filename: file.name, data: blob}); } catch (e) {} return ok(cv); }
+      try { if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'Guia Conmebol 2027 · sorteio simulado'}); return ok(cv); } } catch (e) { if (e && e.name === 'AbortError') return ok(cv); }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      ok(cv);
+    }, 'image/png'));
+  }
+};
 window.placarFeito = r => r && ['a1', 'b1', 'a2', 'b2'].some(f => r[f] !== '' && r[f] != null);
 // ===== Simulador da pré-Libertadores: confrontos oficiais, placares; vencedores da Fase 3 vão ao pote 4 =====
 window.preSim = (() => {
@@ -2295,6 +2363,8 @@ window.sulSim.refresh();
   $('ssl-skip').addEventListener('click', () => { stepEnd(); show(); });
   window.sorteioSul = {refresh, draw: () => { draw(); show(); }, groups: () => groups};
   window.chanceGrupo.ligar({id: 'gc-sul', pools, tirar, sig: () => sig});
+  window.imagemGrupos.ligar($('ss-img'), () => !groups ? {erro: 'Não foi possível montar os grupos com os potes atuais.'} : (stepN !== null && stepN < 32) ? {erro: 'Termine o sorteio ao vivo (ou clique em “Ver resultado”) para gerar a imagem.'} :
+    {groups, kicker: 'GUIA CONMEBOL 2027 · SUL-AMERICANA', cor: '#5b95ff', slug: 'sul-americana', me: null, badge: t => t.ex ? 'LIB' : 'P' + t.pot});
   refresh();
 })();
 </script>
@@ -3160,6 +3230,8 @@ window.sulSim.refresh();
     $('sgl-skip').addEventListener('click', () => { stepEnd(); show(); });
     window.sorteioGrupos = {refresh, draw: () => { draw(); show(); }, groups: () => groups};
     window.chanceGrupo.ligar({id: 'gc-lib', pools, tirar, sig: () => sig, me: () => window.meuClube ? window.meuClube.get() : null});
+    window.imagemGrupos.ligar($('sg-img'), () => !groups ? {erro: 'Não foi possível montar os grupos com os potes atuais.'} : (stepN !== null && stepN < 32) ? {erro: 'Termine o sorteio ao vivo (ou clique em “Ver resultado”) para gerar a imagem.'} :
+      {groups, kicker: 'GUIA CONMEBOL 2027 · LIBERTADORES', cor: '#d4a62a', slug: 'libertadores', me: window.meuClube ? window.meuClube.get() : null, badge: t => t.ex ? 'PRÉ' : 'P' + t.pot});
     refresh();
   })();
 
@@ -4338,7 +4410,7 @@ window.clubeHist = (() => {
   const RES = Object.assign({}, PHN, {campeao: 'Campeão', vice: 'Vice-campeão'});
   const ROrd = ['pre', 'r1', 'grupos', 'r2', 'po', 'oitavas', 'quartas', 'semi', 'final', 'vice', 'campeao'];
   // ---------- confronto direto: clube A é o da página; B é escolhido (ou o adversário mais frequente) ----------
-  let hb = '', hbWant = null, hbUser = false;
+  let hb = '', hbWant = null, hbUser = false, ht = 'a';
   const enc = encodeURIComponent;
   if (window.__vs) { hbWant = window.__vs; window.__vs = null; }
   function h2hFill(a, b){
@@ -4355,12 +4427,12 @@ window.clubeHist = (() => {
   const cor = (n, c) => { const cl = (typeof CLUB !== 'undefined' && CLUB[n]) || [((typeof CFALL !== 'undefined' && CFALL[c]) || ['#666'])[0]]; return cl[0] === '#ffffff' ? (cl[1] || '#666') : cl[0]; };
   function resumo(ci){
     const C = new Map(); let J = 0, V = 0, E = 0, D = 0, gf = 0, ga = 0;
-    X.byClub[ci].forEach(mi => { const x = rec(mi, ci); J++; if (x.r === 'V') V++; else if (x.r === 'E') E++; else D++; gf += x.gf; ga += x.ga;
+    X.byClub[ci].forEach(mi => { const x = rec(mi, ci); if (ht !== 'a' && x.m[0] !== +ht) return; J++; if (x.r === 'V') V++; else if (x.r === 'E') E++; else D++; gf += x.gf; ga += x.ga;
       const k = x.m[0] + ':' + x.m[1]; let c = C.get(k); if (!c) C.set(k, c = {k: x.m[0], y: x.m[1], ph: 0}); c.ph = Math.max(c.ph, x.m[2]); });
-    const T = new Set(X.tit[ci].map(([k, y]) => k + ':' + y)); let best = null;
+    const TT = X.tit[ci].filter(([k]) => ht === 'a' || k === +ht), T = new Set(TT.map(([k, y]) => k + ':' + y)); let best = null;
     C.forEach(c => { const p = H.ph[c.ph]; c.res = T.has(c.k + ':' + c.y) ? 'campeao' : p === 'final' ? 'vice' : p;
       if (!best || ROrd.indexOf(c.res) > ROrd.indexOf(best.res) || (ROrd.indexOf(c.res) === ROrd.indexOf(best.res) && c.y < best.y)) best = c; });
-    return {camp: C.size, J, V, E, D, gf, ga, tit: X.tit[ci].length, best, ap: J ? (V * 3 + E) / (J * 3) : -1};
+    return {camp: C.size, J, V, E, D, gf, ga, tit: TT.length, best, ap: J ? (V * 3 + E) / (J * 3) : -1};
   }
   function h2h(){
     const a = document.getElementById('h2h-a'), b = document.getElementById('h2h-b'), out = document.getElementById('h2h-body');
@@ -4374,13 +4446,14 @@ window.clubeHist = (() => {
     b.value = hb;
     const A = cur, B = hb, ib = X.byName.get(B), cA = H.cl[ia] ? H.cl[ia][1] : '', cB = H.cl[ib] ? H.cl[ib][1] : '';
     if (ia == null) { out.innerHTML = `<p class="cp-empty">${esc(A)} nunca jogou a Libertadores nem a Sul-Americana.</p>`; return; }
-    const jogos = X.byClub[ia].filter(mi => { const m = H.m[mi]; return m[3] === ib || m[4] === ib; }).sort((x, y) => y - x);
+    document.querySelectorAll('#h2h-tabs button').forEach(bt => bt.setAttribute('aria-pressed', String(bt.dataset.k === ht)));
+    const jogos = X.byClub[ia].filter(mi => { const m = H.m[mi]; return (m[3] === ib || m[4] === ib) && (ht === 'a' || m[0] === +ht); }).sort((x, y) => y - x);
     let V = 0, E = 0, D = 0, gf = 0, ga = 0, bg = null, bp = null;
     jogos.forEach(mi => { const x = rec(mi, ia); if (x.r === 'V') V++; else if (x.r === 'E') E++; else D++; gf += x.gf; ga += x.ga; });
     const colA = cor(A, cA); let colB = cor(B, cB); if (colB === colA) colB = '#8a8f98';
     const lado = (n, c, col, v) => `<div class="h2-side" style="--hc:${col}">${crest(n, c)}<a class="cl-link" href="#clube/${enc(n)}"><b>${esc(n)}</b></a><strong>${v}</strong><small>Vitórias</small></div>`;
     let html = '';
-    if (!jogos.length) html += `<p class="cp-empty">${esc(A)} × ${esc(B)}: nunca se enfrentaram na Libertadores nem na Sul-Americana.</p>`;
+    if (!jogos.length) html += ht === 'a' ? `<p class="cp-empty">${esc(A)} × ${esc(B)}: nunca se enfrentaram na Libertadores nem na Sul-Americana.</p>` : `<p class="cp-empty">${esc(A)} × ${esc(B)}: nunca se enfrentaram nesta competição.</p>`;
     else {
       const anos = jogos.map(mi => H.m[mi][1]);
       html += `<div class="h2-sc">${lado(A, cA, colA, V)}<div class="h2-mid"><strong>${E}</strong><small>Empates</small><span>Jogos ${jogos.length} · Gols ${gf}:${ga}</span></div>${lado(B, cB, colB, D)}</div>` +
@@ -4401,7 +4474,7 @@ window.clubeHist = (() => {
       ['Títulos', sa.tit, sb ? sb.tit : '–', melhor(sa.tit, sb && sb.tit)],
       ['Melhor campanha', bestTxt(sa), bestTxt(sb), sb && sa.best && sb.best ? melhor(ROrd.indexOf(sa.best.res), ROrd.indexOf(sb.best.res)) : '']
     ];
-    html += `<h3 class="ch-h">Comparando as campanhas <small>Libertadores e Sul-Americana</small></h3><div class="tbl ch-t"><table class="h2-t"><thead><tr><th class="l"></th><th>${esc(A)}</th><th>${esc(B)}</th></tr></thead><tbody>` +
+    html += `<h3 class="ch-h">Comparando as campanhas <small>${ht === 'a' ? 'Libertadores e Sul-Americana' : CPN[+ht]}</small></h3><div class="tbl ch-t"><table class="h2-t"><thead><tr><th class="l"></th><th>${esc(A)}</th><th>${esc(B)}</th></tr></thead><tbody>` +
       rows.map(([k, x, y, w]) => `<tr><th class="l" scope="row">${k}</th>${cell(x, w, 'a')}${cell(y, w, 'b')}</tr>`).join('') + '</tbody></table></div>';
     // jogos
     if (jogos.length) {
@@ -4421,6 +4494,7 @@ window.clubeHist = (() => {
     else if (e.target.id === 'h2h-b') { hb = e.target.value; hbUser = true; h2h(); h2hHash(); }
   });
   document.addEventListener('click', e => {
+    const tb = e.target.closest('#h2h-tabs button'); if (tb) { ht = tb.dataset.k; h2h(); return; }
     const bt = e.target.closest('#h2h-sw, #h2h-share'); if (!bt) return;
     if (bt.id === 'h2h-sw') { if (!hb || !window.clubePage) return; const A = cur; hbWant = A; window.clubePage.set(hb); h2hHash(); return; }
     const url = (window.linkSorteio ? window.linkSorteio.base() : 'https://1921riuler.github.io/guia-conmebol/') + '#clube/' + enc(cur) + '/vs/' + enc(hb);

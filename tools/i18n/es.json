@@ -701,5 +701,11 @@
   "Jogos entre os dois": "Partidos entre los dos",
   "Ano": "Año",
   "Fase": "Fase",
-  "Edições com jogos que podem faltar nos dados: ": "Ediciones con partidos que pueden faltar en los datos: "
+  "Edições com jogos que podem faltar nos dados: ": "Ediciones con partidos que pueden faltar en los datos: ",
+  ": nunca se enfrentaram nesta competição.": ": nunca se enfrentaron en esta competición.",
+  "SORTEIO SIMULADO": "SORTEO SIMULADO",
+  "GRUPO ": "GRUPO ",
+  "Simulação não oficial": "Simulación no oficial",
+  "Termine o sorteio ao vivo (ou clique em “Ver resultado”) para gerar a imagem.": "Termina el sorteo en vivo (o haz clic en “Ver resultado”) para generar la imagen.",
+  "Gerando…": "Generando…"
 }
