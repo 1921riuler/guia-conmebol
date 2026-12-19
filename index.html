@@ -702,7 +702,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-19T01:17-03:00"><b>sábado, 19/12/2026, às 01h17</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-19T10:45-03:00"><b>sábado, 19/12/2026, às 10h45</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quem entra em cada pote do sorteio, quem começa na pré-Libertadores e o que ainda pode mudar até o fim dos campeonatos nacionais.</p></div><div class="kpis"><div class="kpi"><span>Campeão 2026</span><b>Palmeiras</b><small>Tetracampeão, 1×0 no Estudiantes</small></div><div class="kpi"><span>Vagas diretas</span><b>28</b><small>+ 4 vindas da pré-Libertadores</small></div><div class="kpi"><span>Na pré-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 e 3</small></div><div class="kpi"><span>Sorteio</span><b>17/03</b><small>Fase de grupos, data prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · encerrada</span><b>28/11 · Montevidéu</b></div>
@@ -1170,6 +1170,24 @@ window.liveDraw=function(cfg){
       </tbody></table>
     </div></div>
 </section>
+<section id="rank-2028" data-toc="Calculadora 2028">
+  <div class="sh"><div><span class="tag">Janela 2018–2027</span><h2>Calculadora do ranking 2028</h2></div><p>Escolha um clube e o que ele vai fazer em 2027. A página mostra quantos pontos ele terá no ranking de 2028 e em que posição fica.</p></div>
+  <div class="panel">
+    <div class="toolbar r28-ctl">
+      <label for="r28-c">Clube</label><select id="r28-c"></select>
+      <label for="r28-k">Copa em 2027</label><select id="r28-k"><option value="">Nenhuma</option><option value="0">Libertadores</option><option value="1">Sul-Americana</option></select>
+      <label for="r28-s">Até onde vai</label><select id="r28-s"></select>
+      <label for="r28-v">Vitórias</label><input type="number" id="r28-v" min="0" max="14" value="0">
+      <label for="r28-e">Empates</label><input type="number" id="r28-e" min="0" max="14" value="0">
+    </div>
+    <div class="r28-chk"><label class="tog"><input type="checkbox" id="r28-n"><span>Campeão nacional em 2027 (+25 pontos)</span></label>
+      <label class="tog"><input type="checkbox" id="r28-p"><span>Os outros clubes seguem a projeção da Libertadores 2027</span></label></div>
+    <p class="pj-tip" id="r28-pn">Sem a projeção, os outros clubes ficam sem pontos em 2027: o resultado mostra só o efeito da janela andando e o que o clube escolhido faz.</p>
+    <div id="r28-out"></div>
+    <div class="tbl"><table id="r28-t"><thead><tr><th>#</th><th class="l">Clube</th><th>Ranking 2027</th><th>Pontos em 2027</th><th>Ranking 2028</th><th>Posição</th></tr></thead><tbody></tbody></table></div>
+    <p class="cp-empty" id="r28-nt"></p>
+  </div>
+</section>
 </div>
 <div class="view" data-view="mun" id="v-mun" hidden>
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Mundial de Clubes 2029</b></div><h1>Mundial de Clubes 2029</h1><p class="lede">Quem já tem vaga, quem está na briga pelo ranking da Conmebol e como a Libertadores 2027 pode mexer nessa corrida. Regras da edição de 2025; a FIFA ainda não fechou o formato de 2029.</p></div><div class="kpis"><div class="kpi"><span>Já classificados</span><b>8 clubes</b><small>Em 5 confederações</small></div><div class="kpi"><span>Vagas da Conmebol</span><b>6</b><small>4 campeões e 2 pelo ranking</small></div><div class="kpi"><span>Formato</span><b>32 ou 48</b><small>A FIFA ainda decide</small></div><div class="kpi"><span>Sede</span><b>A definir</b><small>Mundial no meio de 2029</small></div></div></header>
@@ -1277,6 +1295,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 19/12/2026, 10h45 (calculadora do ranking 2028).</b> Na aba <b>Ranking Conmebol</b>, a nova <b>Calculadora do ranking 2028</b> deixa você escolher um clube, a copa de 2027, até onde ele vai, as vitórias e os empates (e se ele é campeão nacional) e mostra os pontos e a posição no ranking de 2028, com o clube logo acima e logo abaixo. Dá para marcar que os outros clubes seguem a projeção da Libertadores 2027. É uma estimativa: as campanhas de 2017 a 2026 foram recalculadas com a tabela da Conmebol (130 clubes batem exatamente com o ranking do Guia) e a parte do coeficiente histórico é uma suposição, explicada na página.</li>
     <li><b>Atualização de 19/12/2026, 01h17 (recordes e quiz).</b> A <b>Página do clube</b> ganhou duas seções feitas com o histórico desde 1960: <b>Recordes</b> (maiores goleadas, jogos com mais gols, mais títulos, mais jogos, melhor aproveitamento, mais gols em uma edição e maiores artilheiros, com filtro Libertadores / Sul-Americana / As duas) e um <b>Quiz</b> de 10 perguntas sorteadas sobre campeões, títulos e anos, com o seu recorde guardado no navegador.</li>
     <li><b>Atualização de 19/12/2026, 00h57 (imagem do sorteio e filtro no confronto direto).</b> Os sorteios simulados de grupos da Libertadores e da Sul-Americana ganharam o botão <b>Gerar imagem</b>: um cartaz 1080×1350 com os 8 grupos, os escudos e os potes, pronto para postar (no celular abre o compartilhamento; no computador baixa o PNG). O <b>Confronto direto</b> ganhou o filtro <b>Libertadores / Sul-Americana / As duas</b>: placar, jogos e comparação de campanhas passam a considerar só a competição escolhida.</li>
     <li><b>Atualização de 19/12/2026, 00h45 (confronto direto).</b> A <b>Página do clube</b> ganhou a seção <b>Confronto direto</b>: escolha dois clubes e veja quantas vezes cada um venceu o outro na Libertadores e na Sul-Americana desde 1960, o placar de cada jogo e a comparação das campanhas (participações, aproveitamento, gols, títulos e melhor campanha). Por padrão o segundo clube é o adversário que o primeiro mais enfrentou. Cada confronto tem link próprio (por exemplo, #clube/Cruzeiro/vs/Boca Juniors), e há um botão para trocar os clubes de lado. Edições com dados incompletos aparecem avisadas abaixo da lista de jogos. Nenhum número mudou.</li>
@@ -5035,6 +5054,98 @@ window.painelBra = (() => {
   fix(document.body);
   new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) { if (nd.nodeType === 1) fix(nd); else if (nd.nodeType === 3 && nd.parentElement) fix(nd.parentElement); } })
     .observe(document.body, {childList: true, subtree: true});
+})();
+</script>
+<style id="f6-r28">
+.r28-ctl{flex-wrap:wrap}
+.r28-ctl input[type=number]{width:72px;font:inherit;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+.r28-chk{display:flex;gap:6px 22px;flex-wrap:wrap;margin:6px 0 4px}
+.r28-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0 16px}
+.r28-k div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+.r28-k small{display:block;color:var(--muted);font-size:.78rem}
+.r28-k b{display:block;font-size:1.35rem;margin:2px 0}
+.r28-k .hi{border-color:var(--side,#d4a62a);box-shadow:inset 0 0 0 1px var(--side,#d4a62a)}
+#r28-t tr.me td{background:color-mix(in srgb,var(--side,#d4a62a) 16%,transparent);font-weight:600}
+#r28-t .up{color:#17803f}#r28-t .dn{color:#b3261e}
+:root[data-theme="dark"] #r28-t .up{color:#5fd08a}:root[data-theme="dark"] #r28-t .dn{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #r28-t .up{color:#5fd08a}:root:not([data-theme="light"]) #r28-t .dn{color:#ff8a80}}
+</style>
+<script>
+/*R28*/const R28 = {"y":{"121":[640,1420,1000,2580,2500,1460,1420,640,2040,2380],"127":[1360,600,2380,680,2080,2700,600,800,2460,1460],"451":[0,1920,1380,1300,560,560,1840,432,25,1572],"435":[1340,2500,1800,1420,800,680,560,1460,840,408],"1062":[600,84,968,108,1460,920,520,1920,1200,1056],"2348":[260,400,572,448,780,300,60,1300,600,220],"126":[108,240,25,408,880,1176,600,960,880,552],"124":[456,732,504,108,960,277,2420,960,576,1180],"1158":[288,264,840,600,616,252,1428,408,1340,880],"2356":[440,664,560,880,448,576,600,520,300,448],"450":[496,520,0,0,0,920,672,260,920,1800],"436":[480,560,108,960,640,252,920,1524,1340,204],"1153":[25,25,1356,600,344,1612,560,384,892,960],"1182":[133,25,520,260,720,448,880,15,260,360],"131":[336,560,732,25,228,760,900,804,229,880],"119":[0,0,1000,520,560,552,1340,336,520,0],"1176":[312,640,920,25,480,440,220,384,440,600],"130":[2580,1420,1260,920,457,0,0,560,360,312],"134":[480,1452,440,520,1548,1840,640,648,0,0],"120":[880,288,312,0,0,0,600,2340,600,457],"3702":[216,400,25,436,205,25,800,640,656,440],"446":[1840,216,0,1032,228,336,0,804,1452,448],"1179":[948,560,520,800,757,520,480,624,560,100],"128":[960,480,108,1960,560,360,156,0,0,600],"135":[108,840,680,0,0,0,0,1128,156,560],"2315":[25,720,108,260,0,408,408,800,260,0],"453":[1452,800,480,480,384,252,0,0,312,0],"1152":[1260,84,25,180,1220,253,328,384,220,180],"438":[0,0,0,660,560,1220,0,0,840,0],"1137":[260,560,133,156,260,25,560,25,520,15],"2994":[476,0,408,708,440,280,15,15,15,600],"2540":[25,25,0,25,220,25,288,260,480,300],"1138":[0,108,0,300,280,15,0,15,360,228],"2546":[180,108,564,25,472,180,424,25,220,344],"460":[840,240,520,0,205,0,408,480,0,204],"1135":[577,1272,180,668,448,228,15,520,15,220],"154":[0,0,0,108,0,520,1249,528,480,0],"442":[216,456,60,1640,480,132,852,156,156,0],"794":[0,0,0,0,1176,260,408,481,0,384],"437":[0,84,260,0,504,0,0,456,0,600],"2323":[60,260,25,25,25,0,0,0,932,15],"2553":[84,140,140,140,0,140,220,260,632,25],"1128":[400,108,25,260,0,156,440,576,0,384],"133":[0,368,0,288,0,0,0,0,288,852],"1139":[496,892,0,0,220,0,180,0,25,688],"3711":[520,180,25,25,260,360,260,560,25,25],"1148":[560,140,560,204,228,480,360,0,0,0],"1142":[108,0,424,133,132,520,204,15,25,440],"1174":[560,25,108,560,25,25,336,15,312,25],"456":[0,0,25,0,204,840,0,560,220,0],"1125":[25,520,0,156,0,25,253,220,15,204],"2318":[168,0,360,25,84,0,204,456,264,132],"2808":[84,264,217,384,25,300,15,140,204,288],"458":[0,0,288,108,560,0,560,204,0,25],"1127":[216,456,132,264,15,424,0,0,0,0],"2807":[25,25,0,25,424,528,15,140,100,25],"2554":[180,25,384,156,228,732,220,25,205,15],"2562":[0,0,0,0,0,15,15,0,312,528],"2365":[0,0,0,0,252,25,0,0,0,828],"1136":[0,0,84,0,0,0,0,0,672,0],"2330":[0,0,0,708,0,0,0,156,0,560],"457":[0,108,0,0,204,0,408,0,0,0],"3700":[0,0,0,108,300,260,25,385,0,180],"3705":[840,133,260,480,156,108,0,15,0,0],"1157":[0,0,288,108,25,181,25,336,360,25],"1064":[0,0,0,0,0,0,0,0,0,840],"118":[0,456,84,456,204,0,0,0,384,25],"445":[168,0,220,84,0,0,181,0,360,0],"473":[0,0,0,0,0,0,0,0,0,720],"452":[0,0,0,140,0,0,288,0,0,336],"144":[0,0,0,0,252,828,0,0,0,0],"1150":[25,240,0,84,0,0,25,25,25,0],"2321":[25,84,108,0,25,15,0,0,156,0],"448":[0,288,1032,0,0,520,0,0,0,0],"7848":[0,0,0,0,0,0,0,0,0,600],"2328":[0,0,0,180,204,0,0,448,0,25],"1462":[0,0,0,0,0,0,800,0,0,0],"439":[520,0,520,0,0,0,0,25,336,0],"790":[0,0,0,0,0,0,0,0,600,0],"2350":[84,280,25,0,0,0,15,25,25,15],"129":[0,0,0,0,228,672,0,0,0,0],"2329":[0,84,0,156,0,25,336,0,0,180],"2352":[108,108,25,0,0,0,180,204,15,0],"125":[0,0,0,0,0,180,504,0,0,0],"2320":[108,0,0,0,0,0,0,0,0,361],"2840":[0,0,0,0,0,0,0,0,25,400],"2813":[0,0,25,0,220,84,0,15,15,220],"1149":[0,300,25,400,0,15,15,204,0,0],"2827":[0,0,0,0,15,0,60,25,156,180],"2359":[0,0,0,0,0,0,0,360,84,15],"2358":[108,0,180,180,25,15,220,220,0,25],"1131":[0,0,0,0,0,0,0,0,408,15],"2326":[0,0,156,264,180,252,0,132,0,0],"1162":[0,0,108,0,0,15,0,0,432,0],"3707":[168,25,108,84,0,60,60,0,0,0],"2810":[25,25,0,25,0,0,25,15,140,229],"459":[264,0,0,0,336,0,0,0,0,0],"3706":[168,108,108,108,15,0,25,180,180,25],"1175":[432,216,25,60,15,15,25,109,25,15],"1193":[0,0,0,0,0,156,0,360,0,0],"1155":[0,25,204,25,15,0,0,0,0,336],"3701":[0,108,0,60,0,0,84,0,25,84],"2825":[0,0,0,0,132,132,100,84,15,15],"441":[0,0,108,240,0,336,0,0,132,0],"151":[0,0,0,60,0,0,336,0,0,0],"1154":[108,216,0,0,0,0,15,15,0,180],"2360":[25,25,264,0,25,204,0,15,15,0],"10487":[0,0,0,0,0,0,15,384,15,0],"2337":[0,0,0,0,0,15,440,0,25,0],"2361":[192,216,0,0,0,0,25,0,205,108],"1156":[0,0,0,108,156,0,220,25,15,0],"2818":[60,84,108,280,0,15,108,0,0,0],"10476":[0,0,0,0,0,0,0,0,0,288],"17760":[0,0,0,0,0,0,0,0,320,15],"440":[0,0,0,0,0,0,0,336,0,0],"2369":[0,0,0,25,15,15,0,15,264,0],"2811":[0,180,108,0,0,25,260,0,25,15],"1183":[108,108,0,156,0,0,0,84,108,0],"10013":[0,300,25,108,0,0,0,0,15,140],"2541":[0,0,0,0,25,25,132,132,0,0],"449":[0,157,0,0,0,156,0,0,0,0],"444":[0,0,0,0,0,0,344,0,0,0],"2325":[108,108,0,0,0,277,0,15,15,0],"2814":[0,0,0,0,0,0,0,25,0,0],"2353":[0,0,0,0,0,0,0,0,0,229],"2351":[0,0,132,336,0,156,15,0,0,0],"455":[504,760,0,109,0,0,0,0,0,0],"1134":[0,0,480,0,180,15,0,0,0,0],"2319":[440,0,0,0,0,0,0,0,157,0],"15702":[0,0,0,0,0,140,0,0,0,60],"2331":[0,0,0,0,15,0,15,140,0,15],"2812":[0,260,320,0,25,25,0,0,0,0],"3710":[0,84,220,25,0,0,0,0,0,0],"20960":[0,0,0,0,0,0,0,180,0,15],"2138":[0,0,0,0,15,252,0,0,0,0],"136":[0,0,0,0,0,0,0,0,180,0],"2564":[0,0,0,60,0,0,0,0,156,0],"1177":[216,192,108,180,0,15,0,0,0,0],"476":[0,0,0,0,0,0,0,0,0,156],"434":[108,0,0,0,0,0,132,0,0,0],"132":[432,25,108,0,0,0,0,0,0,0],"2336":[0,0,0,0,0,0,181,0,0,0],"1141":[0,0,0,0,0,0,0,156,0,0],"2432":[0,0,0,0,0,0,0,0,0,132],"3832":[0,0,0,0,180,0,0,0,0,0],"2555":[108,192,84,264,84,0,25,15,0,0],"1184":[0,0,0,60,228,0,0,0,0,0],"2560":[0,0,0,0,0,0,0,0,0,108],"2806":[100,60,180,108,0,0,25,0,0,0],"1187":[0,0,0,0,0,0,0,133,0,15],"10111":[0,0,0,0,0,132,0,0,0,0],"10491":[0,0,0,0,0,0,156,0,0,0],"2327":[0,0,84,0,15,156,0,0,0,0],"2805":[260,0,480,0,0,0,0,0,0,0],"2371":[0,0,0,0,220,0,0,0,0,0],"2324":[0,25,300,0,0,0,0,0,0,0],"2550":[0,0,60,180,0,0,15,0,0,0],"2542":[0,0,0,0,25,132,0,0,0,0],"3704":[0,108,60,0,60,15,15,0,0,15],"1181":[0,0,0,0,0,132,15,0,0,0],"123":[408,0,0,0,0,0,0,0,0,0],"139":[312,0,0,0,0,0,0,0,0,0],"2333":[0,25,0,0,0,0,0,0,0,0],"16847":[0,0,0,0,0,0,0,84,0,0],"15708":[0,0,0,0,0,0,0,84,0,0],"2559":[60,0,0,0,0,0,0,0,0,0],"2363":[0,0,0,25,0,0,0,0,0,0],"2357":[0,0,0,264,15,0,0,0,0,0],"2544":[0,0,0,0,0,15,0,0,0,0],"2824":[0,108,108,84,15,0,0,0,0,0],"2817":[0,0,0,108,84,0,0,0,0,0],"1144":[84,0,156,0,0,0,15,25,0,0],"2362":[25,216,156,0,0,0,0,0,0,0],"3709":[0,0,216,0,25,15,0,0,0,0],"3875":[25,0,0,0,0,0,0,0,0,0],"3637":[0,0,0,0,0,0,0,25,15,0],"2140":[0,0,0,0,0,0,0,0,15,25],"1992":[0,0,0,0,0,0,0,0,15,15],"1151":[0,0,0,0,0,0,0,15,0,0],"2539":[0,108,84,0,15,0,0,0,0,0],"10492":[0,0,0,0,0,0,0,15,15,0],"17762":[0,0,0,0,0,0,0,15,15,0],"2355":[0,0,0,132,0,25,0,0,0,0],"1126":[0,0,0,60,15,0,0,0,0,0],"10011":[0,0,0,0,15,0,15,0,0,0],"3699":[180,0,0,0,0,0,0,0,0,0],"2316":[0,0,0,0,0,0,25,0,0,0],"2370":[0,0,0,0,0,0,25,0,0,0],"2819":[108,0,0,0,0,0,0,0,0,0],"2551":[0,0,0,0,15,0,0,0,0,0],"1159":[0,0,0,0,15,0,0,0,0,0],"1180":[25,0,0,0,0,0,0,0,0,0],"2545":[25,0,60,0,0,0,0,0,0,0],"2823":[0,0,0,60,0,0,0,0,0,0],"1189":[0,0,132,0,0,0,0,0,0,0],"1186":[0,0,108,0,0,0,0,0,0,0],"1178":[0,216,0,0,0,0,0,0,0,0],"2317":[0,240,0,0,0,0,0,0,0,0],"1133":[0,108,0,0,0,0,0,0,0,0],"2354":[0,192,0,0,0,0,0,0,0,0],"2557":[0,84,0,0,0,0,0,0,0,0],"2809":[108,0,0,0,0,0,0,0,0,0],"null":[60,0,0,0,0,0,0,0,0,0],"2558":[84,0,0,0,0,0,0,0,0,0],"1160":[192,0,0,0,0,0,0,0,0,0],"1140":[192,0,0,0,0,0,0,0,0,0]},"avg":[25.0,258.0,555.0,870.0,1352.0,1888.0,2460.0],"v":[0.0,1.3,3.4,4.3,6.6,6.4,8.0],"e":[0.0,1.4,2.2,3.0,3.1,4.4,3.0]};/*R28fim*/
+window.ranking28 = (() => {
+  if (typeof DATA === 'undefined' || !document.getElementById('r28-c')) return null;
+  const LIB = {camp: 1000, vice: 500, semi: 300, quartas: 200, oitavas: 100, grupos: 100, v: 80, e: 40, pre: 25},
+    SUL = {camp: 600, vice: 300, semi: 180, quartas: 120, oitavas: 60, grupos: 60, v: 48, e: 24, pre: 15};
+  const ST = [['Só a fase preliminar', 0], ['Fase de grupos', 1], ['Oitavas (ou playoff)', 2], ['Quartas', 3], ['Semifinal', 4], ['Vice-campeão', 5], ['Campeão', 6]];
+  const SHIFT = 0.82, HIST = 0.05;     // fatia do bônus e do resíduo que sobra na janela nova; fatia de 2017 que passa para o histórico
+  const f0 = v => Math.round(v).toLocaleString('pt-BR'), f1 = v => (Math.round(v * 10) / 10).toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const $ = id => document.getElementById(id);
+  const WT = y => 1 - 0.1 * (2026 - y), YS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+  const rows = DATA.ranking.map(r => {
+    const y = (R28.y && R28.y[r.id]) || YS.map(() => 0);
+    const soma = YS.reduce((s, a, i) => s + WT(a) * y[i], 0), resid = r.d - soma;
+    const novo = YS.reduce((s, a, i) => s + (WT(a) - 0.1) * y[i], 0) + resid * SHIFT;
+    const bonus = Math.max(0, r.b - r.h - r.d) * SHIFT;
+    return {r, id: r.id, n: r.n, c: r.c, hoje: r.b, pos: r.p, base: r.h + HIST * y[0] + novo + bonus, e27: 0};
+  });
+  const byId = new Map(rows.map(x => [String(x.id), x]));
+  function pts28(cup, k, v, e){
+    const T = cup ? SUL : LIB; if (k === 0) return T.pre;
+    let t = T.grupos; if (k >= 2) t += T.oitavas; if (k >= 3) t += T.quartas; if (k >= 4) t += T.semi;
+    if (k === 6) t += T.camp; else if (k === 5) t += T.vice;
+    return t + v * T.v + e * T.e;
+  }
+  const sel = $('r28-c'), kEl = $('r28-k'), sEl = $('r28-s'), vEl = $('r28-v'), eEl = $('r28-e'), nEl = $('r28-n'), pEl = $('r28-p');
+  [...rows].sort((a, b) => a.pos - b.pos).forEach(x => sel.add(new Option(x.n + ' (' + x.c + ')', x.id)));
+  ST.forEach(([t, k]) => sEl.add(new Option(t, k)));
+  const padrao = () => { const k = +sEl.value; vEl.value = Math.round((R28.v || [])[k] || 0); eEl.value = Math.round((R28.e || [])[k] || 0); if (k === 0) { vEl.value = 0; eEl.value = 0; } };
+  let proj = null;
+  function aplicaProj(){
+    rows.forEach(x => { x.e27 = 0; });
+    const P = window.projLib && window.projLib.get(); if (!P || !P.cnt) return false;
+    const n = P.z.n || 1, avg = R28.avg || [];
+    P.cnt.forEach((c, t) => { const x = rows.find(z => z.n === t.n && (!t.c || z.c === t.c)) || rows.find(z => z.n === t.n); if (!x) return;
+      let e = 0; for (let k = 0; k <= 6; k++) e += (c[k] - (k < 6 ? c[k + 1] : 0)) / n * (avg[k] || 0); x.e27 = e; });
+    proj = n; return true;
+  }
+  function calc(){
+    const me = byId.get(sel.value), copa = kEl.value, k = +sEl.value;
+    sEl.disabled = vEl.disabled = eEl.disabled = !copa;
+    const v = Math.max(0, +vEl.value || 0), e = Math.max(0, +eEl.value || 0);
+    const meu = (copa === '' ? 0 : pts28(+copa, k, v, e)) + (nEl.checked ? 25 : 0);
+    const usaProj = pEl.checked && proj;
+    const all = rows.map(x => ({x, t27: x === me ? meu : (usaProj ? x.e27 : 0)})).map(o => ({...o, tot: o.x.base + o.t27}));
+    all.sort((a, b) => b.tot - a.tot || a.x.pos - b.x.pos);
+    all.forEach((o, i) => { o.p28 = i + 1; });
+    const o = all.find(z => z.x === me), antes = me.pos, dif = antes - o.p28;
+    const viz = (i, nome) => all[i] ? `${esc(all[i].x.n)} (${f0(all[i].tot)})` : '–';
+    const seta = d => d > 0 ? `<span class="up">▲ ${d}</span>` : d < 0 ? `<span class="dn">▼ ${-d}</span>` : '=';
+    $('r28-out').innerHTML = `<div class="r28-k">
+      <div><small>Ranking 2027 (hoje)</small><b>${f0(me.hoje)}</b><small>Posição #${antes}</small></div>
+      <div><small>2028 sem pontos novos</small><b>${f0(me.base)}</b><small>só a janela andando: 2017 sai e os outros anos perdem peso</small></div>
+      <div><small>Pontos em 2027</small><b>${f0(o.t27)}</b><small>${copa === '' ? 'sem copa' : (copa === '0' ? 'Libertadores' : 'Sul-Americana') + ', ' + ST[k][0]}${nEl.checked ? ' + título nacional' : ''}</small></div>
+      <div class="hi"><small>Ranking 2028 estimado</small><b>${f0(o.tot)}</b><small>Posição #${o.p28} ${seta(dif)}</small></div>
+      <div><small>Logo acima</small><b>${o.p28 > 1 ? f0(all[o.p28 - 2].tot - o.tot) : '–'}</b><small>${o.p28 > 1 ? 'pontos de diferença para ' + esc(all[o.p28 - 2].x.n) : 'líder do ranking'}</small></div>
+      <div><small>Logo abaixo</small><b>${all[o.p28] ? f0(o.tot - all[o.p28].tot) : '–'}</b><small>${all[o.p28] ? 'pontos de vantagem sobre ' + esc(all[o.p28].x.n) : 'último colocado'}</small></div></div>`;
+    const top = all.slice(0, 20); if (!top.includes(o)) top.push(o);
+    $('r28-t').tBodies[0].innerHTML = top.map(z => `<tr class="${z.x === me ? 'me' : ''}"><td class="pos">${z.p28}</td><td class="l"><div class="clubcell">${crest(z.x.n, z.x.c)}<div><a class="cl-link" href="#clube/${encodeURIComponent(z.x.n)}"><b>${esc(z.x.n)}</b></a></div></div></td><td>${f0(z.x.hoje)}</td><td>${f0(z.t27)}</td><td class="big">${f0(z.tot)}</td><td>${z.x.pos}º → ${z.p28}º ${seta(z.x.pos - z.p28)}</td></tr>`).join('');
+    $('r28-pn').textContent = usaProj ? 'Os outros clubes somam os pontos esperados na Libertadores 2027 (' + proj.toLocaleString('pt-BR') + ' edições simuladas). Sul-Americana e campeões nacionais dos outros clubes não entram.' : 'Sem a projeção, os outros clubes ficam sem pontos em 2027: o resultado mostra só o efeito da janela andando e o que o clube escolhido faz.';
+  }
+  $('r28-nt').textContent = 'Como é feita a estimativa: cada campanha de 2017 a 2026 foi recalculada com a tabela de pontos acima (bate exatamente com o ranking do Guia em 130 de 307 clubes; a diferença média é de 24 pontos). Em 2028 o ano de 2027 vale 100%, 2026 vale 90% e assim por diante, e 2017 sai da janela. A Conmebol não publica como o coeficiente histórico absorve um ano que sai; o Guia supõe 5% dos pontos de 2017. É uma estimativa, não o cálculo oficial.';
+  [sel, kEl, vEl, eEl, nEl].forEach(el => el.addEventListener('change', calc));
+  sEl.addEventListener('change', () => { padrao(); calc(); }); kEl.addEventListener('change', () => { padrao(); calc(); });
+  vEl.addEventListener('input', calc); eEl.addEventListener('input', calc);
+  pEl.addEventListener('change', () => {
+    if (!pEl.checked) { calc(); return; }
+    if (aplicaProj()) { calc(); return; }
+    $('r28-pn').textContent = 'Simulando 10 mil Libertadores…'; pEl.disabled = true;
+    if (window.projLib) window.projLib.run();
+    const t0 = Date.now(), iv = setInterval(() => { if ((window.projLib && window.projLib.get() && window.projLib.get().cnt) || Date.now() - t0 > 60000) { clearInterval(iv); pEl.disabled = false; if (!aplicaProj()) { pEl.checked = false; } calc(); } }, 500);
+  });
+  const quem = window.meuClube && window.meuClube.get ? window.meuClube.get() : null;
+  const ini = rows.find(x => x.n === (quem || 'Cruzeiro')) || rows[0]; sel.value = ini.id;
+  kEl.value = '0'; sEl.value = '1'; padrao(); calc();
+  return {rows, calc, pts28, get proj(){ return proj; }};
 })();
 </script>
 <style id="f6-rec">
