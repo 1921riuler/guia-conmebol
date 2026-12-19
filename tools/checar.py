@@ -112,7 +112,13 @@ setTimeout(() => {
           clk('gm-copa'); let rod = 0;
           while ((J.S.fase === 'pre' || J.S.fase === 'pos') && rod++ < 40) {
             if (J.S.fase === 'pos') { clk('gm-prox'); continue; }
-            if (!clk('gm-jogar')) { clk('gm-auto'); if (!clk('gm-jogar')) { bom = false; det += ' sem como escalar'; break; } } }
+            if (!clk('gm-jogar')) { clk('gm-auto'); if (!clk('gm-jogar')) { bom = false; det += ' sem como escalar'; break; } }
+            if (J.S.fase !== 'live') { bom = false; det += ' jogo ao vivo não abriu'; break; }
+            if (!window.__vivo) { window.__vivo = 1; clk('gm-pausa');
+              if (!document.getElementById('gm-retoma')) { bom = false; det += ' sem pausa'; }
+              else { const b1 = body.querySelector('[data-b="1"]'), s0 = body.querySelector('[data-s="0"]'); if (b1 && s0 && J.S.bn[1] && !J.S.bn[1].les && !J.S.bn[1].sus) { s0.click(); body.querySelector('[data-b="1"]').click(); if (J.S.M.subs !== 1) { bom = false; det += ' substituição não contou'; } } clk('gm-retoma'); J.S.M.vel = 4; }
+              window.__vivo = 0; }
+            clk('gm-ate-fim'); }
           if (J.S.fase !== 'fim' || !body.querySelector('.gm-res2')) { bom = false; det += ' copa não terminou (' + J.S.fase + ',' + rod + ')'; break; }
           (fim[copa] = fim[copa] || []).push(J.S.T.k); clk('gm-rejogar'); }
         // sorteio só traz clubes que jogaram a copa escolhida naquele ano

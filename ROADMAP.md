@@ -42,7 +42,7 @@ Medição (Chrome com CPU 4× mais lenta, simulando celular): JavaScript na carg
 - [x] Link compartilhável do sorteio simulado
 - [x] Busca única de clube ("onde ele está" nas duas copas)
 - [x] Celular: ranking sem rolagem lateral, grupos em 2 colunas, topo compacto
-- [ ] Celular: globo do sorteio ao vivo e confrontos da pré mais compactos; 320px ainda passa até 23px da largura
+- [x] Celular: nada passa da largura em 320px (colunas com min(100%,…)), áreas de toque maiores, foco visível, tabelas rolantes alcançáveis pelo teclado, contraste aprovado no axe-core (claro e escuro)
 - [x] Acessibilidade e contraste dos rótulos de pote no modo escuro
 - [x] Revisar os quadros novos no modo escuro
 
@@ -79,3 +79,6 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [x] Jogo "Monte seu time" (Libertadores ou Sul-Americana): sorteio só de clubes que jogaram a copa no ano; 233 elencos históricos (ogol.com.br, 1963-2026) + 73 de hoje; 11 titulares + 5 reservas, capitão, entrosamento, tática, cansaço, lesão, expulsão; copa jogo a jogo; adversários de todas as épocas ou de hoje; conquistas e recorde local. Código em `tools/jogo/` (`jogo.js`, `jogo.css`, `aplicar.py`; dados: `slugs.py`, `montar_ogol.py`, `elencos.py --gravar`). **Falta:** link de desafio do jogo; conferir notas estimadas (zagueiro/lateral nem sempre separados); mais clubes fora do ogol (34 sem endereço).
 - [ ] Viagens e altitude
 - [x] Recordes e quiz do histórico (seções Recordes e Quiz na Página do clube)
+
+- [x] Jogo ao vivo: cronômetro, pausa para até 5 substituições, tática, intervalo, lesão e expulsão durante a partida
+- [ ] UX em etapas (pedido de 19/12): 1) celular e acessibilidade (feito) · 2) velocidade de abertura (carregar jogo/projeções sob demanda) · 3) primeira tela e navegação · 4) compartilhar e voltar (desafio do jogo, imagem, clube favorito)

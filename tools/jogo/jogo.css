@@ -94,3 +94,10 @@ div.gm-sl{cursor:default}
 .gm-bar{background:color-mix(in srgb,var(--fg) 12%,transparent)}
 
 .gm-h2{margin:14px 0 8px;font-size:1.05rem}
+
+.gm-rel{display:flex;align-items:center;gap:12px;margin:0 0 10px}.gm-rel b{font-size:1.8rem;min-width:70px;font-variant-numeric:tabular-nums}.gm-rel .gm-bar{flex:1;height:10px}.gm-rel span{font-size:.82rem;color:var(--muted);min-width:84px;text-align:right}
+.gm-pausa{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#f0883e 18%,var(--surface));border:2px solid #f0883e}.gm-pausa span{font-size:.86rem}
+.gm-int{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.88rem;color:var(--muted);min-height:32px}.gm-int input{width:18px;height:18px}
+.gm-ev li.les,.gm-ev li.verm{border-left-color:#9a6700;color:var(--muted)}.gm-ev li.sub{border-left-color:#0969da}
+.gm-ev li.nada{color:var(--muted)}
+@media(max-width:860px){.gm-live>:first-child{order:2}}
