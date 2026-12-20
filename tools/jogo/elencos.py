@@ -174,6 +174,50 @@ def historicos():
         e['copas'] = [c for c in (0, 1) if e['clube'] in S.get((c, e['ano']), ())]
     return [e for e in out if e['copas']]
 
+def libertadores2026():
+    """Estrutura real da Libertadores 2026 a partir de historico.json: confrontos da pré (fases 1 a 3), 8 grupos reais e,
+    para cada vaga de grupo vinda da pré, o confronto da Fase 3 que a decidiu. Referência a clube = nome; a vencedor de confronto = número."""
+    h = json.load(open(RAIZ / 'historico.json', encoding='utf8')); cl = h['cl']; ph = h['ph']
+    rows = [r for r in h['m'] if r[0] == 0 and r[1] == 2026]
+    ties, idx, where = [], {}, {}
+    for r in rows:
+        if ph[r[2]] != 'pre': continue
+        key = frozenset((r[3], r[4]))
+        if key in idx: continue
+        a, b = r[3], r[4]; ra, rb = where.get(a), where.get(b)
+        fase = 1 + max([ties[x]['ph'] for x in (ra, rb) if x is not None] or [0])
+        ties.append({'ph': fase, 'a': ra if ra is not None else cl[a][0], 'b': rb if rb is not None else cl[b][0]}); idx[key] = len(ties) - 1
+        where[a] = where[b] = len(ties) - 1
+    grp = [r for r in rows if ph[r[2]] == 'grupos']
+    adj = {}
+    for r in grp: adj.setdefault(r[3], set()).add(r[4]); adj.setdefault(r[4], set()).add(r[3])
+    seen, grupos = set(), []
+    for k in adj:
+        if k in seen: continue
+        st, comp = [k], set()
+        while st:
+            x = st.pop()
+            if x in comp: continue
+            comp.add(x); st += list(adj[x])
+        seen |= comp; grupos.append(sorted(comp, key=lambda x: cl[x][0]))
+    pre_cl = set(where)
+    G = [[(where[k] if k in pre_cl else cl[k][0]) for k in g] for g in grupos]
+    # fase = 3 menos a distância até uma vaga de grupo (quem alimenta a fase de grupos é a Fase 3)
+    alimenta = {}
+    for i, t in enumerate(ties):
+        for x in (t['a'], t['b']):
+            if isinstance(x, int): alimenta.setdefault(x, []).append(i)
+    vaga = {x for g in G for x in g if isinstance(x, int)}
+    memo = {}
+    def dist(i):
+        if i in memo: return memo[i]
+        pais = alimenta.get(i, [])
+        memo[i] = 0 if i in vaga and not pais else 1 + max(dist(p) for p in pais)
+        return memo[i]
+    for i, t in enumerate(ties): t['ph'] = 3 - dist(i)
+    paises = {cl[k][0]: cl[k][1] for r in rows for k in (r[3], r[4])}
+    return {'pre': ties, 'grupos': G, 'paises': paises}
+
 def montar():
     import numpy as np
     PL, PJ, DATA = dados_do_guia(); S = participacao()
@@ -201,7 +245,7 @@ def montar():
     opp = [[r['n'], r['c'], v[0], v[1]] for r, v in opp]
     pj = {k: PJ[k] for k in ('mu', 'casa', 'alt', 'sig')}
     alt = {n: v[1] for n, v in PJ['t'].items() if v[1] >= 1500}
-    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj}
+    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r26': libertadores2026()}
 
 def main():
     import sys, re
