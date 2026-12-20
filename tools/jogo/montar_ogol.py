@@ -7,6 +7,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 h = json.load(open(RAIZ / 'historico.json', encoding='utf8')); cl = h['cl']
 S = json.load(open(Path(__file__).parent / 'slugs_ogol.json', encoding='utf8'))
 cand = json.load(open(Path(__file__).parent / 'cand_semis.json'))
+try: cand += json.load(open(Path(__file__).parent / 'cand_quartas.json'))   # clubes que caíram nas quartas
+except FileNotFoundError: pass
 CUPN = ['Libertadores', 'Sul-Americana']
 SAIDA = RAIZ / 'dados' / 'elencos_ogol.json'
 try: feito = {e['id']: e for e in json.load(open(SAIDA, encoding='utf8'))['elencos']}
@@ -61,7 +63,7 @@ for n, d in enumerate(lista, 1):
             else: pos[id(p)] = 'ZAG'
     for p in el:
         jog.append({'n': p['n'], 'p': pos[id(p)], 'nota': nota(p, pos[id(p)], mx, bonus), 'id': (re.findall(r'(\d+)', p['url']) or [p['url']])[-1]})
-    camp = ('Campeão da ' + d['camp'][0] if d.get('camp') else 'Finalista' if d['ph'] == 8 else 'Semifinalista') + (' ' + str(d['ano']))
+    camp = ('Campeão da ' + d['camp'][0] if d.get('camp') else 'Finalista' if d['ph'] == 8 else 'Semifinalista' if d['ph'] == 7 else 'Quartas de final') + (' ' + str(d['ano']))
     feito[eid] = {'id': eid, 'clube': d['nome'], 'ano': d['ano'], 'pais': d['pais'], 'campanha': camp, 'conf': 'O', 'jogadores': jog}
     json.dump({'v': 1, 'elencos': list(feito.values())}, open(SAIDA, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(n, '/', len(lista), eid, len(jog), flush=True)

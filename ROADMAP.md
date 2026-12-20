@@ -88,3 +88,4 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [x] "Jogos que faltam" saiu da página em 20/12/2026: nenhuma decisão nacional em aberto (Copa Colombia: Once Caldas campeão). O motor continua no código, oculto, e os resultados seguem valendo nos potes.
 - [x] UX etapa 3: painel "Comece por aqui" na Libertadores (busca visível, atalhos, última novidade).
 - [x] UX etapa 4: desafio do jogo por link (mesmos sorteios), imagem do resultado, botão "Este é o meu clube".
+- [x] Jogo: elencos das quartas de final (233 → 384 históricos). Faltam os 34 clubes sem endereço no ogol e os elencos curtos.
