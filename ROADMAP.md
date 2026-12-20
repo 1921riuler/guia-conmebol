@@ -89,3 +89,4 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [x] UX etapa 3: painel "Comece por aqui" na Libertadores (busca visível, atalhos, última novidade).
 - [x] UX etapa 4: desafio do jogo por link (mesmos sorteios), imagem do resultado, botão "Este é o meu clube".
 - [x] Jogo: elencos das quartas de final (233 → 384 históricos). Faltam os 34 clubes sem endereço no ogol e os elencos curtos.
+- [x] Jogo: modo "Time pronto" (elenco de um clube-temporada) e painel de participantes e artilharia da copa.

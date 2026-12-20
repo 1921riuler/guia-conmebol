@@ -99,8 +99,10 @@ setTimeout(() => {
     { const J = window.jogoCopa; let det = '', bom = !!J;
       if (J) { const body = document.getElementById('gm-body'), clk = id => { const e = document.getElementById(id); if (e && !e.disabled) { e.click(); return true; } return false; };
         const fim = {};
-        for (const copa of [0, 1, 0, 1]) {
-          document.querySelector('#gm-body [data-copa="' + copa + '"]').click(); clk('gm-ini');
+        for (const [copa, modo] of [[0, 'd'], [1, 'd'], [0, 'd'], [1, 'd'], [0, 'p'], [1, 'p']]) {
+          document.querySelector('#gm-body [data-copa="' + copa + '"]').click(); document.querySelector('#gm-body [data-modo="' + (modo === 'p' ? 'pronto' : 'draft') + '"]').click();
+          if (modo === 'p') { const op = document.querySelector('#gm-tp-l option'); if (!op) { bom = false; det += ' sem lista de times'; break; } document.getElementById('gm-tp').value = op.value; }
+          clk('gm-ini');
           let g = 0, mal = 0;
           while (J.S.fase === 'draft' && g++ < 80) {
             const bs = [...body.querySelectorAll('.gm-pl:not([disabled])')];
@@ -110,7 +112,8 @@ setTimeout(() => {
           if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
           if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
           if (new Set(J.S.st.concat(J.S.bn).map(x => x.k)).size !== 16) { bom = false; det += ' jogador repetido no time'; break; }
-          { const sq = J.sequencia(J.S.seed, copa); if (J.S.ordem.join() !== sq.join()) { bom = false; det += ' sorteio fora da semente'; break; } }
+          if (modo === 'p') { if (!J.S.pronto || J.S.st.some(x => !x) || J.S.bn.some(x => !x) || !J.S.pronto.copas.includes(copa)) { bom = false; det += ' time pronto incompleto'; break; } }
+          if (modo === 'd') { const sq = J.sequencia(J.S.seed, copa); if (J.S.ordem.join() !== sq.join()) { bom = false; det += ' sorteio fora da semente'; break; } }
           for (const f of ['352', '4231', '532', '433']) { const ch = body.querySelector('[data-form="' + f + '"]'); if (!ch) { bom = false; det += ' sem chip ' + f; break; } ch.click();
             const sl = J.S.st; if (sl.some(x => !x) || new Set(sl).size !== 11) { bom = false; det += ' formação ' + f + ' perdeu jogador'; break; } }
           clk('gm-copa'); let rod = 0;
@@ -126,10 +129,13 @@ setTimeout(() => {
               window.__vivo = 0; }
             clk('gm-ate-fim'); }
           if (J.S.fase !== 'fim' || !body.querySelector('.gm-res2')) { bom = false; det += ' copa não terminou (' + J.S.fase + ',' + rod + ')'; break; }
-          { const lk = J.linkJogo('Ana'), m = lk.match(/\?jogo=([01])([th])([0-9a-z]+)&de=Ana&k=(\d)&pts=(\d+)&nota=[\d.]+#jogos$/); if (!m || +m[1] !== copa) { bom = false; det += ' link de desafio inválido'; }
+          { const lk = J.linkJogo('Ana'), m = lk.match(/\?jogo=([01])([th])([0-9a-z]+)(?:&tp=[^&]+)?&de=Ana&k=(\d)&pts=(\d+)&nota=[\d.]+#jogos$/); if (!m || +m[1] !== copa) { bom = false; det += ' link de desafio inválido'; }
             if (copa === 0 && !R.jogo_imagem) { J.imagem().then(bl => { ok('jogo_imagem', bl && bl.size > 3000, bl ? bl.size + ' bytes' : 'sem imagem'); document.title = 'RESULTADO ' + JSON.stringify(R); }, e => { ok('jogo_imagem', false, String(e)); document.title = 'RESULTADO ' + JSON.stringify(R); }); }
             if (!document.getElementById('gm-cop') || !document.getElementById('gm-img') || !document.getElementById('gm-nome')) { bom = false; det += ' botões de desafio ausentes'; } }
+          { const nart = Object.keys(J.S.T.art || {}).length; if (nart < 5) { bom = false; det += ' artilharia vazia (' + nart + ')'; }
+            const pa = body.querySelector('[data-pn="art"]'), pp = body.querySelector('[data-pn="part"]'); if (!pa || !pp) { bom = false; det += ' sem painel da copa'; } else { pp.click(); const ng = body.querySelectorAll('.gm-pn-g .tbl').length; if (ng !== 8) { bom = false; det += ' participantes: ' + ng + ' grupos'; } body.querySelector('[data-pn="art"]').click(); if (!body.querySelector('.gm-pn tbody tr')) { bom = false; det += ' tabela de artilheiros vazia'; } } }
           (fim[copa] = fim[copa] || []).push(J.S.T.k); clk('gm-rejogar'); }
+        { const dd = document.querySelector('#gm-body [data-modo="draft"]'); if (dd) dd.click(); }
         // sorteio só traz clubes que jogaram a copa escolhida naquele ano
         for (const c of [0, 1]) { const n = J.pool.filter(e => e.copas.includes(c)).length; if (n < 8) { bom = false; det += ' poucos elencos na copa ' + c; } }
         det += ' campanhas ' + JSON.stringify(fim); }

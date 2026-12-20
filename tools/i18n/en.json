@@ -1080,5 +1080,22 @@
   "Este é o meu clube": "This is my club",
   "★ Seu clube": "★ Your club",
   "{clube} agora é o seu clube. Ele abre em Meu clube e no painel da primeira tela.": "{clube} is now your club. It opens in My club and in the first-screen panel.",
-  ", pote {n}": ", pot {n}"
+  ", pote {n}": ", pot {n}",
+  "Como montar o time?": "How do you want to build your team?",
+  "Sorteio jogador a jogador": "Player-by-player draw",
+  "16 escolhas entre elencos sorteados, com 3 pulos": "16 picks from drawn squads, with 3 skips",
+  "Time pronto": "Ready-made team",
+  "Jogue com o elenco de um clube e ano, como Boca Juniors 2002": "Play with the squad of a club and year, like Boca Juniors 2002",
+  "Clube e ano (digite e escolha na lista)": "Club and year (type and pick from the list)",
+  "Ex.: Boca Juniors 2002": "E.g. Boca Juniors 2002",
+  "Escolha um time da lista, por exemplo Boca Juniors 2002.": "Pick a team from the list, for example Boca Juniors 2002.",
+  "Participantes": "Participants",
+  "Participantes e artilharia": "Participants and top scorers",
+  "<th>#</th><th class=\"l\">Jogador</th><th class=\"l\">Time</th><th>Gols</th>": "<th>#</th><th class=\"l\">Player</th><th class=\"l\">Team</th><th>Goals</th>",
+  "<th class=\"l\">Grupo ": "<th class=\"l\">Group ",
+  "<th>P</th><th>J</th><th>SG</th>": "<th>Pts</th><th>P</th><th>GD</th>",
+  ": confrontos</h4>": ": ties</h4>",
+  "Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador.": "Goals for the other teams come from each club’s squad, drawn by each player’s attacking strength.",
+  "Ainda não há gols na copa.": "There are no goals in the cup yet.",
+  "Atacante do ": "Forward of "
 }

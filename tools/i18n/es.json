@@ -1044,5 +1044,22 @@
   "Este é o meu clube": "Este es mi club",
   "★ Seu clube": "★ Tu club",
   "{clube} agora é o seu clube. Ele abre em Meu clube e no painel da primeira tela.": "{clube} ahora es tu club. Se abre en Mi club y en el panel de la primera pantalla.",
-  ", pote {n}": ", bombo {n}"
+  ", pote {n}": ", bombo {n}",
+  "Como montar o time?": "¿Cómo armar el equipo?",
+  "Sorteio jogador a jogador": "Sorteo jugador a jugador",
+  "16 escolhas entre elencos sorteados, com 3 pulos": "16 elecciones entre plantillas sorteadas, con 3 saltos",
+  "Time pronto": "Equipo listo",
+  "Jogue com o elenco de um clube e ano, como Boca Juniors 2002": "Juega con la plantilla de un club y año, como Boca Juniors 2002",
+  "Clube e ano (digite e escolha na lista)": "Club y año (escribe y elige de la lista)",
+  "Ex.: Boca Juniors 2002": "Ej.: Boca Juniors 2002",
+  "Escolha um time da lista, por exemplo Boca Juniors 2002.": "Elige un equipo de la lista, por ejemplo Boca Juniors 2002.",
+  "Participantes": "Participantes",
+  "Participantes e artilharia": "Participantes y goleadores",
+  "<th>#</th><th class=\"l\">Jogador</th><th class=\"l\">Time</th><th>Gols</th>": "<th>#</th><th class=\"l\">Jugador</th><th class=\"l\">Equipo</th><th>Goles</th>",
+  "<th class=\"l\">Grupo ": "<th class=\"l\">Grupo ",
+  "<th>P</th><th>J</th><th>SG</th>": "<th>Pts</th><th>PJ</th><th>DG</th>",
+  ": confrontos</h4>": ": cruces</h4>",
+  "Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador.": "Los goles de los demás equipos salen de las plantillas de cada club, sorteados según la fuerza ofensiva de cada jugador.",
+  "Ainda não há gols na copa.": "Todavía no hay goles en la copa.",
+  "Atacante do ": "Delantero de "
 }
