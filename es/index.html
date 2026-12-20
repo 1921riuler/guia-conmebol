@@ -688,7 +688,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
   <button type="button" class="sug-open sug-side" hidden>Sugerencias</button>
   <nav class="lang-sw" aria-label="Idioma"><a href="https://1921riuler.github.io/guia-conmebol/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="https://1921riuler.github.io/guia-conmebol/es/" hreflang="es" lang="es" data-l="es" aria-current="page">ES</a><a href="https://1921riuler.github.io/guia-conmebol/en/" hreflang="en" lang="en" data-l="en">EN</a></nav>
   <div class="logo"><i></i><div>Guia Conmebol 2027<small>Proyección no oficial · 20/12/2026</small></div></div>
-  <form class="busca" role="search"><input id="busca-clube" type="search" list="busca-lista" placeholder="Buscar club…" aria-label="Buscar club: abre su página, con las dos copas" autocomplete="off" enterkeyhint="go"><datalist id="busca-lista"></datalist></form>
+  <form class="busca" role="search"><input id="busca-clube" class="busca-in" type="search" list="busca-lista" placeholder="Buscar club…" aria-label="Buscar club: abre su página, con las dos copas" autocomplete="off" enterkeyhint="go"><datalist id="busca-lista"></datalist></form>
   <nav class="comps" aria-label="Competiciones">
     <button type="button" class="comp" data-go="lib" style="--c:#d4a62a"><span class="dot ic ic-lib"></span><b>Libertadores</b><small>Bombos, sorteos y proyección</small></button>
     <button type="button" class="comp" data-go="sul" style="--c:#2f7bff"><span class="dot ic ic-sul"></span><b>Sudamericana</b><small>Clasificados, bombos y proyección</small></button>
@@ -704,8 +704,18 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sudamericana y ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Proyección hasta la final →</a><span class="pill">Creado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última actualización: <time id="last-upd" datetime="2026-12-20T00:44-03:00"><b>domingo, 20/12/2026, a las 00:44</b></time> <span class="upd-tz">(hora de Brasilia)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última actualización: <time id="last-upd" datetime="2026-12-20T02:12-03:00"><b>domingo, 20/12/2026, a las 02:12</b></time> <span class="upd-tz">(hora de Brasilia)</span></div>
 <div class="view" data-view="lib" id="v-lib">
+<section class="start" id="comece" aria-label="Comece por aqui">
+  <form class="busca busca-topo" role="search"><label for="busca-topo">Busca un club</label><div class="bt-row"><input id="busca-topo" class="busca-in" type="search" list="busca-lista" placeholder="Ej.: Cruzeiro, Boca" aria-label="Buscar club: abre su página, con las dos copas" autocomplete="off" enterkeyhint="go"><button type="submit" class="btn pri">Buscar</button></div></form>
+  <div class="start-cards">
+    <a href="#libertadores" data-sec="lib-meu"><b>Mi club</b><small>Bombo, probabilidades y grupo<em id="st-meu"></em></small></a>
+    <a href="#libertadores/sorteios"><b>Sorteos</b><small>Cruces de la previa y de los grupos</small></a>
+    <a href="#libertadores/projecao"><b>Proyección</b><small>Quién llega a la final y al título</small></a>
+    <a href="#jogos" data-sec="jg-game"><b>Arma tu equipo</b><small>Juega la Libertadores partido a partido</small></a>
+  </div>
+  <p class="start-new"><b>Última novedad</b><span id="st-novo"></span><a href="#atualizacoes">Todas las actualizaciones →</a></p>
+</section>
 <header class="mast"><div><div class="crumbs">Guia Conmebol 2027 › <b>Libertadores 2027</b></div><h1><span class="mark ic ic-lib"></span>Libertadores 2027</h1><p class="lede">Quién entra en cada bombo del sorteo, quién empieza en la Pre-Libertadores y qué puede cambiar todavía hasta el final de los torneos nacionales.</p></div><div class="kpis"><div class="kpi"><span>Campeón 2026</span><b>Palmeiras</b><small>Tetracampeón, 1×0 a Estudiantes</small></div><div class="kpi"><span>Cupos directos</span><b>28</b><small>+ 4 que llegan de la Pre-Libertadores</small></div><div class="kpi"><span>En la Pre-Libertadores</span><b>19 clubes</b><small>Fases 1, 2 y 3</small></div><div class="kpi"><span>Sorteo</span><b>17/03</b><small>Fase de grupos, fecha prevista</small></div></div><div class="matches"><div class="match">
       <div class="meta"><span>Final · Libertadores · terminada</span><b>28/11 · Montevideo</b></div>
       <div class="vs"><div class="side" id="m1a"></div><div class="x">1 × 0</div><div class="side r" id="m1b"></div></div>
@@ -1318,6 +1328,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Actualizaciones y fuentes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Actualizaciones y fuentes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><p class="small muted" lang="es">Este historial de cambios se mantiene en portugués.</p><ul lang="pt-BR">
+    <li><b>Atualização de 20/12/2026, 02h12 (primeira tela mais fácil).</b> A página da Libertadores agora abre com um painel <b>Comece por aqui</b>: uma <b>busca de clube sempre visível</b> (antes ela ficava escondida dentro do menu, principalmente no celular), quatro atalhos diretos para <b>Meu clube</b>, <b>Sorteios</b>, <b>Projeção</b> e <b>Monte seu time</b>, e a última novidade do site com link para todas as atualizações.</li>
     <li><b>Atualização de 20/12/2026, 00h44 (Copa Colombia e fim dos jogos pendentes).</b> O <b>Once Caldas é o campeão da Copa Colombia</b>: perdeu a ida por 1×0 para o América de Cali, ganhou a volta por 1×0 em Manizales no sábado (19/12), com gol de Dayro Moreno aos 47 minutos, e levou nos pênaltis por 4×3. As datas da final que estavam no site (19/12 e 22/12) estavam erradas: a ida foi em 15/12. Com isso <b>não resta nenhuma decisão nacional em aberto</b> que mexa nas vagas, e a seção <b>Jogos que faltam</b> saiu da página; os resultados continuam valendo nos potes, na pré e na Sul-Americana. No jogo <b>Monte seu time</b>, <b>o mesmo jogador não pode ser escalado duas vezes</b>: se você já tem Ronaldinho Gaúcho do Flamengo de 2012, o do Atlético-MG de 2013 aparece bloqueado, e o sorteio só traz elencos com alguém que ainda possa entrar. Os elencos também foram reconstruídos com o identificador de cada jogador.</li>
     <li><b>Atualização de 20/12/2026, 00h14 (troca de posição no jogo).</b> Com o jogo pausado, além de substituir um titular por um reserva, agora dá para <b>trocar dois titulares de posição</b>: toque num titular e depois em outro, por exemplo para recuar um meia para a lateral ou avançar um zagueiro. A troca de posição é livre e não gasta nenhuma das 5 substituições.</li>
     <li><b>Atualização de 19/12/2026, 23h38 (formações no jogo).</b> No jogo <b>Monte seu time</b> agora dá para escolher a <b>formação</b>: 4-3-3, 4-4-2, 4-2-3-1, 4-5-1, 3-5-2, 3-4-3 ou 5-3-2. Você escolhe antes de começar o sorteio, e pode mudar de esquema depois de montar o time e antes de cada jogo; os titulares se reorganizam e quem joga fora da posição natural rende menos. Cada formação também pesa nos gols: as mais ofensivas fazem e sofrem mais, as defensivas o contrário.</li>
@@ -4293,19 +4304,21 @@ window.clubePage = (() => {
   const groups = {}; names.forEach(n => { const c = ctry(n); (groups[c] = groups[c] || []).push(n); });
   sel.innerHTML = Object.keys(NAT).filter(c => groups[c]).map(c => `<optgroup label="${NAT[c]}">${groups[c].sort((a, b) => a.localeCompare(b, 'pt')).map(n => `<option>${esc(n)}</option>`).join('')}</optgroup>`).join('');
   // busca da barra lateral: escolhe um clube e abre a página dele
-  const bi = document.getElementById('busca-clube'), dl = document.getElementById('busca-lista');
-  if (bi && dl) {
+  const bis = [...document.querySelectorAll('.busca-in')], dl = document.getElementById('busca-lista');
+  if (bis.length && dl) {
     dl.innerHTML = names.slice().sort((a, b) => a.localeCompare(b, 'pt')).map(n => `<option value="${esc(n)}"></option>`).join('');
     const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const achar = q => { q = nrm(q); if (!q) return null; return names.find(n => nrm(n) === q) || names.find(n => nrm(n).startsWith(q)) || names.find(n => nrm(n).includes(q)); };
-    const ir = () => {
-      const q = bi.value, n = achar(q); if (!q.trim()) return;
-      if (!n) { window.avisar('Ningún club encontrado con “' + q.trim() + '”.'); return; }
-      bi.value = ''; bi.blur(); document.body.classList.remove('menu-open'); document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
-      location.hash = '#clube/' + encodeURIComponent(n);
-    };
-    bi.form.addEventListener('submit', e => { e.preventDefault(); ir(); });
-    bi.addEventListener('change', () => { if (names.includes(bi.value)) ir(); });
+    bis.forEach(bi => {
+      const ir = () => {
+        const q = bi.value, n = achar(q); if (!q.trim()) return;
+        if (!n) { window.avisar('Ningún club encontrado con “' + q.trim() + '”.'); return; }
+        bi.value = ''; bi.blur(); document.body.classList.remove('menu-open'); document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
+        location.hash = '#clube/' + encodeURIComponent(n);
+      };
+      bi.form.addEventListener('submit', e => { e.preventDefault(); ir(); });
+      bi.addEventListener('change', () => { if (names.includes(bi.value)) ir(); });
+    });
   }
   let cur = null, pend = null;
   function pick(){ try { return localStorage.getItem('guia27-meu') || (window.meuClube && window.meuClube.get()) || 'Cruzeiro'; } catch (e) { return 'Cruzeiro'; } }
@@ -5106,6 +5119,24 @@ window.painelBra = (() => {
 .view>section,.view .tabpane>section{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 .cv-todas .view>section{content-visibility:visible!important}
 @media print{.view>section,.view .tabpane>section{content-visibility:visible}}
+</style>
+<style id="ux-start">
+.start{display:grid;gap:12px;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.view.compact .start{display:none}
+.busca-topo label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.bt-row{display:flex;gap:8px}
+.bt-row input{flex:1;min-width:0;box-sizing:border-box;font-size:1rem;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+.bt-row .btn{min-height:44px;padding:0 18px}
+.start-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.start-cards a{display:grid;gap:2px;align-content:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--fg);text-decoration:none;min-height:44px}
+.start-cards a:hover{border-color:var(--gold)}
+.start-cards b{font-size:1rem}
+.start-cards small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.start-cards em{font-style:normal;font-weight:700;color:var(--fg)}
+.start-new{margin:0;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.start-new b{color:var(--fg)}
+.start-new a{margin-left:auto;font-weight:700;color:var(--accent)}
+@media (max-width:640px){.start-cards{grid-template-columns:repeat(2,1fr)}.start-cards small{font-size:.76rem}}
 </style>
 <style id="ux-mobile">
 /* celular: nada passa da largura da tela, alvos de toque confortáveis */
@@ -6222,4 +6253,18 @@ body[data-comp="sul"]{--brand:#5b95ff}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) {--on-accent:#111;--p2:#c9c9c9;--p3:#5f7590;--p1-ink:#1a1300;--p2-ink:#111;--p3-ink:#fff;--p4-ink:#1a1000}:root:not([data-theme="light"]) body[data-comp="sul"]{--accent:#7fa8ff;--accent-soft:#16213d;--brand-ink:#7fa8ff}:root:not([data-theme="light"]) body[data-comp="rank"]{--accent:#4fc39a;--accent-soft:#13302a;--brand-ink:#4fc39a}:root:not([data-theme="light"]) body[data-comp="mun"]{--accent:#a993ff;--accent-soft:#221c3d;--brand-ink:#a993ff}:root:not([data-theme="light"]) body[data-comp="clube"]{--accent:#e0b84a;--accent-soft:#2c2513;--brand-ink:#e0b84a}:root:not([data-theme="light"]) body[data-comp="bra"]{--accent:#5fcf8a;--accent-soft:#12301e;--brand-ink:#5fcf8a}:root:not([data-theme="light"]) .br-tag.lib{background:#3a2f10;color:#f0cf6a}:root:not([data-theme="light"]) .br-tag.pre{background:#2e2a22;color:#d9ccab}:root:not([data-theme="light"]) .br-tag.sul{background:#12301e;color:#86dba5}:root:not([data-theme="light"]) .mun-st.ch{background:#3a2f10;color:#f0cf6a}:root:not([data-theme="light"]) .mun-st.cap{background:#3a1d19;color:#f0a197}:root:not([data-theme="light"]) .cp-f.campeao{color:#e0b84a}:root:not([data-theme="light"]) .cp-f.vice{color:#a993ff}:root:not([data-theme="light"]) .tr input,:root:not([data-theme="light"]) .ch-ctl input,:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input[type=search]{border-color:#4a463e}}
 :root[data-theme="dark"] {--on-accent:#111;--p2:#c9c9c9;--p3:#5f7590;--p1-ink:#1a1300;--p2-ink:#111;--p3-ink:#fff;--p4-ink:#1a1000}:root[data-theme="dark"] body[data-comp="sul"]{--accent:#7fa8ff;--accent-soft:#16213d;--brand-ink:#7fa8ff}:root[data-theme="dark"] body[data-comp="rank"]{--accent:#4fc39a;--accent-soft:#13302a;--brand-ink:#4fc39a}:root[data-theme="dark"] body[data-comp="mun"]{--accent:#a993ff;--accent-soft:#221c3d;--brand-ink:#a993ff}:root[data-theme="dark"] body[data-comp="clube"]{--accent:#e0b84a;--accent-soft:#2c2513;--brand-ink:#e0b84a}:root[data-theme="dark"] body[data-comp="bra"]{--accent:#5fcf8a;--accent-soft:#12301e;--brand-ink:#5fcf8a}:root[data-theme="dark"] .br-tag.lib{background:#3a2f10;color:#f0cf6a}:root[data-theme="dark"] .br-tag.pre{background:#2e2a22;color:#d9ccab}:root[data-theme="dark"] .br-tag.sul{background:#12301e;color:#86dba5}:root[data-theme="dark"] .mun-st.ch{background:#3a2f10;color:#f0cf6a}:root[data-theme="dark"] .mun-st.cap{background:#3a1d19;color:#f0a197}:root[data-theme="dark"] .cp-f.campeao{color:#e0b84a}:root[data-theme="dark"] .cp-f.vice{color:#a993ff}:root[data-theme="dark"] .tr input,:root[data-theme="dark"] .ch-ctl input,:root[data-theme="dark"] select,:root[data-theme="dark"] input[type=search]{border-color:#4a463e}
 </style>
+<script>
+(() => {
+  const st = document.getElementById('comece'); if (!st) return;
+  st.addEventListener('click', e => { const a = e.target.closest('a[data-sec]'); if (!a) return; e.preventDefault(); window.goSec(a.dataset.sec); });
+  const novo = () => {
+    const b = document.querySelector('.panel.log li b'); if (!b) return;
+    const t = b.textContent, m = t.match(/(\d{2}\/\d{2}\/\d{4}), (\d{2}h\d{2}) \((.*)\)/);
+    document.getElementById('st-novo').textContent = m ? m[1] + ' · ' + m[3] : t.replace(/\.$/, '');
+    let c = ''; try { c = localStorage.getItem('guia27-meu') || ''; } catch (e) {}
+    document.getElementById('st-meu').textContent = c ? ' · ' + c : '';
+  };
+  novo(); document.addEventListener('guia:tab', novo);
+})();
+</script>
 </body></html>

@@ -86,3 +86,4 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 
 - [x] Jogo: o mesmo jogador não entra duas vezes no time (chave pelo id do ogol, ou pelo nome sem acento).
 - [x] "Jogos que faltam" saiu da página em 20/12/2026: nenhuma decisão nacional em aberto (Copa Colombia: Once Caldas campeão). O motor continua no código, oculto, e os resultados seguem valendo nos potes.
+- [x] UX etapa 3: painel "Comece por aqui" na Libertadores (busca visível, atalhos, última novidade).
