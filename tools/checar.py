@@ -109,6 +109,7 @@ setTimeout(() => {
             bs.sort((x, y) => +y.firstChild.textContent - +x.firstChild.textContent)[0].click(); }
           if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
           if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
+          if (new Set(J.S.st.concat(J.S.bn).map(x => x.k)).size !== 16) { bom = false; det += ' jogador repetido no time'; break; }
           for (const f of ['352', '4231', '532', '433']) { const ch = body.querySelector('[data-form="' + f + '"]'); if (!ch) { bom = false; det += ' sem chip ' + f; break; } ch.click();
             const sl = J.S.st; if (sl.some(x => !x) || new Set(sl).size !== 11) { bom = false; det += ' formação ' + f + ' perdeu jogador'; break; } }
           clk('gm-copa'); let rod = 0;
@@ -118,7 +119,9 @@ setTimeout(() => {
             if (J.S.fase !== 'live') { bom = false; det += ' jogo ao vivo não abriu'; break; }
             if (!window.__vivo) { window.__vivo = 1; clk('gm-pausa');
               if (!document.getElementById('gm-retoma')) { bom = false; det += ' sem pausa'; }
-              else { const b1 = body.querySelector('[data-b="1"]'), s0 = body.querySelector('[data-s="0"]'); if (b1 && s0 && J.S.bn[1] && !J.S.bn[1].les && !J.S.bn[1].sus) { s0.click(); body.querySelector('[data-b="1"]').click(); if (J.S.M.subs !== 1) { bom = false; det += ' substituição não contou'; } } clk('gm-retoma'); J.S.M.vel = 4; }
+              else { const b1 = body.querySelector('[data-b="1"]'), s0 = body.querySelector('[data-s="0"]'); if (b1 && s0 && J.S.bn[1] && !J.S.bn[1].les && !J.S.bn[1].sus) { s0.click(); body.querySelector('[data-b="1"]').click(); if (J.S.M.subs !== 1) { bom = false; det += ' substituição não contou'; } } const a0 = J.S.st[1], a1 = J.S.st[2]; body.querySelector('[data-s="1"]').click(); body.querySelector('[data-s="2"]').click();
+                if (J.S.st[1] !== a1 || J.S.st[2] !== a0 || J.S.M.subs > 1) { bom = false; det += ' troca de posição falhou'; }
+                clk('gm-retoma'); J.S.M.vel = 4; }
               window.__vivo = 0; }
             clk('gm-ate-fim'); }
           if (J.S.fase !== 'fim' || !body.querySelector('.gm-res2')) { bom = false; det += ' copa não terminou (' + J.S.fase + ',' + rod + ')'; break; }

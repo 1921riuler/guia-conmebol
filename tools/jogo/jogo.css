@@ -106,3 +106,5 @@ div.gm-sl{cursor:default}
 .gm-chips{display:flex;flex-wrap:wrap;gap:6px}
 .gm-chip{min-height:40px;min-width:62px;padding:0 12px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;cursor:pointer}
 .gm-chip.on{border-color:#f0883e;background:color-mix(in srgb,#f0883e 18%,var(--surface))}.gm-chip:disabled{opacity:.5;cursor:not-allowed}
+.gm-ev li.pos{border-left-color:#8250df}
+.gm-dup{display:block;font-style:normal;font-size:.7rem;font-weight:600;color:var(--muted)}

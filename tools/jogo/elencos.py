@@ -160,6 +160,15 @@ def historicos():
             e['conf'] = 'O+M'
         out.append(e); tem[(e['clube'], e['ano'])] = 1
     out += [e for e in E if (e['clube'], e['ano']) not in tem]
+    nomes = {}
+    for el in out:
+        for j in el['jogadores']:
+            if j.get('id'): nomes.setdefault(_norm(j['n']), set()).add(j['id'])
+    for el in out:
+        for j in el['jogadores']:
+            if not j.get('id'):
+                c = nomes.get(_norm(j['n']))
+                if c and len(c) == 1 and len(_norm(j['n']).split()) >= 2: j['id'] = next(iter(c))
     S = participacao()
     for e in out:
         e['copas'] = [c for c in (0, 1) if e['clube'] in S.get((c, e['ano']), ())]
@@ -169,6 +178,11 @@ def montar():
     import numpy as np
     PL, PJ, DATA = dados_do_guia(); S = participacao()
     hoje, X, Y = [], [], []
+    nomes = {}
+    for el in historicos():
+        for j in el['jogadores']:
+            if j.get('id'): nomes.setdefault(_norm(j['n']), set()).add(j['id'])
+    idde = lambda n: (lambda c: next(iter(c)) if c and len(c) == 1 and len(_norm(n).split()) >= 2 else 0)(nomes.get(_norm(n)))
     for clube, pl in PL.items():
         lista = [(p[0], POS[p[1]], int(round(nota_hoje(p[2])))) for p in pl
                  if isinstance(p, list) and len(p) >= 8 and p[1] in POS and p[5] >= 900]
@@ -178,7 +192,7 @@ def montar():
         copas = [c for c in (0, 1) if clube in S.get((c, 2026), ())]
         s = PJ['t'].get(clube)
         if s: X.append(v); Y.append(s[0])
-        if copas: hoje.append({'clube': clube, 'copas': copas, 'jogadores': [list(x) for x in lista[:20]]})
+        if copas: hoje.append({'clube': clube, 'copas': copas, 'jogadores': [list(x) + [idde(x[0])] for x in lista[:20]]})
     b, a = np.polyfit(np.array(X), np.array(Y), 1)
     rk = {}
     for r in DATA['ranking']:

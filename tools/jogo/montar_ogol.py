@@ -60,7 +60,7 @@ for n, d in enumerate(lista, 1):
             if nlat < 2 and defs and p in defs: pos[id(p)] = 'LAT'; nlat += 1
             else: pos[id(p)] = 'ZAG'
     for p in el:
-        jog.append({'n': p['n'], 'p': pos[id(p)], 'nota': nota(p, pos[id(p)], mx, bonus)})
+        jog.append({'n': p['n'], 'p': pos[id(p)], 'nota': nota(p, pos[id(p)], mx, bonus), 'id': (re.findall(r'(\d+)', p['url']) or [p['url']])[-1]})
     camp = ('Campeão da ' + d['camp'][0] if d.get('camp') else 'Finalista' if d['ph'] == 8 else 'Semifinalista') + (' ' + str(d['ano']))
     feito[eid] = {'id': eid, 'clube': d['nome'], 'ano': d['ano'], 'pais': d['pais'], 'campanha': camp, 'conf': 'O', 'jogadores': jog}
     json.dump({'v': 1, 'elencos': list(feito.values())}, open(SAIDA, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
