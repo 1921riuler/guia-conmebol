@@ -1034,5 +1034,16 @@
   "No jogo só vale trocar um titular por um reserva.": "During the match you can only swap a starter for a substitute.",
   "Você já fez as 5 substituições.": "You have already made the 5 substitutions.",
   "Esse reserva não pode entrar.": "That substitute cannot come on.",
-  "Velocidade do jogo": "Match speed"
+  "Velocidade do jogo": "Match speed",
+  "Formação: ": "Formation: ",
+  "Ofensiva": "Attacking",
+  "Controle do meio": "Midfield control",
+  "Defensiva": "Defensive",
+  "Alas abertos": "Wing-backs wide",
+  "Muito ofensiva": "Very attacking",
+  "Muito defensiva": "Very defensive",
+  " dupla": " pair",
+  " duplas": " pairs",
+  " da mesma equipe": " from the same team",
+  " do mesmo clube": " from the same club"
 }

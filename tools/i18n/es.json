@@ -998,5 +998,16 @@
   "No jogo só vale trocar um titular por um reserva.": "En el partido solo vale cambiar un titular por un suplente.",
   "Você já fez as 5 substituições.": "Ya hiciste los 5 cambios.",
   "Esse reserva não pode entrar.": "Ese suplente no puede entrar.",
-  "Velocidade do jogo": "Velocidad del partido"
+  "Velocidade do jogo": "Velocidad del partido",
+  "Formação: ": "Formación: ",
+  "Ofensiva": "Ofensiva",
+  "Controle do meio": "Control del medio",
+  "Defensiva": "Defensiva",
+  "Alas abertos": "Carrileros abiertos",
+  "Muito ofensiva": "Muy ofensiva",
+  "Muito defensiva": "Muy defensiva",
+  " dupla": " pareja",
+  " duplas": " parejas",
+  " da mesma equipe": " del mismo equipo",
+  " do mesmo clube": " del mismo club"
 }

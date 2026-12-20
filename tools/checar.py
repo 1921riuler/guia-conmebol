@@ -109,6 +109,8 @@ setTimeout(() => {
             bs.sort((x, y) => +y.firstChild.textContent - +x.firstChild.textContent)[0].click(); }
           if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
           if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
+          for (const f of ['352', '4231', '532', '433']) { const ch = body.querySelector('[data-form="' + f + '"]'); if (!ch) { bom = false; det += ' sem chip ' + f; break; } ch.click();
+            const sl = J.S.st; if (sl.some(x => !x) || new Set(sl).size !== 11) { bom = false; det += ' formação ' + f + ' perdeu jogador'; break; } }
           clk('gm-copa'); let rod = 0;
           while ((J.S.fase === 'pre' || J.S.fase === 'pos') && rod++ < 40) {
             if (J.S.fase === 'pos') { clk('gm-prox'); continue; }

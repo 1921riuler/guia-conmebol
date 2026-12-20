@@ -82,3 +82,4 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 
 - [x] Jogo ao vivo: cronômetro, pausa para até 5 substituições, tática, intervalo, lesão e expulsão durante a partida
 - [ ] UX em etapas (pedido de 19/12): 1) celular e acessibilidade (feito) · 2) velocidade de abertura (feito: content-visibility nas seções, observador de países em lote, simulações em fatias) · 3) primeira tela e navegação · 4) compartilhar e voltar (desafio do jogo, imagem, clube favorito)
+- [x] Formações no jogo (4-3-3, 4-4-2, 4-2-3-1, 4-5-1, 3-5-2, 3-4-3, 5-3-2): escolha na tela inicial e troca antes de cada jogo
