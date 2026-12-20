@@ -110,6 +110,7 @@ setTimeout(() => {
           if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
           if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
           if (new Set(J.S.st.concat(J.S.bn).map(x => x.k)).size !== 16) { bom = false; det += ' jogador repetido no time'; break; }
+          { const sq = J.sequencia(J.S.seed, copa); if (J.S.ordem.join() !== sq.join()) { bom = false; det += ' sorteio fora da semente'; break; } }
           for (const f of ['352', '4231', '532', '433']) { const ch = body.querySelector('[data-form="' + f + '"]'); if (!ch) { bom = false; det += ' sem chip ' + f; break; } ch.click();
             const sl = J.S.st; if (sl.some(x => !x) || new Set(sl).size !== 11) { bom = false; det += ' formação ' + f + ' perdeu jogador'; break; } }
           clk('gm-copa'); let rod = 0;
@@ -125,6 +126,9 @@ setTimeout(() => {
               window.__vivo = 0; }
             clk('gm-ate-fim'); }
           if (J.S.fase !== 'fim' || !body.querySelector('.gm-res2')) { bom = false; det += ' copa não terminou (' + J.S.fase + ',' + rod + ')'; break; }
+          { const lk = J.linkJogo('Ana'), m = lk.match(/\?jogo=([01])([th])([0-9a-z]+)&de=Ana&k=(\d)&pts=(\d+)&nota=[\d.]+#jogos$/); if (!m || +m[1] !== copa) { bom = false; det += ' link de desafio inválido'; }
+            if (copa === 0 && !R.jogo_imagem) { J.imagem().then(bl => { ok('jogo_imagem', bl && bl.size > 3000, bl ? bl.size + ' bytes' : 'sem imagem'); document.title = 'RESULTADO ' + JSON.stringify(R); }, e => { ok('jogo_imagem', false, String(e)); document.title = 'RESULTADO ' + JSON.stringify(R); }); }
+            if (!document.getElementById('gm-cop') || !document.getElementById('gm-img') || !document.getElementById('gm-nome')) { bom = false; det += ' botões de desafio ausentes'; } }
           (fim[copa] = fim[copa] || []).push(J.S.T.k); clk('gm-rejogar'); }
         // sorteio só traz clubes que jogaram a copa escolhida naquele ano
         for (const c of [0, 1]) { const n = J.pool.filter(e => e.copas.includes(c)).length; if (n < 8) { bom = false; det += ' poucos elencos na copa ' + c; } }
