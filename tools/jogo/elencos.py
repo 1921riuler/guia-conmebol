@@ -217,7 +217,7 @@ def montar():
     opp = [[r['n'], r['c'], v[0], v[1]] for r, v in opp]
     pj = {k: PJ[k] for k in ('mu', 'casa', 'alt', 'sig')}
     alt = {n: v[1] for n, v in PJ['t'].items() if v[1] >= 1500}
-    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r27': libertadores2027()}
+    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r27': libertadores2027(), 'ex': json.load(open(pathlib.Path(__file__).with_name('sofa_elencos.json'), encoding='utf8'))}
 
 def main():
     import sys, re

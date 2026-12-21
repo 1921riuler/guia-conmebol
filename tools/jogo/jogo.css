@@ -121,3 +121,13 @@ div.gm-sl{cursor:default}
 .gm-pn-ko li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font-size:.88rem}
 .gm-pn-ko li.me{border-color:var(--gold);font-weight:800}
 .gm-pn-ko i{color:var(--muted);font-style:normal;margin:0 4px}
+
+.gm-ft{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:var(--line)}
+.gm-tp-s{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);max-height:320px;overflow:auto}
+.gm-tp-s[hidden]{display:none}
+.gm-tp-i{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 12px;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer}
+.gm-tp-i:hover,.gm-tp-i:focus-visible{background:var(--line)}
+.gm-tp-i span{display:flex;flex-direction:column}.gm-tp-i small,.gm-tp-p small{color:var(--muted);font-size:.8em}
+.gm-tp-p{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:0}
+.gm-tp-p:empty{display:none}
+.gm-tp-i .crest,.gm-tp-p .crest{width:32px;height:32px;object-fit:contain;flex:none}

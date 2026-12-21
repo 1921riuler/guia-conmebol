@@ -198,7 +198,8 @@ window.jogoCopa = (() => {
 
   // elenco para os artilheiros dos adversários: o de hoje; se o clube não tem, o elenco histórico mais recente dele na base
   const ultimoElenco = new Map(); pool.filter(e => !e.hoje && e.jog && e.jog.length).forEach(e => { const o = ultimoElenco.get(e.clube); if (!o || e.ano > o.ano) ultimoElenco.set(e.clube, e); });
-  const jogDe = n => hojeJog.get(n) || (ultimoElenco.get(n) || {}).jog;
+  const exJog = new Map(Object.entries(ELE.ex || {}).map(([c, l]) => [c, l.map(([n, p, sf]) => ({n, p, nota: 70, sf}))]));   // elencos atuais coletados do Sofascore (com id da foto)
+  const jogDe = n => hojeJog.get(n) || exJog.get(n) || (ultimoElenco.get(n) || {}).jog;
   // ---------- torneio ----------
   // ---------- Libertadores 2027: os 47 clubes classificados, pré-Libertadores (Fases 1 a 3) e os 8 grupos sorteados por potes ----------
   const oppMap = new Map(ELE.opp.map(o => [o[0], o])), s0Min = Math.min(...ELE.opp.map(o => o[2]));
@@ -267,9 +268,9 @@ window.jogoCopa = (() => {
     const T = S.T; if (!T || !g) return; const A = T.art || (T.art = {}), L = t.jog && t.jog.length ? t.jog : null, clube = meu || t.n;
     if (L && !t._w) t._w = L.map(j => (PESO[j.p] || 1) * Math.pow(Math.max(j.nota, 40) / 80, 3));
     for (let i = 0; i < g; i++) {
-      let nome = 'Atacante do ' + clube;
-      if (L) { const tot = t._w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= t._w[k]) > 0) k++; nome = L[k].n; }
-      const key = nome + '|' + clube; (A[key] = A[key] || {n: nome, c: clube, g: 0, me: !!meu}).g++;
+      let nome = 'Atacante do ' + clube, sf = 0;
+      if (L) { const tot = t._w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= t._w[k]) > 0) k++; nome = L[k].n; sf = L[k].sf || 0; }
+      const key = nome + '|' + clube; (A[key] = A[key] || {n: nome, c: clube, g: 0, me: !!meu, sf}).g++;
     }
   }
   function lancaGrupo(tab, i, j, x, y){
@@ -475,8 +476,23 @@ window.jogoCopa = (() => {
     const ok = TP && byId.get(TP) && naCopa(byId.get(TP), S.copa), val = ok ? rotulo(byId.get(TP)) : '';
     const bt = (k, t, d) => `<button type="button" class="gm-copa-b${MODO === k ? ' on' : ''}" data-modo="${k}" aria-pressed="${MODO === k}" style="--cc:#58a6ff"><b>${t}</b><span>${d}</span></button>`;
     return `<h3 class="gm-h2">Como montar o time?</h3><div class="gm-copas gm-eras">${bt('draft', 'Sorteio jogador a jogador', '16 escolhas entre elencos sorteados, com 3 pulos')}${bt('pronto', 'Time pronto', 'Jogue com o elenco de um clube e ano, como Boca Juniors 2002')}</div>` +
-      (MODO === 'pronto' ? `<label class="gm-lab">Clube e ano (digite e escolha na lista)<input id="gm-tp" list="gm-tp-l" value="${esc2(val)}" placeholder="Ex.: Boca Juniors 2002" autocomplete="off"></label><datalist id="gm-tp-l">${timesDa(S.copa).map(e => `<option value="${esc2(rotulo(e))}" label="${esc2(e.titulo)}"></option>`).join('')}</datalist>` : '');
+      (MODO === 'pronto' ? `<label class="gm-lab">Clube e ano (digite e escolha na lista)<input id="gm-tp" value="${esc2(val)}" placeholder="Ex.: Boca Juniors 2002" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gm-tp-s"></label><ul id="gm-tp-s" class="gm-tp-s" role="listbox" hidden></ul><div id="gm-tp-p" class="gm-tp-p">${tpPrev(ok ? byId.get(TP) : null)}</div>` : '');
   }
+  // escolha do time pronto: lista com escudos que filtra enquanto se digita, e a prévia do time escolhido
+  const tpPrev = e => e ? `${crestOf(e.clube, e.c)}<div><b>${esc2(rotulo(e))}</b><small>${esc2(e.titulo)}</small></div>` : '';
+  const tpItem = e => `<li role="option"><button type="button" class="gm-tp-i" data-tp="${esc2(e.id)}">${crestOf(e.clube, e.c)}<span><b>${esc2(rotulo(e))}</b><small>${esc2(e.titulo)}</small></span></button></li>`;
+  document.addEventListener('input', ev => {
+    if (ev.target.id !== 'gm-tp') return;
+    const ul = document.getElementById('gm-tp-s'), q = normT(ev.target.value), r = q ? timesDa(S.copa).filter(e => normT(rotulo(e)).includes(q)).slice(0, 8) : [];
+    ul.innerHTML = r.map(tpItem).join(''); ul.hidden = !r.length; ev.target.setAttribute('aria-expanded', String(!!r.length));
+    const exato = achaTime(ev.target.value, S.copa); document.getElementById('gm-tp-p').innerHTML = tpPrev(exato || (TP && byId.get(TP) && naCopa(byId.get(TP), S.copa) && !q ? byId.get(TP) : null));
+  });
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('.gm-tp-i'); if (!b) return;
+    const e = byId.get(b.dataset.tp); if (!e) return; TP = e.id;
+    const inp = document.getElementById('gm-tp'), ul = document.getElementById('gm-tp-s'); inp.value = rotulo(e); ul.hidden = true; inp.setAttribute('aria-expanded', 'false');
+    document.getElementById('gm-tp-p').innerHTML = tpPrev(e);
+  });
   function painelCopa(){
     const T = S.T; if (!T || (!T.grupos && !T.r27)) return '';
     const aba = S.pn || '', bt = (k, t) => `<button type="button" class="gm-pn-b${aba === k ? ' on' : ''}" data-pn="${k}" aria-pressed="${aba === k}">${t}</button>`;
@@ -488,7 +504,7 @@ window.jogoCopa = (() => {
         corpo += `<h4 class="gm-pn-h">${NOME}: confrontos</h4><ul class="gm-pn-ko">${T.chave.map(p => `<li class="${p.some(t => t.me) ? 'me' : ''}">${esc2(p[0].n)} <i>×</i> ${esc2(p[1].n)}</li>`).join('')}</ul>`; }
     } else if (aba === 'art') {
       const L = Object.values(T.art || {}).sort((a, b) => b.g - a.g || (b.me - a.me) || a.n.localeCompare(b.n)).slice(0, 10);
-      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th>Gols</th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td><b>${x.g}</b></td></tr>`).join('')}</tbody></table></div><p class="gm-dica">Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador.</p>` : '<p class="gm-dica">Ainda não há gols na copa.</p>';
+      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th>Gols</th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${x.sf ? `<img class="gm-ft" src="https://img.sofascore.com/api/v1/player/${x.sf}/image" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td><b>${x.g}</b></td></tr>`).join('')}</tbody></table></div><p class="gm-dica">Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador. Fotos: Sofascore.</p>` : '<p class="gm-dica">Ainda não há gols na copa.</p>';
     }
     return `<section class="gm-pn" aria-label="Participantes e artilharia"><div class="gm-pn-t">${bt('part', 'Participantes')}${bt('art', 'Artilharia')}</div>${corpo}</section>`;
   }

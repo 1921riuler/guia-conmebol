@@ -101,7 +101,7 @@ setTimeout(() => {
         const fim = {};
         for (const [copa, modo, tm] of [[0, 'd'], [1, 'd'], [0, 'd'], [1, 'd'], [0, 'p'], [1, 'p'], [2, 'p', 'U. Católica (EQU) 2026'], [2, 'p', 'Flamengo 2026']]) {
           document.querySelector('#gm-body [data-modo="' + (modo === 'p' ? 'pronto' : 'draft') + '"]').click(); document.querySelector('#gm-body [data-copa="' + copa + '"]').click();
-          if (modo === 'p') { const op = document.querySelector('#gm-tp-l option'); if (!op) { bom = false; det += ' sem lista de times'; break; } document.getElementById('gm-tp').value = tm || op.value; }
+          if (modo === 'p') { const inp = document.getElementById('gm-tp'); inp.value = tm || 'Boca Juniors 2002'; inp.dispatchEvent(new Event('input', {bubbles: true})); const it = document.querySelector('#gm-tp-s .gm-tp-i'); if (!it || !it.querySelector('.crest, img')) { bom = false; det += ' lista de times sem escudo'; break; } if (!tm) { it.click(); if (!document.querySelector('#gm-tp-p b')) { bom = false; det += ' sem previa do time'; break; } } else inp.value = tm; }
           clk('gm-ini');
           let g = 0, mal = 0;
           while (J.S.fase === 'draft' && g++ < 80) {
