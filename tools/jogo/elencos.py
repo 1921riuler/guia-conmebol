@@ -174,6 +174,25 @@ def historicos():
         e['copas'] = [c for c in (0, 1) if e['clube'] in S.get((c, e['ano']), ())]
     return [e for e in out if e['copas']]
 
+_SOFA = None
+def sfid(clube, nome):
+    """Id do jogador no Sofascore (foto) a partir do elenco coletado do clube; 0 se não houver ou se for ambíguo."""
+    global _SOFA
+    if _SOFA is None:
+        f = pathlib.Path(__file__).with_name('sofa_ids.json')
+        _SOFA = json.load(open(f, encoding='utf8')) if f.exists() else {}
+    L = _SOFA.get(clube)
+    if not L: return 0
+    n = _norm(nome); nt = n.split()
+    exato = [i for x, i in L if _norm(x) == n]
+    if len(exato) == 1: return int(exato[0])
+    cand = set()
+    for x, i in L:
+        xt = _norm(x).split()
+        if not xt or not nt: continue
+        if all(t in xt for t in nt) or all(t in nt for t in xt) or (len(nt) >= 2 and len(xt) >= 2 and nt[-1] == xt[-1] and nt[0][0] == xt[0][0]): cand.add(i)
+    return int(next(iter(cand))) if len(cand) == 1 else 0
+
 def libertadores2027():
     """Libertadores 2027 a partir de lib2027.json (potes e sorteio da pré de 17/12 tirados do Guia): confrontos da pré (Fases 1 a 3,
     a Fase 3 pareia os vencedores da Fase 2 em sequência) e os 4 potes; o pote 4 recebe os 4 vencedores da Fase 3 (número = confronto).
@@ -208,7 +227,7 @@ def montar():
         copas = [c for c in (0, 1) if clube in S.get((c, 2026), ())]
         s = PJ['t'].get(clube)
         if s: X.append(v); Y.append(s[0])
-        if copas: hoje.append({'clube': clube, 'copas': copas, 'jogadores': [list(x) + [idde(x[0])] for x in lista[:20]]})
+        if copas: hoje.append({'clube': clube, 'copas': copas, 'jogadores': [list(x) + [idde(x[0]), sfid(clube, x[0])] for x in lista[:20]]})
     b, a = np.polyfit(np.array(X), np.array(Y), 1)
     rk = {}
     for r in DATA['ranking']:

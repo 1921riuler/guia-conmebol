@@ -131,3 +131,4 @@ div.gm-sl{cursor:default}
 .gm-tp-p{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:0}
 .gm-tp-p:empty{display:none}
 .gm-tp-i .crest,.gm-tp-p .crest{width:32px;height:32px;object-fit:contain;flex:none}
+.gm-pl .gm-ft{width:24px;height:24px;margin:0 8px 0 0;flex:none}
