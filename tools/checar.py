@@ -117,7 +117,7 @@ setTimeout(() => {
           for (const f of ['352', '4231', '532', '433']) { const ch = body.querySelector('[data-form="' + f + '"]'); if (!ch) { bom = false; det += ' sem chip ' + f; break; } ch.click();
             const sl = J.S.st; if (sl.some(x => !x) || new Set(sl).size !== 11) { bom = false; det += ' formação ' + f + ' perdeu jogador'; break; } }
           clk('gm-copa'); let rod = 0;
-          if (copa === 2) { const f0 = J.S.T.fase; if (tm.startsWith('Flamengo') ? f0 !== 'grupos' : f0 !== 'p1') { bom = false; det += ' fase inicial errada: ' + tm + ' começou em ' + f0; } if (J.S.T.fase === 'p1') { const o = J.S.T.chave.find(p => p.some(x => x.me)).find(x => !x.me); if (o.n !== 'Juventud de Las Piedras') { bom = false; det += ' adversário da Fase 1 errado: ' + o.n; } } }
+          if (copa === 2) { const f0 = J.S.T.fase; if (tm.startsWith('Flamengo') ? f0 !== 'grupos' : f0 !== 'p1') { bom = false; det += ' fase inicial errada: ' + tm + ' começou em ' + f0; } if (J.S.T.fase === 'p1') { const o = J.S.T.chave.find(p => p.some(x => x.me)).find(x => !x.me); if (o.n !== 'Recoleta') { bom = false; det += ' adversário da Fase 1 errado: ' + o.n; } } }
           while ((J.S.fase === 'pre' || J.S.fase === 'pos') && rod++ < 40) {
             if (J.S.fase === 'pos') { clk('gm-prox'); continue; }
             if (!clk('gm-jogar')) { clk('gm-auto'); if (!clk('gm-jogar')) { bom = false; det += ' sem como escalar'; break; } }

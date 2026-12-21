@@ -19,7 +19,7 @@ window.jogoCopa = (() => {
   const PN = {GOL: 'Goleiros', ZAG: 'Zagueiros', LAT: 'Laterais', MEI: 'Meias', ATA: 'Atacantes'};
   const ORD = ['GOL', 'ZAG', 'LAT', 'MEI', 'ATA'];
   const PJ = ELE.pj, A0 = ELE.ab[0], B0 = ELE.ab[1];
-  const COPA = [{n: 'Libertadores', lib: 1, cor: '#d4a017'}, {n: 'Sul-Americana', lib: 0, cor: '#2f9e44'}, {n: 'Libertadores 2026', lib: 1, cor: '#d4a017', real: 1}];
+  const COPA = [{n: 'Libertadores', lib: 1, cor: '#d4a017'}, {n: 'Sul-Americana', lib: 0, cor: '#2f9e44'}, {n: 'Libertadores 2027', lib: 1, cor: '#d4a017', real: 1}];
   const TATICAS = [
     {id: 'atq', n: 'Ataque total', d: 'Mais gols dos dois lados', f: 1.16, c: 1.14},
     {id: 'eq', n: 'Equilibrada', d: 'Sem riscos extras', f: 1, c: 1},
@@ -49,9 +49,9 @@ window.jogoCopa = (() => {
   const nomeLimpo = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
   const resTxt = (k, po) => k === 6 ? 'Campeão' : po ? 'Eliminado no playoff' : FASE[k];
   const hojeJog = new Map(ELE.hoje.map(e => [e.clube, e.jogadores.map(([n, p, v, id]) => ({n, p, nota: v, id}))]));
-  const R26 = ELE.r26, R26C = new Set(Object.keys(R26.paises));
-  const cp = c => c === 2 ? 0 : c;                       // a edição de 2026 usa a tabela de pontos da Libertadores
-  const naCopa = (e, copa) => copa === 2 ? !!(e.hoje && R26C.has(e.clube)) : e.copas.includes(copa);
+  const R27 = ELE.r27, R27C = new Set(Object.keys(R27.paises));
+  const cp = c => c === 2 ? 0 : c;                       // a edição de 2027 usa a tabela de pontos da Libertadores
+  const naCopa = (e, copa) => copa === 2 ? !!(e.hoje && R27C.has(e.clube)) : e.copas.includes(copa);
   let MODO = 'draft', TP = null;                       // modo de montagem: sorteio jogador a jogador ou time pronto
   const normT = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   const rotulo = e => e.clube + ' ' + e.ano;
@@ -197,35 +197,41 @@ window.jogoCopa = (() => {
   }
 
   // ---------- torneio ----------
-  // ---------- Libertadores 2026: os 47 clubes reais, pré-Libertadores (Fases 1 a 3) e os 8 grupos do sorteio ----------
+  // ---------- Libertadores 2027: os 47 clubes classificados, pré-Libertadores (Fases 1 a 3) e os 8 grupos sorteados por potes ----------
   const oppMap = new Map(ELE.opp.map(o => [o[0], o])), s0Min = Math.min(...ELE.opp.map(o => o[2]));
   const hojeEnt = new Map(pool.filter(e => e.hoje).map(e => [e.clube, e]));
-  function time26(nome){
+  function time27(nome){
     const o = oppMap.get(nome), h = hojeEnt.get(nome), s0 = o ? o[2] : h ? forcaElenco(h) : s0Min - 0.15;
-    return {n: nome, cn: nome, c: R26.paises[nome] || '', s0, alt: o ? o[3] : (ALT[nome] || 0), s: s0 + PJ.sig * gauss(), jog: hojeJog.get(nome)};
+    return {n: nome, cn: nome, c: R27.paises[nome] || '', s0, alt: o ? o[3] : (ALT[nome] || 0), s: s0 + PJ.sig * gauss(), jog: hojeJog.get(nome)};
   }
   const preRes = (X, x) => typeof x === 'number' ? X.w[x] : X.eq(x);
   function montaFasePre(T, p){
-    const X = T.r26; X.idx = X.ties.map((t, i) => i).filter(i => X.ties[i].ph === p);
+    const X = T.r27; X.idx = X.ties.map((t, i) => i).filter(i => X.ties[i].ph === p);
     T.chave = X.idx.map(i => [preRes(X, X.ties[i].a), preRes(X, X.ties[i].b)]);
     T.fase = 'p' + p; T.homeSecond = Math.random() < 0.5; T.perna = 1; T.ida = null; T.k = 0;
   }
-  function abreGrupos26(T){
-    const X = T.r26, G = R26.grupos.map(g => g.map(x => preRes(X, x)));
+  function abreGrupos27(T){
+    const X = T.r27, pots = R27.pots.map(p => p.map(x => preRes(X, x)));
+    let G = null;
+    for (let tent = 0; tent < 300 && !G; tent++) {                       // um clube de cada pote por grupo, sem dois do mesmo país (se der)
+      const g = Array.from({length: 8}, () => []); let ok = true;
+      pots.forEach(p => { const o = shuf(p.slice()); o.forEach((t, i) => { if (g[i].some(u => u.c === t.c && tent < 299)) ok = false; g[i].push(t); }); });
+      if (ok) G = g;
+    }
     T.grupos = G.map(g => g.map(t => ({t, p: 0, sg: 0, gp: 0, j: 0, v: 0, e: 0, d: 0})));
     T.gi = G.findIndex(g => g.some(t => t.me)); T.fase = 'grupos'; T.rod = 0; T.k = 1; T.chave = null;
   }
-  function fechaPre26(vencedorMeu){
-    const T = S.T, X = T.r26, p = +T.fase[1];
+  function fechaPre27(vencedorMeu){
+    const T = S.T, X = T.r27, p = +T.fase[1];
     if (!vencedorMeu) { T.vivo = false; T.k = 0; T.preFase = p; return; }
     X.idx.forEach((ti, j) => { const par = T.chave[j]; X.w[ti] = par.some(t => t.me) ? par.find(t => t.me) : sim2(par[0], par[1]); });
-    if (p < 3) montaFasePre(T, p + 1); else abreGrupos26(T);
+    if (p < 3) montaFasePre(T, p + 1); else abreGrupos27(T);
   }
-  function criaTorneio26(){
+  function criaTorneio27(){
     const me = meuObj(), nome = S.pronto.clube, RODS = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
-    const X = {ties: R26.pre.map(t => Object.assign({}, t)), w: [], eq: {}};
-    X.eq = n => n === nome ? me : (X.eqs[n] = X.eqs[n] || time26(n)); X.eqs = {};
-    const T = {copa: COPA[S.copa], grupos: null, gi: -1, calendario: RODS.concat(RODS.map(r => r.map(([a, b]) => [b, a]))), rod: 0, fase: 'grupos', meus: [], hist: [], chave: null, rodKO: 0, perna: 1, terceiros: [], vivo: true, k: 1, pts: 0, golsP: 0, golsC: 0, invicto: true, maiorGoleada: 0, nj: 0, r26: X, art: {}};
+    const X = {ties: R27.pre.map(t => Object.assign({}, t)), w: [], eq: {}};
+    X.eq = n => n === nome ? me : (X.eqs[n] = X.eqs[n] || time27(n)); X.eqs = {};
+    const T = {copa: COPA[S.copa], grupos: null, gi: -1, calendario: RODS.concat(RODS.map(r => r.map(([a, b]) => [b, a]))), rod: 0, fase: 'grupos', meus: [], hist: [], chave: null, rodKO: 0, perna: 1, terceiros: [], vivo: true, k: 1, pts: 0, golsP: 0, golsC: 0, invicto: true, maiorGoleada: 0, nj: 0, r27: X, art: {}};
     S.T = T;
     me.s0 = forcaTime();
     const t0 = X.ties.find(t => t.a === nome || t.b === nome), minha = t0 ? t0.ph : 0;
@@ -233,10 +239,10 @@ window.jogoCopa = (() => {
       if (p === minha) { montaFasePre(T, p); return T; }
       X.ties.forEach((t, i) => { if (t.ph === p) X.w[i] = sim2(preRes(X, t.a), preRes(X, t.b)); });
     }
-    abreGrupos26(T); return T;
+    abreGrupos27(T); return T;
   }
   function criaTorneio(){
-    if (S.copa === 2) return criaTorneio26();
+    if (S.copa === 2) return criaTorneio27();
     const copa = COPA[S.copa], me = meuObj();
     const mk = ([n, c, s0, alt]) => ({n, c, s0, alt, s: s0 + PJ.sig * gauss(), jog: hojeJog.get(n)});
     const era = S.era === 'todas';
@@ -308,7 +314,7 @@ window.jogoCopa = (() => {
   }
   function fechaConfronto(vencedorMeu){
     const T = S.T, rod = T.fase;
-    if (T.r26 && /^p\d$/.test(rod)) return fechaPre26(vencedorMeu);
+    if (T.r27 && /^p\d$/.test(rod)) return fechaPre27(vencedorMeu);
     if (!vencedorMeu) { T.vivo = false; T.k = {po: 1, oit: 2, qua: 3, sem: 4, fin: 5}[rod] || 1; T.elimPo = rod === 'po'; return; }
     if (rod === 'fin') { T.vivo = false; T.k = 6; return; }
     // simula os outros confrontos e monta a próxima chave
@@ -428,7 +434,7 @@ window.jogoCopa = (() => {
   function render(){
     const f = S.fase;
     if (f === 'inicio') {
-      const cards = COPA.map((c, i) => i < 2 || MODO === 'pronto' ? `<button type="button" class="gm-copa-b${S.copa === i ? ' on' : ''}" data-copa="${i}" aria-pressed="${S.copa === i}" style="--cc:${c.cor}"><b>${c.n}</b><span>${i === 2 ? 'Os 47 clubes da edição de 2026, com os elencos de hoje: quem entrou na pré-Libertadores começa na Fase 1, 2 ou 3, e quem entrou nos grupos começa nos grupos' : i ? 'Grupos, playoff contra os terceiros da Libertadores e mata-mata' : 'Grupos, oitavas, quartas, semifinal e final em jogo único'}</span><small>${i === 2 ? timesDa(2).length + ' times para escolher' : pool.filter(e => e.copas.includes(i)).length + ' elencos no sorteio'}</small></button>` : '').join('');
+      const cards = COPA.map((c, i) => i < 2 || MODO === 'pronto' ? `<button type="button" class="gm-copa-b${S.copa === i ? ' on' : ''}" data-copa="${i}" aria-pressed="${S.copa === i}" style="--cc:${c.cor}"><b>${c.n}</b><span>${i === 2 ? 'Os 47 clubes que vão à edição de 2027, com os elencos de hoje: quem está na pré-Libertadores começa na Fase 1, 2 ou 3, e quem já está nos grupos começa nos grupos (sorteados por potes)' : i ? 'Grupos, playoff contra os terceiros da Libertadores e mata-mata' : 'Grupos, oitavas, quartas, semifinal e final em jogo único'}</span><small>${i === 2 ? timesDa(2).length + ' times para escolher' : pool.filter(e => e.copas.includes(i)).length + ' elencos no sorteio'}</small></button>` : '').join('');
       const regra = ['Monte um 4-3-3 com 11 titulares e 5 reservas.', 'A cada vez aparece o elenco de um clube que disputou aquela copa naquele ano.', 'Você tem 3 pulos para trocar o time sorteado.', 'Depois joga a copa partida a partida: escolhe tática, faz substituições e administra cansaço, lesões e expulsões.'];
       const ban = DES ? `<p class="qz-d gm-des">${fmt(+DES.nota ? '<b>{de}</b> fez <b>{res}</b> na {copa} com {pts} pts (time nota {nota}), com estes mesmos sorteios de elencos. Consegue mais?' : '<b>{de}</b> fez <b>{res}</b> na {copa} com {pts} pts, com estes mesmos sorteios de elencos. Consegue mais?', {de: esc2(DES.de || 'Um amigo'), res: esc2(resTxt(DES.k)), copa: COPA[DES.copa].n, pts: DES.pts, nota: DES.nota})}${DES.copa === S.copa && DES.era === S.era ? '' : ' <small>' + fmt('Para valer o desafio, escolha {copa} e “{era}”.', {copa: COPA[DES.copa].n, era: DES.era === 'todas' ? 'De todas as épocas' : 'Os clubes de hoje'}) + '</small>'}</p>` : '';
       body.innerHTML = ban + `<div class="gm-hero"><h3>Qual copa você quer disputar?</h3><div class="gm-copas">${cards}</div></div>${S.copa === 2 ? '' : `<h3 class="gm-h2">Quem são os adversários?</h3><div class="gm-copas gm-eras"><button type="button" class="gm-copa-b${S.era === 'todas' ? ' on' : ''}" data-era="todas" aria-pressed="${S.era === 'todas'}" style="--cc:#f0883e"><b>De todas as épocas</b><span>Clubes-temporada como Santos 1963 ou Boca Juniors 2004, com a força do elenco da época</span></button><button type="button" class="gm-copa-b${S.era === 'hoje' ? ' on' : ''}" data-era="hoje" aria-pressed="${S.era === 'hoje'}" style="--cc:#6e7681"><b>Os clubes de hoje</b><span>Os participantes atuais, com a força de 2026</span></button></div>`}${modoUI()}${formacoes(true)}<ul class="gm-regras">${regra.map(r => `<li>${r}</li>`).join('')}</ul><div class="qz-f"><button type="button" class="btn pri" id="gm-ini">Começar</button></div>`;
@@ -469,7 +475,7 @@ window.jogoCopa = (() => {
       (MODO === 'pronto' ? `<label class="gm-lab">Clube e ano (digite e escolha na lista)<input id="gm-tp" list="gm-tp-l" value="${esc2(val)}" placeholder="Ex.: Boca Juniors 2002" autocomplete="off"></label><datalist id="gm-tp-l">${timesDa(S.copa).map(e => `<option value="${esc2(rotulo(e))}" label="${esc2(e.titulo)}"></option>`).join('')}</datalist>` : '');
   }
   function painelCopa(){
-    const T = S.T; if (!T || (!T.grupos && !T.r26)) return '';
+    const T = S.T; if (!T || (!T.grupos && !T.r27)) return '';
     const aba = S.pn || '', bt = (k, t) => `<button type="button" class="gm-pn-b${aba === k ? ' on' : ''}" data-pn="${k}" aria-pressed="${aba === k}">${t}</button>`;
     let corpo = '';
     if (aba === 'part') {

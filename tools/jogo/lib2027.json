@@ -1,0 +1,271 @@
+{
+ "pots": [
+  [
+   [
+    "Palmeiras",
+    "BRA"
+   ],
+   [
+    "Flamengo",
+    "BRA"
+   ],
+   [
+    "Boca Juniors",
+    "ARG"
+   ],
+   [
+    "River Plate",
+    "ARG"
+   ],
+   [
+    "Peñarol",
+    "URU"
+   ],
+   [
+    "Fluminense",
+    "BRA"
+   ],
+   [
+    "Independiente del Valle",
+    "EQU"
+   ],
+   [
+    "Olimpia",
+    "PAR"
+   ]
+  ],
+  [
+   [
+    "Grêmio",
+    "BRA"
+   ],
+   [
+    "Bolívar",
+    "BOL"
+   ],
+   [
+    "Cruzeiro",
+    "BRA"
+   ],
+   [
+    "Colo-Colo",
+    "CHI"
+   ],
+   [
+    "Universitario",
+    "PER"
+   ],
+   [
+    "Junior",
+    "COL"
+   ],
+   [
+    "Rosario Central",
+    "ARG"
+   ],
+   [
+    "Alianza Lima",
+    "PER"
+   ]
+  ],
+  [
+   [
+    "U. de Chile",
+    "CHI"
+   ],
+   [
+    "Santa Fe",
+    "COL"
+   ],
+   [
+    "Argentinos Juniors",
+    "ARG"
+   ],
+   [
+    "Always Ready",
+    "BOL"
+   ],
+   [
+    "Platense",
+    "ARG"
+   ],
+   [
+    "Bahia",
+    "BRA"
+   ],
+   [
+    "Carabobo",
+    "VEN"
+   ],
+   [
+    "Liverpool (URU)",
+    "URU"
+   ]
+  ],
+  [
+   [
+    "Nacional (PAR)",
+    "PAR"
+   ],
+   [
+    "Macará",
+    "EQU"
+   ],
+   [
+    "Metropolitanos",
+    "VEN"
+   ],
+   [
+    "Belgrano",
+    "ARG"
+   ]
+  ]
+ ],
+ "pre": [
+  [
+   "Coquimbo Unido",
+   "CHI",
+   2
+  ],
+  [
+   "Everton de Viña del Mar",
+   "CHI",
+   2
+  ],
+  [
+   "América de Cali",
+   "COL",
+   2
+  ],
+  [
+   "Atlético Nacional",
+   "COL",
+   2
+  ],
+  [
+   "Real Potosí",
+   "BOL",
+   1
+  ],
+  [
+   "The Strongest",
+   "BOL",
+   2
+  ],
+  [
+   "Libertad",
+   "PAR",
+   2
+  ],
+  [
+   "Recoleta",
+   "PAR",
+   1
+  ],
+  [
+   "Sport Huancayo",
+   "PER",
+   2
+  ],
+  [
+   "Melgar",
+   "PER",
+   1
+  ],
+  [
+   "Montevideo City Torque",
+   "URU",
+   2
+  ],
+  [
+   "Nacional (URU)",
+   "URU",
+   1
+  ],
+  [
+   "Deportivo Táchira",
+   "VEN",
+   2
+  ],
+  [
+   "Deportivo La Guaira",
+   "VEN",
+   1
+  ],
+  [
+   "Independiente Rivadavia",
+   "ARG",
+   2
+  ],
+  [
+   "Athletico-PR",
+   "BRA",
+   2
+  ],
+  [
+   "Santos",
+   "BRA",
+   2
+  ],
+  [
+   "Aucas",
+   "EQU",
+   2
+  ],
+  [
+   "U. Católica (EQU)",
+   "EQU",
+   1
+  ]
+ ],
+ "ofi": {
+  "1": [
+   [
+    "Melgar",
+    "Real Potosí"
+   ],
+   [
+    "Nacional (URU)",
+    "Deportivo La Guaira"
+   ],
+   [
+    "U. Católica (EQU)",
+    "Recoleta"
+   ]
+  ],
+  "2": [
+   [
+    "América de Cali",
+    "Coquimbo Unido"
+   ],
+   [
+    "Athletico-PR",
+    "W:1-0"
+   ],
+   [
+    "Deportivo Táchira",
+    "W:1-1"
+   ],
+   [
+    "Montevideo City Torque",
+    "Aucas"
+   ],
+   [
+    "Libertad",
+    "W:1-2"
+   ],
+   [
+    "The Strongest",
+    "Independiente Rivadavia"
+   ],
+   [
+    "Atlético Nacional",
+    "Sport Huancayo"
+   ],
+   [
+    "Santos",
+    "Everton de Viña del Mar"
+   ]
+  ]
+ }
+}
