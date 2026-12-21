@@ -704,7 +704,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sul-Americana e ranking de clubes</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projeção até a final →</a><span class="pill">Criado por Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-20T22:57-03:00"><b>domingo, 20/12/2026, às 22h57</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Última atualização: <time id="last-upd" datetime="2026-12-20T23:36-03:00"><b>domingo, 20/12/2026, às 23h36</b></time> <span class="upd-tz">(horário de Brasília)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <section class="start" id="comece" aria-label="Comece por aqui">
   <form class="busca busca-topo" role="search"><label for="busca-topo">Procure um clube</label><div class="bt-row"><input id="busca-topo" class="busca-in" type="search" list="busca-lista" placeholder="Ex.: Cruzeiro, Boca" aria-label="Buscar clube: abre a página dele, com as duas copas" autocomplete="off" enterkeyhint="go"><button type="submit" class="btn pri">Buscar</button></div></form>
@@ -1328,6 +1328,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Atualizações e fontes">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Atualizações e fontes</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><ul>
+    <li><b>Atualização de 20/12/2026, 23h36 (nomes na artilharia do jogo).</b> Na artilharia do jogo Monte seu time, os gols dos outros times agora saem com <b>nomes de jogadores</b> também para os clubes sem elenco de hoje: o jogo usa o elenco histórico mais recente do clube. "Atacante do clube" só aparece para os poucos clubes sem nenhum elenco na base.</li>
     <li><b>Atualização de 20/12/2026, 22h57 (Libertadores 2027 no jogo).</b> A copa do jogo Monte seu time passou de <b>Libertadores 2026</b> para <b>Libertadores 2027</b>: valem os <b>47 clubes que vão à edição de 2027</b> (28 direto na fase de grupos e 19 na pré-Libertadores), com os elencos de hoje. Quem está na pré começa na <b>Fase 1, 2 ou 3</b> conforme o sorteio de 17/12 (Melgar x Real Potosí, Nacional x La Guaira, U. Católica x Recoleta, etc.), e quem já está nos grupos começa nos grupos. Como o sorteio dos grupos só acontece em 17/03, eles são <b>sorteados por potes</b> a cada campanha: um clube de cada pote por grupo, sem dois do mesmo país quando possível, e o pote 4 recebe os 4 vencedores da Fase 3. A Fase 3 pareia os vencedores da Fase 2 em sequência.</li>
     <li><b>Atualização de 20/12/2026, 18h50 (Libertadores 2026 no jogo).</b> No modo <b>Time pronto</b> do jogo Monte seu time, o seu time agora aparece com o <b>nome do clube escolhido</b> (com escudo) em vez de "Seu time". Há também uma nova copa, <b>Libertadores 2026</b>: os <b>47 clubes reais da edição</b>, com os elencos de hoje (os 39 que têm elenco podem ser escolhidos; os outros 8 jogam como adversários). Vale a estrutura real: quem entrou na <b>pré-Libertadores</b> começa na Fase 1, 2 ou 3 contra o adversário real daquele confronto (ida e volta), e quem entrou direto começa na <b>fase de grupos</b>, no grupo do sorteio verdadeiro. Os 4 classificados da Fase 3 ocupam as 4 vagas dos grupos, e depois seguem os mesmos mata-matas da Libertadores. As outras partidas são simuladas pela força de cada clube.</li>
     <li><b>Atualização de 20/12/2026, 16h50 (time pronto, participantes e artilharia no jogo).</b> No jogo <b>Monte seu time</b> há um novo modo, <b>Time pronto</b>: em vez de sortear jogador a jogador, você escolhe um clube e um ano (por exemplo Boca Juniors 2003) e joga a copa com o elenco daquele time, já escalado na formação que você escolher (os 11 melhores por posição e 5 reservas). O desafio por link também vale para esse modo. Durante a copa, dois botões novos mostram os <b>participantes</b> (as tabelas dos 8 grupos e os confrontos do mata-mata) e a <b>artilharia</b> da competição, com os seus jogadores destacados. Os gols dos outros times são sorteados entre os jogadores de cada elenco, pelo peso de ataque de cada um. Os recordes pessoais não contam no modo Time pronto.</li>
@@ -5487,13 +5488,16 @@ window.jogoCopa = (() => {
     return aviso;
   }
 
+  // elenco para os artilheiros dos adversários: o de hoje; se o clube não tem, o elenco histórico mais recente dele na base
+  const ultimoElenco = new Map(); pool.filter(e => !e.hoje && e.jog && e.jog.length).forEach(e => { const o = ultimoElenco.get(e.clube); if (!o || e.ano > o.ano) ultimoElenco.set(e.clube, e); });
+  const jogDe = n => hojeJog.get(n) || (ultimoElenco.get(n) || {}).jog;
   // ---------- torneio ----------
   // ---------- Libertadores 2027: os 47 clubes classificados, pré-Libertadores (Fases 1 a 3) e os 8 grupos sorteados por potes ----------
   const oppMap = new Map(ELE.opp.map(o => [o[0], o])), s0Min = Math.min(...ELE.opp.map(o => o[2]));
   const hojeEnt = new Map(pool.filter(e => e.hoje).map(e => [e.clube, e]));
   function time27(nome){
     const o = oppMap.get(nome), h = hojeEnt.get(nome), s0 = o ? o[2] : h ? forcaElenco(h) : s0Min - 0.15;
-    return {n: nome, cn: nome, c: R27.paises[nome] || '', s0, alt: o ? o[3] : (ALT[nome] || 0), s: s0 + PJ.sig * gauss(), jog: hojeJog.get(nome)};
+    return {n: nome, cn: nome, c: R27.paises[nome] || '', s0, alt: o ? o[3] : (ALT[nome] || 0), s: s0 + PJ.sig * gauss(), jog: jogDe(nome)};
   }
   const preRes = (X, x) => typeof x === 'number' ? X.w[x] : X.eq(x);
   function montaFasePre(T, p){
@@ -5535,7 +5539,7 @@ window.jogoCopa = (() => {
   function criaTorneio(){
     if (S.copa === 2) return criaTorneio27();
     const copa = COPA[S.copa], me = meuObj();
-    const mk = ([n, c, s0, alt]) => ({n, c, s0, alt, s: s0 + PJ.sig * gauss(), jog: hojeJog.get(n)});
+    const mk = ([n, c, s0, alt]) => ({n, c, s0, alt, s: s0 + PJ.sig * gauss(), jog: jogDe(n)});
     const era = S.era === 'todas';
     let base = (era ? rivaisEra(S.copa, 31, S.pronto ? [S.pronto.clube] : []).map(o => Object.assign(o, {s: o.s0 + PJ.sig * gauss() * 0.5})) : ELE.opp.slice(copa.lib ? 0 : 32, copa.lib ? 32 : 64).map(mk).sort((a, b) => a.s0 - b.s0)); if (!era) base.shift();
     const T = base.concat(me); T.forEach(t => { if (t.me) { t.s0 = forcaTime(); } });

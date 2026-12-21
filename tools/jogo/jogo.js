@@ -196,13 +196,16 @@ window.jogoCopa = (() => {
     return aviso;
   }
 
+  // elenco para os artilheiros dos adversários: o de hoje; se o clube não tem, o elenco histórico mais recente dele na base
+  const ultimoElenco = new Map(); pool.filter(e => !e.hoje && e.jog && e.jog.length).forEach(e => { const o = ultimoElenco.get(e.clube); if (!o || e.ano > o.ano) ultimoElenco.set(e.clube, e); });
+  const jogDe = n => hojeJog.get(n) || (ultimoElenco.get(n) || {}).jog;
   // ---------- torneio ----------
   // ---------- Libertadores 2027: os 47 clubes classificados, pré-Libertadores (Fases 1 a 3) e os 8 grupos sorteados por potes ----------
   const oppMap = new Map(ELE.opp.map(o => [o[0], o])), s0Min = Math.min(...ELE.opp.map(o => o[2]));
   const hojeEnt = new Map(pool.filter(e => e.hoje).map(e => [e.clube, e]));
   function time27(nome){
     const o = oppMap.get(nome), h = hojeEnt.get(nome), s0 = o ? o[2] : h ? forcaElenco(h) : s0Min - 0.15;
-    return {n: nome, cn: nome, c: R27.paises[nome] || '', s0, alt: o ? o[3] : (ALT[nome] || 0), s: s0 + PJ.sig * gauss(), jog: hojeJog.get(nome)};
+    return {n: nome, cn: nome, c: R27.paises[nome] || '', s0, alt: o ? o[3] : (ALT[nome] || 0), s: s0 + PJ.sig * gauss(), jog: jogDe(nome)};
   }
   const preRes = (X, x) => typeof x === 'number' ? X.w[x] : X.eq(x);
   function montaFasePre(T, p){
@@ -244,7 +247,7 @@ window.jogoCopa = (() => {
   function criaTorneio(){
     if (S.copa === 2) return criaTorneio27();
     const copa = COPA[S.copa], me = meuObj();
-    const mk = ([n, c, s0, alt]) => ({n, c, s0, alt, s: s0 + PJ.sig * gauss(), jog: hojeJog.get(n)});
+    const mk = ([n, c, s0, alt]) => ({n, c, s0, alt, s: s0 + PJ.sig * gauss(), jog: jogDe(n)});
     const era = S.era === 'todas';
     let base = (era ? rivaisEra(S.copa, 31, S.pronto ? [S.pronto.clube] : []).map(o => Object.assign(o, {s: o.s0 + PJ.sig * gauss() * 0.5})) : ELE.opp.slice(copa.lib ? 0 : 32, copa.lib ? 32 : 64).map(mk).sort((a, b) => a.s0 - b.s0)); if (!era) base.shift();
     const T = base.concat(me); T.forEach(t => { if (t.me) { t.s0 = forcaTime(); } });
