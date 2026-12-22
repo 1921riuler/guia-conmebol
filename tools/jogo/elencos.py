@@ -6,7 +6,7 @@ Confiança do elenco: A = tenho segurança dos nomes; M = nomes certos, mas pode
 B = incerto, conferir com cuidado.
 Rode:  python tools/jogo/elencos.py   -> grava dados/elencos_historicos.json e dados/ELENCOS_REVISAO.md
 """
-import json, pathlib
+import json, pathlib, re
 RAIZ = pathlib.Path(__file__).resolve().parent.parent.parent
 
 E = []
@@ -193,6 +193,23 @@ def sfid(clube, nome):
         if all(t in xt for t in nt) or all(t in nt for t in xt) or (len(nt) >= 2 and len(xt) >= 2 and nt[-1] == xt[-1] and nt[0][0] == xt[0][0]): cand.add(i)
     return int(next(iter(cand))) if len(cand) == 1 else 0
 
+def fotos_ogol():
+    """Fotos do ogol por id de jogador (fotos_ogol.json). Valor compacto: 'n'|'o' + resto do arquivo depois do id (o diretório sai do id);
+    'f' + caminho completo quando o id não é numérico."""
+    f = pathlib.Path(__file__).with_name('fotos_ogol.json')
+    if not f.exists(): return {}
+    out = {}
+    for k, v in json.load(open(f, encoding='utf8')).items():
+        if not v: continue
+        m = re.match(r'^(new/\d\d/\d\d|\d\d)/(\d+)(_.+)$', v)
+        if m and k.isdigit() and m.group(2) == k:
+            d = k[-4:].rjust(4, '0')
+            if m.group(1).startswith('new/') and m.group(1) == 'new/' + d[:2] + '/' + d[2:]: out[k] = 'n' + m.group(3)
+            elif not m.group(1).startswith('new/') and m.group(1) == k[-2:].rjust(2, '0'): out[k] = 'o' + m.group(3)
+            else: out[k] = 'f' + v
+        else: out[k] = 'f' + v
+    return out
+
 def libertadores2027():
     """Libertadores 2027 a partir de lib2027.json (potes e sorteio da pré de 17/12 tirados do Guia): confrontos da pré (Fases 1 a 3,
     a Fase 3 pareia os vencedores da Fase 2 em sequência) e os 4 potes; o pote 4 recebe os 4 vencedores da Fase 3 (número = confronto).
@@ -236,7 +253,7 @@ def montar():
     opp = [[r['n'], r['c'], v[0], v[1]] for r, v in opp]
     pj = {k: PJ[k] for k in ('mu', 'casa', 'alt', 'sig')}
     alt = {n: v[1] for n, v in PJ['t'].items() if v[1] >= 1500}
-    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r27': libertadores2027(), 'ex': json.load(open(pathlib.Path(__file__).with_name('sofa_elencos.json'), encoding='utf8'))}
+    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r27': libertadores2027(), 'fo': fotos_ogol(), 'ex': json.load(open(pathlib.Path(__file__).with_name('sofa_elencos.json'), encoding='utf8'))}
 
 def main():
     import sys, re

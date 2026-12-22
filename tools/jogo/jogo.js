@@ -34,7 +34,14 @@ window.jogoCopa = (() => {
   const pois = l => { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; };
   const esc2 = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   // foto do jogador (Sofascore, link direto sem enviar a origem); some sozinha se não carregar
-  const foto = sf => sf ? `<img class="gm-ft" src="https://img.sofascore.com/api/v1/player/${sf}/image" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  const urlFoto = j => {
+    if (j.sf) return 'https://img.sofascore.com/api/v1/player/' + j.sf + '/image';
+    const v = ELE.fo && j.id ? ELE.fo[j.id] : ''; if (!v) return '';
+    const k = String(j.id); if (v[0] === 'f') return 'https://cdn-img.staticzz.com/img/jogadores/' + v.slice(1);
+    const d = k.slice(-4).padStart(4, '0');
+    return 'https://cdn-img.staticzz.com/img/jogadores/' + (v[0] === 'n' ? 'new/' + d.slice(0, 2) + '/' + d.slice(2) : d.slice(2)) + '/' + k + v.slice(1);
+  };
+  const foto = u => u ? `<img class="gm-ft" src="${u}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
   const crestOf = (n, c) => (typeof crest === 'function' ? crest(n, c) : '');
   const sobrenome = n => { const p = String(n).trim().split(/\s+/); return p.length > 1 && p[p.length - 1].length > 2 ? p[p.length - 1] : p[0]; };
   const tier = v => v >= 88 ? 'ouro' : v >= 78 ? 'prata' : 'bronze';
@@ -270,9 +277,9 @@ window.jogoCopa = (() => {
     const T = S.T; if (!T || !g) return; const A = T.art || (T.art = {}), L = t.jog && t.jog.length ? t.jog : null, clube = meu || t.n;
     if (L && !t._w) t._w = L.map(j => (PESO[j.p] || 1) * Math.pow(Math.max(j.nota, 40) / 80, 3));
     for (let i = 0; i < g; i++) {
-      let nome = 'Atacante do ' + clube, sf = 0;
-      if (L) { const tot = t._w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= t._w[k]) > 0) k++; nome = L[k].n; sf = L[k].sf || 0; }
-      const key = nome + '|' + clube; (A[key] = A[key] || {n: nome, c: clube, g: 0, me: !!meu, sf}).g++;
+      let nome = 'Atacante do ' + clube, fu = '';
+      if (L) { const tot = t._w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= t._w[k]) > 0) k++; nome = L[k].n; fu = urlFoto(L[k]); }
+      const key = nome + '|' + clube; (A[key] = A[key] || {n: nome, c: clube, g: 0, me: !!meu, fu}).g++;
     }
   }
   function lancaGrupo(tab, i, j, x, y){
@@ -447,7 +454,7 @@ window.jogoCopa = (() => {
     } else if (f === 'draft') {
       const e = S.atual, n = escolhidos().length, ab = abertas();
       const cols = ORD.map(p => { const L = e.jog.filter(j => j.p === p).sort((a, b) => b.nota - a.nota); if (!L.length) return '';
-        return `<div class="gm-gp"><h4>${PN[p]}</h4>` + L.map(j => `<button type="button" class="gm-pl ${tier(j.nota)}" data-n="${esc2(j.n)}" data-p="${p}"${ab[p] && !jaTem(j) ? '' : ' disabled'}${jaTem(j) ? ' title="Este jogador já está no seu time, em outro clube e ano"' : ''}>${foto(j.sf)}<b>${j.nota}</b><span>${esc2(j.n)}${jaTem(j) ? '<em class="gm-dup">já está no seu time</em>' : ''}</span></button>`).join('') + '</div>'; }).join('');
+        return `<div class="gm-gp"><h4>${PN[p]}</h4>` + L.map(j => `<button type="button" class="gm-pl ${tier(j.nota)}" data-n="${esc2(j.n)}" data-p="${p}"${ab[p] && !jaTem(j) ? '' : ' disabled'}${jaTem(j) ? ' title="Este jogador já está no seu time, em outro clube e ano"' : ''}>${foto(urlFoto(j))}<b>${j.nota}</b><span>${esc2(j.n)}${jaTem(j) ? '<em class="gm-dup">já está no seu time</em>' : ''}</span></button>`).join('') + '</div>'; }).join('');
       body.innerHTML = faixa() + `<div class="gm-prog" aria-label="Escolhas"><span>Escolha <b>${n + 1}</b> de 16</span><i class="gm-bar"><u style="width:${n / 16 * 100}%"></u></i><span>Pulos: <b>${S.pulos}</b></span></div>` +
         `<div class="gm-cols"><div>${campo(false)}${banco(false)}</div><div class="gm-sorteio"><div class="gm-tm">${crestOf(e.clube, e.c)}<div><h3>${esc2(e.clube)} ${e.ano}</h3><small>${esc2(e.titulo)}</small></div></div><div class="gm-sq">${cols}</div>` +
         `<div class="qz-f"><button type="button" class="btn" id="gm-pular"${S.pulos > 0 ? '' : ' disabled'}>Pular este time</button><button type="button" class="btn" id="gm-reiniciar">Recomeçar</button></div></div></div>`;
@@ -506,7 +513,7 @@ window.jogoCopa = (() => {
         corpo += `<h4 class="gm-pn-h">${NOME}: confrontos</h4><ul class="gm-pn-ko">${T.chave.map(p => `<li class="${p.some(t => t.me) ? 'me' : ''}">${esc2(p[0].n)} <i>×</i> ${esc2(p[1].n)}</li>`).join('')}</ul>`; }
     } else if (aba === 'art') {
       const L = Object.values(T.art || {}).sort((a, b) => b.g - a.g || (b.me - a.me) || a.n.localeCompare(b.n)).slice(0, 10);
-      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th>Gols</th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${foto(x.sf)}${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td><b>${x.g}</b></td></tr>`).join('')}</tbody></table></div><p class="gm-dica">Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador. Fotos: Sofascore.</p>` : '<p class="gm-dica">Ainda não há gols na copa.</p>';
+      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th>Gols</th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${foto(x.fu)}${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td><b>${x.g}</b></td></tr>`).join('')}</tbody></table></div><p class="gm-dica">Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador. Fotos: Sofascore.</p>` : '<p class="gm-dica">Ainda não há gols na copa.</p>';
     }
     return `<section class="gm-pn" aria-label="Participantes e artilharia"><div class="gm-pn-t">${bt('part', 'Participantes')}${bt('art', 'Artilharia')}</div>${corpo}</section>`;
   }
