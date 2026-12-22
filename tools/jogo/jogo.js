@@ -156,6 +156,7 @@ window.jogoCopa = (() => {
     const W = {ATA: 6, MEI: 2.6, LAT: 0.9, ZAG: 0.8, GOL: 0.02}, xs = presentes().map(({p, i}) => ({p, w: (W[SLOTS[i]] || 1) * Math.pow(Math.max(p.nota, 40) / 80, 3)}));
     const tot = xs.reduce((s, x) => s + x.w, 0); let r = Math.random() * tot, k = 0; while (k < xs.length - 1 && (r -= xs[k].w) > 0) k++; return xs[k].p;
   }
+  function assistMeu(gol){ return sorteiaPasse(presentes().map(x => x.p), gol, x => PASSE[x.p] || 1); }
   function artilheiroOpp(t){
     const L = t.jog && t.jog.length ? t.jog : null; if (!L) return null;
     if (!t._w) t._w = L.map(x => (PESO[x.p] || 1) * Math.pow(Math.max(x.nota, 40) / 80, 3));
@@ -168,7 +169,8 @@ window.jogoCopa = (() => {
     const lh = Math.exp(PJ.mu + (M.neutro ? 0 : PJ.casa) + PJ.alt * al + d / 2), la = Math.exp(PJ.mu - d / 2 - 0.5 * PJ.alt * al);
     const baixas = S.st.filter(p => p && p.fora).length;
     const F = FORMS[S.form];
-    return [(M.casa ? lh : la) * T.f * F.f * Math.pow(0.8, baixas), (M.casa ? la : lh) * T.c * F.c * Math.pow(1.22, baixas)];
+    const ov = M.oppV || 0;   // adversário com menos um: ele cria menos e sofre mais
+    return [(M.casa ? lh : la) * T.f * F.f * Math.pow(0.8, baixas) * Math.pow(1.15, ov), (M.casa ? la : lh) * T.c * F.c * Math.pow(1.22, baixas) * Math.pow(0.8, ov)];
   }
   const banco_ok = () => S.bn.some(p => p && disp(p));
   const subsRest = () => 5 - S.M.subs;
@@ -185,8 +187,27 @@ window.jogoCopa = (() => {
   function tick(){
     const M = S.M; if (!M || M.pausa || M.fim) return parar();
     M.min++; const [lm, ld] = taxas(), fim = M.et ? 120 : 90;
-    if (Math.random() < lm / 90) { M.gm++; const a = escolheArtilheiro(), ev = {m: M.min, t: 'me', n: a.n, fu: a.fu}; M.ev.push(ev); golPop(ev); }
-    if (Math.random() < ld / 90) { M.gd++; const a = artilheiroOpp(M.opp), ev = {m: M.min, t: 'opp', n: M.opp.n, jn: a ? a.n : '', fu: a ? urlFoto(a) : ''}; M.ev.push(ev); golPop(ev); }
+    if (Math.random() < lm / 90) { M.gm++; const a = escolheArtilheiro(), s = assistMeu(a), ev = {m: M.min, t: 'me', n: a.n, fu: a.fu}; if (s) { ev.as = s.n; ev.asfu = s.fu; } M.ev.push(ev); golPop(ev); }
+    if (Math.random() < ld / 90) { M.gd++; const a = artilheiroOpp(M.opp), s = a ? sorteiaPasse(M.opp.jog, a, x => PASSE[x.p]) : null, ev = {m: M.min, t: 'opp', n: M.opp.n, jn: a ? a.n : '', fu: a ? urlFoto(a) : ''}; if (s) { ev.as = s.n; ev.asfu = urlFoto(s); } M.ev.push(ev); golPop(ev); }
+    // cartões: amarelo (dois viram vermelho) e vermelho direto, nos dois times
+    const CW = {ZAG: 1.5, LAT: 1.3, MEI: 1.2, ATA: 0.8, GOL: 0.3};
+    presentes().forEach(({p, i}) => {
+      if (p.fora) return; const w = CW[SLOTS[i]] || 1;
+      if (Math.random() < 0.0022 * w) {
+        if (p.am) { p.am = 2; p.fora = true; p.verm = true; M.forcada = true; const ev = {m: M.min, t: 'verm', n: p.n, fu: p.fu, seg: 1}; M.ev.push(ev); cartaoPop(ev); }
+        else { p.am = 1; const ev = {m: M.min, t: 'am', n: p.n, fu: p.fu}; M.ev.push(ev); cartaoPop(ev); }
+      }
+    });
+    if (M.opp.jog && M.opp.jog.length) {
+      const OA = M.oa || (M.oa = {}), L = M.opp.jog.filter(x => !(OA[x.n] === 9));
+      if (L.length && Math.random() < 0.0165) {
+        const w = L.map(x => CW[x.p] || 1), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= w[k]) > 0) k++; const x = L[k];
+        if (OA[x.n] === 1) { OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x), seg: 1}; M.ev.push(ev); cartaoPop(ev); }
+        else { OA[x.n] = 1; const ev = {m: M.min, t: 'amo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev); }
+      } else if (L.length > 6 && Math.random() < 0.00085) {
+        const x = L[Math.floor(Math.random() * L.length)]; OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev);
+      }
+    }
     presentes().forEach(({p}) => {
       if (Math.random() < 0.02 / 90) { p.fora = true; p.lesM = true; M.ev.push({m: M.min, t: 'les', n: p.n}); M.forcada = true; }
       else if (Math.random() < 0.012 / 90) { p.fora = true; p.verm = true; M.ev.push({m: M.min, t: 'verm', n: p.n}); }
@@ -222,7 +243,7 @@ window.jogoCopa = (() => {
       if (p.lesM) { p.les = 2 + rnd(2); aviso.push(p.n + ' se lesionou e desfalca os próximos jogos.'); }
       if (p.verm) { p.sus = 1; aviso.push(p.n + ' foi expulso e cumpre suspensão no próximo jogo.'); }
       if (p.jogou) p.en = Math.max(35, (p.en === undefined ? 100 : p.en) - (r.et ? 17 : 10) - (S.tat === 'atq' ? 3 : 0)); else p.en = Math.min(100, (p.en === undefined ? 100 : p.en) + 30);
-      p.jogou = false; p.fora = false; p.lesM = false; p.verm = false; });
+      p.jogou = false; p.fora = false; p.lesM = false; p.verm = false; p.am = 0; });
     return aviso;
   }
 
@@ -311,13 +332,22 @@ window.jogoCopa = (() => {
   }
   // artilharia da copa: gols dos outros times saem de jogadores dos elencos (peso por posição e nota)
   const PESO = {ATA: 6, MEI: 2.6, LAT: 0.9, ZAG: 0.8, GOL: 0.02};
+  // artilharia/assistências/cartões do torneio
+  const artEnt = (nome, clube, me, fu) => { const T = S.T, A = T.art || (T.art = {}), key = nome + '|' + clube, x = A[key] = A[key] || {n: nome, c: clube, g: 0, a: 0, me: !!me, fu: fu || ''}; if (fu && !x.fu) x.fu = fu; return x; };
+  const cartEnt = (nome, clube, me, fu) => { const T = S.T, C = T.cart || (T.cart = {}), key = nome + '|' + clube, x = C[key] = C[key] || {n: nome, c: clube, am: 0, vm: 0, me: !!me, fu: fu || ''}; if (fu && !x.fu) x.fu = fu; return x; };
+  const PASSE = {MEI: 3, ATA: 2.2, LAT: 1.6, ZAG: 0.6, GOL: 0.03};
+  function sorteiaPasse(L, exclui, peso){
+    const xs = L.filter(x => x !== exclui); if (!xs.length || Math.random() > 0.78) return null;   // nem todo gol tem assistência
+    const w = xs.map(x => (peso(x) || 1) * Math.pow(Math.max(x.nota, 40) / 80, 3)), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < xs.length - 1 && (r -= w[k]) > 0) k++; return xs[k];
+  }
   function marca(t, g, meu){
     const T = S.T; if (!T || !g) return; const A = T.art || (T.art = {}), L = t.jog && t.jog.length ? t.jog : null, clube = meu || t.n;
     if (L && !t._w) t._w = L.map(j => (PESO[j.p] || 1) * Math.pow(Math.max(j.nota, 40) / 80, 3));
     for (let i = 0; i < g; i++) {
-      let nome = 'Atacante do ' + clube, fu = '';
-      if (L) { const tot = t._w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= t._w[k]) > 0) k++; nome = L[k].n; fu = urlFoto(L[k]); }
-      const key = nome + '|' + clube; (A[key] = A[key] || {n: nome, c: clube, g: 0, me: !!meu, fu}).g++;
+      let nome = 'Atacante do ' + clube, fu = '', sc = null;
+      if (L) { const tot = t._w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= t._w[k]) > 0) k++; sc = L[k]; nome = sc.n; fu = urlFoto(sc); }
+      artEnt(nome, clube, !!meu, fu).g++;
+      if (sc) { const as = sorteiaPasse(L, sc, x => PASSE[x.p]); if (as) artEnt(as.n, clube, !!meu, urlFoto(as)).a++; }
     }
   }
   function lancaGrupo(tab, i, j, x, y){
@@ -379,7 +409,15 @@ window.jogoCopa = (() => {
   function concluir(n, r){
     const T = S.T;
     r.fase = n.fase; r.leg = n.leg; r.tipo = n.tipo; T.nj++;
-    { const meuNome = nomeMeu(); (r.ev || []).forEach(e => { if (e.t === 'me') { const A = T.art || (T.art = {}), key = e.n + '|' + meuNome; (A[key] = A[key] || {n: e.n, c: meuNome, g: 0, me: true}).g++; } else if (e.t === 'opp') marca(r.opp, 1); }); }
+    { const meuNome = nomeMeu(), oc = r.opp ? r.opp.n : '';
+      (r.ev || []).forEach(e => {
+        if (e.t === 'me') { artEnt(e.n, meuNome, true, e.fu).g++; if (e.as) artEnt(e.as, meuNome, true, e.asfu).a++; }
+        else if (e.t === 'opp') { if (e.jn) { artEnt(e.jn, oc, false, e.fu).g++; if (e.as) artEnt(e.as, oc, false, e.asfu).a++; } else marca(r.opp, 1); }
+        else if (e.t === 'am') cartEnt(e.n, meuNome, true, e.fu).am++;
+        else if (e.t === 'verm') { const c = cartEnt(e.n, meuNome, true, e.fu); c.vm++; if (e.seg) c.am++; }
+        else if (e.t === 'amo') cartEnt(e.jn, oc, false, e.fu).am++;
+        else if (e.t === 'vermo') { const c = cartEnt(e.jn, oc, false, e.fu); c.vm++; if (e.seg) c.am++; }
+      }); }
     T.golsP += r.meus; T.golsC += r.deles; if (r.meus < r.deles) T.invicto = false; T.maiorGoleada = Math.max(T.maiorGoleada, r.meus - r.deles);
     const resultado = r.meus > r.deles ? 'v' : r.meus === r.deles ? 'e' : 'd';
     const P = PTS[cp(S.copa)], liga = (T.copa.lib ? PTS[0] : PTS[1]);
@@ -461,12 +499,21 @@ window.jogoCopa = (() => {
   // pop-up de gol: foto do artilheiro, nome, minuto e escudo
   let golT = 0;
   function golPop(ev){
-    if (!ev || typeof document === 'undefined' || !document.getElementById('gm-body')) return;
+    if (!ev || S.M && S.M.skip || typeof document === 'undefined' || !document.getElementById('gm-body')) return;
     const meu = ev.t === 'me', nome = meu ? ev.n : (ev.jn || fmt('Gol do {t}', {t: ev.n})), clube = meu ? clubeMeu() : (S.M && S.M.opp ? (S.M.opp.cn || S.M.opp.n) : ''), pais = meu ? (S.pronto ? S.pronto.c : S.lenda ? S.lenda.c : '') : (S.M && S.M.opp ? S.M.opp.c : '');
     let el = document.getElementById('gm-golpop'); if (el) el.remove();
-    el = document.createElement('div'); el.id = 'gm-golpop'; el.className = 'gm-golpop ' + (meu ? 'meu' : 'opp'); el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
-    el.innerHTML = `${foto(ev.fu, 'gm-gp-f')}<div class="gm-gp-t"><b>${meu ? 'GOL!' : 'GOL DO ADVERSÁRIO'}</b><span>${esc2(nome)}</span><small>${ev.m}’ · ${esc2(meu ? nomeMeu() : ev.n)}</small></div>${clube ? crestOf(clube, pais) : ''}`;
+    el = document.createElement('div'); el.id = 'gm-golpop'; el.className = 'gm-golpop gol ' + (meu ? 'meu' : 'opp'); el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    el.innerHTML = `${foto(ev.fu, 'gm-gp-f')}<div class="gm-gp-t"><b>${meu ? 'GOL!' : 'GOL DO ADVERSÁRIO'}</b><span>${esc2(nome)}</span><small>${ev.m}’ · ${esc2(meu ? nomeMeu() : ev.n)}</small>${ev.as ? '<small class="gm-gp-as">' + fmt('Assistência: {a}', {a: esc2(ev.as)}) + '</small>' : ''}</div>${clube ? crestOf(clube, pais) : ''}`;
     document.body.appendChild(el); clearTimeout(golT); golT = setTimeout(() => { const x = document.getElementById('gm-golpop'); if (x) x.remove(); }, 2600);
+  }
+  function cartaoPop(ev){
+    if (!ev || S.M && S.M.skip || typeof document === 'undefined' || !document.getElementById('gm-body')) return;
+    const vm = ev.t === 'verm' || ev.t === 'vermo', meu = ev.t === 'am' || ev.t === 'verm', nome = meu ? ev.n : ev.jn;
+    let el = document.getElementById('gm-golpop'); if (el && el.classList.contains('gol')) return;   // não cobre o pop-up de gol
+    if (el) el.remove();
+    el = document.createElement('div'); el.id = 'gm-golpop'; el.className = 'gm-golpop card ' + (vm ? 'vm' : 'am'); el.setAttribute('role', 'status');
+    el.innerHTML = `<i class="gm-cartao ${vm ? 'vm' : 'am'} grande" aria-hidden="true"></i>${foto(ev.fu, 'gm-gp-f')}<div class="gm-gp-t"><b>${vm ? (ev.seg ? 'SEGUNDO AMARELO' : 'EXPULSO') : 'AMARELO'}</b><span>${esc2(nome)}</span><small>${ev.m}’ · ${esc2(meu ? nomeMeu() : ev.n)}</small></div>`;
+    document.body.appendChild(el); clearTimeout(golT); golT = setTimeout(() => { const x = document.getElementById('gm-golpop'); if (x) x.remove(); }, 2000);
   }
   const placar = (r) => {
     const m = r.casa ? nomeMeu() : r.opp.n, v = r.casa ? r.opp.n : nomeMeu(), gm = r.casa ? r.meus : r.deles, gv = r.casa ? r.deles : r.meus;
@@ -480,8 +527,9 @@ window.jogoCopa = (() => {
 
   const placarLive = () => placar({casa: S.M.casa, opp: S.M.opp, meus: S.M.gm, deles: S.M.gd});
   function linhaEv(e){
-    const t = {me: () => `Gol de <b>${esc2(e.n)}</b>`, opp: () => `Gol do ${esc2(e.n)}${e.jn ? ' (' + esc2(e.jn) + ')' : ''}`, les: () => `${esc2(e.n)} se machucou`, verm: () => `${esc2(e.n)} foi expulso`, sub: () => `Sai ${esc2(e.out)}, entra ${esc2(e.n)}`, pos: () => `Troca de posição: ${esc2(e.n)} ↔ ${esc2(e.out)}`}[e.t];
-    return `<li class="${e.t}">${e.m}’ ${t ? t() : ''}</li>`;
+    const ass = e.as ? ' <small>' + fmt('assistência de {a}', {a: esc2(e.as)}) + '</small>' : '', cd = k => `<i class="gm-cartao ${k}" aria-hidden="true"></i>`;
+    const t = {me: () => `Gol de <b>${esc2(e.n)}</b>${ass}`, opp: () => `Gol do ${esc2(e.n)}${e.jn ? ' (' + esc2(e.jn) + ')' : ''}${ass}`, am: () => `${cd('am')}${fmt('Cartão amarelo: {j}', {j: esc2(e.n)})}`, verm: () => `${cd('vm')}${e.seg ? fmt('{j} levou o segundo amarelo e foi expulso', {j: esc2(e.n)}) : fmt('{j} foi expulso', {j: esc2(e.n)})}`, amo: () => `${cd('am')}${fmt('Cartão amarelo: {j} ({t})', {j: esc2(e.jn), t: esc2(e.n)})}`, vermo: () => `${cd('vm')}${e.seg ? fmt('{j} ({t}) levou o segundo amarelo e foi expulso', {j: esc2(e.jn), t: esc2(e.n)}) : fmt('{j} ({t}) foi expulso', {j: esc2(e.jn), t: esc2(e.n)})}`, les: () => `${esc2(e.n)} se machucou`, sub: () => `Sai ${esc2(e.out)}, entra ${esc2(e.n)}`, pos: () => `Troca de posição: ${esc2(e.n)} ↔ ${esc2(e.out)}`}[e.t];
+    return `<li class="${e.t === 'vermo' ? 'verm' : e.t === 'amo' ? 'am' : e.t}">${e.m}’ ${t ? t() : ''}</li>`;
   }
   const eventosLive = () => S.M.ev.slice().reverse().map(linhaEv).join('') || '<li class="nada">A bola vai rolar.</li>';
   const VEL = {1: '1×', 2: '2×', 4: '4×'};
@@ -601,11 +649,17 @@ window.jogoCopa = (() => {
       corpo = !T.grupos ? '<p class="gm-dica">A fase de grupos ainda não começou. Estes são os confrontos da pré-Libertadores.</p>' : '<div class="gm-pn-g">' + tabs.map((tab, k) => `<div class="tbl" tabindex="0"><table><thead><tr><th class="l">Grupo ${'ABCDEFGH'[k]}</th><th>P</th><th>J</th><th>SG</th></tr></thead><tbody>${tab.map((r, i) => `<tr class="${r.t.me ? 'me' : ''}${i < 2 ? ' cl' : ''}"><td class="l">${esc2(r.t.n)}</td><td><b>${r.p}</b></td><td>${r.j}</td><td>${r.sg}</td></tr>`).join('')}</tbody></table></div>`).join('') + '</div>';
       if (T.chave && T.fase !== 'fim') { const NOME = {p1: 'Fase 1', p2: 'Fase 2', p3: 'Fase 3', po: 'Playoff', oit: 'Oitavas', qua: 'Quartas', sem: 'Semifinal', fin: 'Final'}[T.fase] || '';
         corpo += `<h4 class="gm-pn-h">${NOME}: confrontos</h4><ul class="gm-pn-ko">${T.chave.map(p => `<li class="${p.some(t => t.me) ? 'me' : ''}">${esc2(p[0].n)} <i>×</i> ${esc2(p[1].n)}</li>`).join('')}</ul>`; }
+    } else if (aba === 'ass') {
+      const L = Object.values(T.art || {}).filter(x => x.a > 0).sort((a, b) => b.a - a.a || b.g - a.g || (b.me - a.me) || a.n.localeCompare(b.n)).slice(0, 10);
+      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th>Assist.</th><th>Gols</th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${foto(x.fu)}${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td><b>${x.a}</b></td><td>${x.g}</td></tr>`).join('')}</tbody></table></div><p class="gm-dica">As assistências dos outros times também saem dos elencos, sorteadas pelo passe de cada jogador.</p>` : '<p class="gm-dica">Ainda não há assistências na copa.</p>';
+    } else if (aba === 'cart') {
+      const L = Object.values(T.cart || {}).sort((a, b) => b.vm - a.vm || b.am - a.am || (b.me - a.me) || a.n.localeCompare(b.n)).slice(0, 10);
+      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th><i class="gm-cartao am" aria-label="Amarelos"></i></th><th><i class="gm-cartao vm" aria-label="Vermelhos"></i></th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${foto(x.fu)}${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td>${x.am}</td><td>${x.vm}</td></tr>`).join('')}</tbody></table></div><p class="gm-dica">Cartões dos jogos do seu time, nos dois lados.</p>` : '<p class="gm-dica">Ainda não há cartões nos jogos do seu time.</p>';
     } else if (aba === 'art') {
-      const L = Object.values(T.art || {}).sort((a, b) => b.g - a.g || (b.me - a.me) || a.n.localeCompare(b.n)).slice(0, 10);
-      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th>Gols</th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${foto(x.fu)}${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td><b>${x.g}</b></td></tr>`).join('')}</tbody></table></div><p class="gm-dica">Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador. Fotos: Sofascore.</p>` : '<p class="gm-dica">Ainda não há gols na copa.</p>';
+      const L = Object.values(T.art || {}).filter(x => x.g > 0).sort((a, b) => b.g - a.g || (b.a || 0) - (a.a || 0) || (b.me - a.me) || a.n.localeCompare(b.n)).slice(0, 10);
+      corpo = L.length ? `<div class="tbl" tabindex="0"><table><thead><tr><th>#</th><th class="l">Jogador</th><th class="l">Time</th><th>Gols</th><th>Assist.</th></tr></thead><tbody>${L.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td>${i + 1}</td><td class="l">${foto(x.fu)}${esc2(x.n)}</td><td class="l">${esc2(x.c)}</td><td><b>${x.g}</b></td><td>${x.a || 0}</td></tr>`).join('')}</tbody></table></div><p class="gm-dica">Os gols dos outros times saem dos elencos de cada clube, sorteados pela força de ataque de cada jogador. Fotos: Sofascore.</p>` : '<p class="gm-dica">Ainda não há gols na copa.</p>';
     }
-    return `<section class="gm-pn" aria-label="Participantes e artilharia"><div class="gm-pn-t">${bt('part', 'Participantes')}${bt('art', 'Artilharia')}</div>${corpo}</section>`;
+    return `<section class="gm-pn" aria-label="Participantes, artilharia, assistências e cartões"><div class="gm-pn-t">${bt('part', 'Participantes')}${bt('art', 'Artilharia')}${bt('ass', 'Assistências')}${bt('cart', 'Cartões')}</div>${corpo}</section>`;
   }
   function formacoes(editavel){
     const cur = FORMS[S.form];

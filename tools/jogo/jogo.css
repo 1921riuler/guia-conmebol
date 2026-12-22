@@ -231,3 +231,15 @@ div.gm-sl{cursor:default}
 .gm-golpop .crest{width:46px;height:46px;object-fit:contain;flex:none}
 @keyframes gmgol{from{opacity:0;transform:translateX(-50%) translateY(-30px) scale(.7)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.gm-golpop{animation:none}}
+
+/* cartões e assistência (22/12) */
+.gm-cartao{display:inline-block;width:.7em;height:1em;border-radius:2px;vertical-align:-.12em;margin-right:6px;box-shadow:0 0 0 1px #0003}
+.gm-cartao.am{background:#f5c518}.gm-cartao.vm{background:#d62828}
+th .gm-cartao{margin:0}
+.gm-cartao.grande{width:26px;height:36px;border-radius:4px;margin:0;flex:none;transform:rotate(-8deg);box-shadow:0 3px 8px #0006}
+.gm-ev li.am{border-left-color:#f5c518}.gm-ev li.vermo,.gm-ev li.verm{border-left-color:#d62828;color:inherit}
+.gm-ev li small,.gm-gp-as{opacity:.8}
+.gm-gp-as{margin-top:2px;font-weight:600}
+.gm-golpop.card{padding:10px 16px 10px 12px;gap:12px;background:linear-gradient(135deg,#1b2430,#2b3a4d);border-color:#f5c518}
+.gm-golpop.card.vm{border-color:#d62828;background:linear-gradient(135deg,#2a1010,#4d1d1d)}
+.gm-golpop.card .gm-gp-f{width:60px;height:60px}.gm-golpop.card .gm-gp-t b{font-size:1.4rem;color:#fff}
