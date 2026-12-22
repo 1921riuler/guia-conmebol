@@ -140,7 +140,7 @@ div.gm-sl{cursor:default}
 #gm-body{container-type:inline-size;container-name:gm}
 .gm-med{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
 .gm-med span{overflow-wrap:anywhere}
-.gm-tat{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.gm-tat{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gm-tat b{overflow-wrap:anywhere}
 @container gm (max-width:720px){.gm-cols{grid-template-columns:1fr}}
 @container gm (max-width:560px){.gm-sl{flex-basis:70px}.gm-c{font-size:.62rem;min-height:74px}.gm-n{font-size:1rem}.gm-med b{font-size:1.1rem}.gm-tat{grid-template-columns:1fr}.gm-pl2 b{font-size:1.8rem}.gm-pl2{font-size:.88rem;gap:6px}.gm-c .gm-cf{width:24px;height:24px}}
@@ -184,3 +184,24 @@ div.gm-sl{cursor:default}
 .gm-pv-p b{position:absolute;top:4px;right:6px;padding:1px 5px;border-radius:6px;font-size:.72rem;color:#111;background:var(--bronze)}
 .gm-pv-p.ouro b{background:var(--gold)}.gm-pv-p.prata b{background:var(--silver)}
 .gm-pv-p span{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== campinho e cartas redesenhados (22/12): jogador em "ficha" redonda sobre o gramado ===== */
+.gm-campo{padding:18px 6px 16px;gap:16px;border-radius:18px;border:2px solid #e8f3ea66;box-shadow:inset 0 0 0 5px #17542d,0 6px 18px #0003;background:
+ linear-gradient(#ffffff40,#ffffff40) 0 50%/100% 2px no-repeat,
+ repeating-linear-gradient(180deg,#ffffff0d 0 48px,transparent 48px 96px),
+ linear-gradient(180deg,#2f9254,#1d6f3c)}
+.gm-campo::before{width:96px;height:96px;margin:-48px 0 0 -48px;border-color:#ffffff40}
+.gm-campo::after{left:22%;right:22%;height:17%;border-color:#ffffff40}
+.gm-c:not(.vazio){background:none!important;border:0!important;box-shadow:none!important;min-height:0;padding:0;gap:2px;color:#fff;font-size:.72rem}
+.gm-c.ouro{--tc:var(--gold)}.gm-c.prata{--tc:var(--silver)}.gm-c.bronze{--tc:var(--bronze)}
+.gm-ph{position:relative;display:block;width:54px;height:54px;margin:0 auto}
+.gm-c .gm-cf{width:54px;height:54px;margin:0;border:3px solid var(--tc,#fff);box-shadow:0 3px 8px #0006}
+.gm-c .gm-n{position:absolute;right:-9px;bottom:-5px;min-width:26px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:13px;background:var(--tc,#fff);color:#111;border:2px solid #10171b;font:800 .82rem/22px "Barlow Condensed",Inter,sans-serif;text-align:center}
+.gm-c:not(.vazio) .gm-nome{display:block;max-width:100%;margin-top:3px;padding:1px 7px;border-radius:8px;background:#000a;color:#fff;font-weight:700;font-size:.72rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
+.gm-c:not(.vazio) .gm-pos{font-size:.62rem;font-weight:700;letter-spacing:.05em;color:#ffffffd9;text-shadow:0 1px 2px #0008}
+.gm-campo .gm-de{display:none}
+.gm-c.sel{outline:3px solid #fff;outline-offset:4px;border-radius:14px;transform:translateY(-3px)}
+.gm-banco .gm-c:not(.vazio) .gm-pos{color:var(--muted);text-shadow:none}
+.gm-banco .gm-de{display:none}
+.gm-sl:hover .gm-c{transform:translateY(-3px)}
+@container gm (max-width:560px){.gm-ph,.gm-c .gm-cf{width:44px;height:44px}.gm-c .gm-n{min-width:22px;height:22px;font-size:.74rem;line-height:18px;right:-8px}.gm-c:not(.vazio) .gm-nome{font-size:.64rem;padding:1px 5px}.gm-campo{gap:12px}.gm-c:not(.vazio) .gm-pos{font-size:.56rem}}

@@ -193,7 +193,21 @@ def sfid(clube, nome):
         if all(t in xt for t in nt) or all(t in nt for t in xt) or (len(nt) >= 2 and len(xt) >= 2 and nt[-1] == xt[-1] and nt[0][0] == xt[0][0]): cand.add(i)
     return int(next(iter(cand))) if len(cand) == 1 else 0
 
-def fotos_ogol():
+def _norm(t):
+    import unicodedata
+    return re.sub(r'[^a-z ]', '', unicodedata.normalize('NFD', t.lower()).encode('ascii', 'ignore').decode())
+
+def foto_confere(k, v, nomes):
+    """O ogol às vezes devolve, na página de um jogador, a foto de OUTRA pessoa (arquivo com outro nome e outro id; ~23% dos casos).
+    Só vale a foto cujo arquivo tem o id do jogador ou um nome que bate com o do elenco; no resto fica a silhueta."""
+    if k.isdigit() and re.search(r'(^|/)%s_' % k, v): return True
+    base = v.rsplit('/', 1)[-1].rsplit('.', 1)[0]
+    base = re.sub(r'^\d+_', '', base); base = re.sub(r'^\d{8,}_?', '', base); base = re.sub(r'_\d{10,}$', '', base)
+    sl = set(_norm(base.replace('_', ' ')).split())
+    nt = {t for n in nomes.get(k, ()) for t in _norm(n).split() if len(t) > 2}
+    return bool(sl & nt)
+
+def fotos_ogol(nomes=None):
     """Fotos do ogol por id de jogador (fotos_ogol.json). Valor compacto: 'n'|'o' + resto do arquivo depois do id (o diretório sai do id);
     'f' + caminho completo quando o id não é numérico."""
     f = pathlib.Path(__file__).with_name('fotos_ogol.json')
@@ -201,6 +215,7 @@ def fotos_ogol():
     out = {}
     for k, v in json.load(open(f, encoding='utf8')).items():
         if not v: continue
+        if nomes is not None and not foto_confere(k, v, nomes): continue
         m = re.match(r'^(new/\d\d/\d\d|\d\d)/(\d+)(_.+)$', v)
         if m and k.isdigit() and m.group(2) == k:
             d = k[-4:].rjust(4, '0')
@@ -253,7 +268,11 @@ def montar():
     opp = [[r['n'], r['c'], v[0], v[1]] for r, v in opp]
     pj = {k: PJ[k] for k in ('mu', 'casa', 'alt', 'sig')}
     alt = {n: v[1] for n, v in PJ['t'].items() if v[1] >= 1500}
-    return {'alt': alt, 'hist': historicos(), 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r27': libertadores2027(), 'fo': fotos_ogol(), 'ex': json.load(open(pathlib.Path(__file__).with_name('sofa_elencos.json'), encoding='utf8'))}
+    H = historicos(); nomes = {}
+    for e in H:
+        for p in e['jogadores']:
+            if p.get('id'): nomes.setdefault(str(p['id']), set()).add(p['n'])
+    return {'alt': alt, 'hist': H, 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r27': libertadores2027(), 'fo': fotos_ogol(nomes), 'ex': json.load(open(pathlib.Path(__file__).with_name('sofa_elencos.json'), encoding='utf8'))}
 
 def main():
     import sys, re

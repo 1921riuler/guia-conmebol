@@ -408,9 +408,9 @@ window.jogoCopa = (() => {
   function carta(pl, slot, extra){
     if (!pl) return `<div class="gm-c vazio"><span class="gm-pos">${slot}</span><span class="gm-nome">vazio</span></div>`;
     const v = Math.round(efetiva(pl, slot || pl.p)), fora = slot && pen(pl, slot) > 0;
-    return `<div class="gm-c ${tier(pl.nota)}${pl.les || pl.lesM ? ' les' : ''}${pl.sus || pl.verm ? ' sus' : ''}${extra && extra.cap ? ' cap' : ''}${extra && extra.sel ? ' sel' : ''}">` +
-      `${foto(pl.fu, 'gm-cf')}<span class="gm-n">${S.fase === 'inicio' || S.fase === 'draft' ? pl.nota : v}</span><span class="gm-pos">${slot || pl.p}${fora ? ' (' + pl.p + ')' : ''}</span>` +
-      `<span class="gm-nome">${esc2(sobrenome(pl.n))}</span><span class="gm-de">${esc2(pl.clube)} ${pl.ano}</span>` +
+    return `<div class="gm-c ${tier(pl.nota)}${pl.les || pl.lesM ? ' les' : ''}${pl.sus || pl.verm ? ' sus' : ''}${extra && extra.cap ? ' cap' : ''}${extra && extra.sel ? ' sel' : ''}" title="${esc2(pl.n)} · ${esc2(pl.clube)} ${pl.ano}">` +
+      `<span class="gm-ph">${foto(pl.fu, 'gm-cf')}<span class="gm-n">${S.fase === 'inicio' || S.fase === 'draft' ? pl.nota : v}</span></span>` +
+      `<span class="gm-nome">${esc2(sobrenome(pl.n))}</span><span class="gm-pos">${slot || pl.p}${fora ? ' (' + pl.p + ')' : ''}</span><span class="gm-de">${esc2(pl.clube)} ${pl.ano}</span>` +
       (pl.en !== undefined && S.T ? `<span class="gm-en"><i style="width:${pl.en}%"></i></span>` : '') +
       (pl.les || pl.lesM ? ico('les', 'LES') : '') + (pl.sus || pl.verm ? ico('sus', 'SUS') : '') + (extra && extra.cap ? ico('cap', 'C') : '') + '</div>';
   }
