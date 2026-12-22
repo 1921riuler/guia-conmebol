@@ -90,4 +90,5 @@ Apurado em 19/12/2026 (só por resumos de busca; as matérias não abriram e a f
 - [x] UX etapa 4: desafio do jogo por link (mesmos sorteios), imagem do resultado, botão "Este é o meu clube".
 - [x] Jogo: elencos das quartas de final (233 → 384 históricos). Faltam os 34 clubes sem endereço no ogol e os elencos curtos.
 - [x] Jogo: modo "Time pronto" (elenco de um clube-temporada) e painel de participantes e artilharia da copa.
+- [x] Jogo mais visual (21/12): vitrine de clubes com escudo, filtro por país, anos e prévia do elenco com fotos; fotos Sofascore/ogol nas cartas (silhueta quando não há); layout por container query; imagem para baixar refeita (escudo, fotos redondas, banco); regras da Libertadores (sem mesmo país nos grupos dos potes 1-3, sem repetir grupo nas oitavas).
 - [x] Jogo: nome do time escolhido no lugar de "Seu time" e copa "Libertadores 2027" (47 clubes classificados, pré-Libertadores Fases 1-3 do sorteio de 17/12 e grupos sorteados por potes; dados em tools/jogo/lib2027.json; refazer após o sorteio de 17/03).

@@ -41,7 +41,8 @@ window.jogoCopa = (() => {
     const d = k.slice(-4).padStart(4, '0');
     return 'https://cdn-img.staticzz.com/img/jogadores/' + (v[0] === 'n' ? 'new/' + d.slice(0, 2) + '/' + d.slice(2) : d.slice(2)) + '/' + k + v.slice(1);
   };
-  const foto = (u, cls) => u ? `<img class="${cls || 'gm-ft'}" src="${u}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  const SIL = "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%23b9c2cc%27/%3E%3Ccircle cx=%2720%27 cy=%2715%27 r=%277%27 fill=%27%23eef1f4%27/%3E%3Cpath d=%27M5 40c0-9 6-14 15-14s15 5 15 14z%27 fill=%27%23eef1f4%27/%3E%3C/svg%3E";
+  const foto = (u, cls) => `<img class="${cls || 'gm-ft'}" src="${u || SIL}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${SIL}'">`;
   const crestOf = (n, c) => (typeof crest === 'function' ? crest(n, c) : '');
   const sobrenome = n => { const p = String(n).trim().split(/\s+/); return p.length > 1 && p[p.length - 1].length > 2 ? p[p.length - 1] : p[0]; };
   const tier = v => v >= 88 ? 'ouro' : v >= 78 ? 'prata' : 'bronze';
@@ -468,6 +469,7 @@ window.jogoCopa = (() => {
       const regra = ['Monte um 4-3-3 com 11 titulares e 5 reservas.', 'A cada vez aparece o elenco de um clube que disputou aquela copa naquele ano.', 'Você tem 3 pulos para trocar o time sorteado.', 'Depois joga a copa partida a partida: escolhe tática, faz substituições e administra cansaço, lesões e expulsões.'];
       const ban = DES ? `<p class="qz-d gm-des">${fmt(+DES.nota ? '<b>{de}</b> fez <b>{res}</b> na {copa} com {pts} pts (time nota {nota}), com estes mesmos sorteios de elencos. Consegue mais?' : '<b>{de}</b> fez <b>{res}</b> na {copa} com {pts} pts, com estes mesmos sorteios de elencos. Consegue mais?', {de: esc2(DES.de || 'Um amigo'), res: esc2(resTxt(DES.k)), copa: COPA[DES.copa].n, pts: DES.pts, nota: DES.nota})}${DES.copa === S.copa && DES.era === S.era ? '' : ' <small>' + fmt('Para valer o desafio, escolha {copa} e “{era}”.', {copa: COPA[DES.copa].n, era: DES.era === 'todas' ? 'De todas as épocas' : 'Os clubes de hoje'}) + '</small>'}</p>` : '';
       body.innerHTML = ban + `<div class="gm-hero"><h3>Qual copa você quer disputar?</h3><div class="gm-copas">${cards}</div></div>${S.copa === 2 ? '' : `<h3 class="gm-h2">Quem são os adversários?</h3><div class="gm-copas gm-eras"><button type="button" class="gm-copa-b${S.era === 'todas' ? ' on' : ''}" data-era="todas" aria-pressed="${S.era === 'todas'}" style="--cc:#f0883e"><b>De todas as épocas</b><span>Clubes-temporada como Santos 1963 ou Boca Juniors 2004, com a força do elenco da época</span></button><button type="button" class="gm-copa-b${S.era === 'hoje' ? ' on' : ''}" data-era="hoje" aria-pressed="${S.era === 'hoje'}" style="--cc:#6e7681"><b>Os clubes de hoje</b><span>Os participantes atuais, com a força de 2026</span></button></div>`}${modoUI()}${formacoes(true)}<ul class="gm-regras">${regra.map(r => `<li>${r}</li>`).join('')}</ul><div class="qz-f"><button type="button" class="btn pri" id="gm-ini">Começar</button></div>`;
+      if (MODO === 'pronto') pkRender();
     } else if (f === 'draft') {
       const e = S.atual, n = escolhidos().length, ab = abertas();
       const cols = ORD.map(p => { const L = e.jog.filter(j => j.p === p).sort((a, b) => b.nota - a.nota); if (!L.length) return '';
@@ -502,22 +504,44 @@ window.jogoCopa = (() => {
     const ok = TP && byId.get(TP) && naCopa(byId.get(TP), S.copa), val = ok ? rotulo(byId.get(TP)) : '';
     const bt = (k, t, d) => `<button type="button" class="gm-copa-b${MODO === k ? ' on' : ''}" data-modo="${k}" aria-pressed="${MODO === k}" style="--cc:#58a6ff"><b>${t}</b><span>${d}</span></button>`;
     return `<h3 class="gm-h2">Como montar o time?</h3><div class="gm-copas gm-eras">${bt('draft', 'Sorteio jogador a jogador', '16 escolhas entre elencos sorteados, com 3 pulos')}${bt('pronto', 'Time pronto', 'Jogue com o elenco de um clube e ano, como Boca Juniors 2002')}</div>` +
-      (MODO === 'pronto' ? `<label class="gm-lab">Clube e ano (digite e escolha na lista)<input id="gm-tp" value="${esc2(val)}" placeholder="Ex.: Boca Juniors 2002" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gm-tp-s"></label><ul id="gm-tp-s" class="gm-tp-s" role="listbox" hidden></ul><div id="gm-tp-p" class="gm-tp-p">${tpPrev(ok ? byId.get(TP) : null)}</div>` : '');
+      (MODO === 'pronto' ? `<div class="gm-pk"><label class="gm-lab">Escolha o clube<input id="gm-tp" type="search" value="${esc2(PKQ)}" placeholder="Digite o nome do clube (ex.: Boca Juniors)" autocomplete="off"></label><div class="gm-pk-f" id="gm-pk-f" role="group" aria-label="Filtrar por país"></div><div class="gm-pk-g" id="gm-pk-g"></div><div class="gm-pk-a" id="gm-pk-a"></div><div class="gm-tp-p" id="gm-tp-p"></div></div>` : '');
   }
-  // escolha do time pronto: lista com escudos que filtra enquanto se digita, e a prévia do time escolhido
-  const tpPrev = e => e ? `${crestOf(e.clube, e.c)}<div><b>${esc2(rotulo(e))}</b><small>${esc2(e.titulo)}</small></div>` : '';
-  const tpItem = e => `<li role="option"><button type="button" class="gm-tp-i" data-tp="${esc2(e.id)}">${crestOf(e.clube, e.c)}<span><b>${esc2(rotulo(e))}</b><small>${esc2(e.titulo)}</small></span></button></li>`;
+  // ---------- escolha do time pronto: vitrine de clubes com escudo, temporadas e prévia do elenco ----------
+  const PAISN = {ARG: 'Argentina', BRA: 'Brasil', URU: 'Uruguai', CHI: 'Chile', COL: 'Colômbia', PER: 'Peru', EQU: 'Equador', PAR: 'Paraguai', BOL: 'Bolívia', VEN: 'Venezuela', MEX: 'México'};
+  let PKQ = '', PKC = '', PKCL = '', PKTODOS = false;
+  const clubesDa = copa => { const m = new Map(); timesDa(copa).forEach(e => { let c = m.get(e.clube); if (!c) m.set(e.clube, c = {n: e.clube, c: e.c, anos: []}); c.anos.push(e); }); return [...m.values()]; };
+  const tpAtual = () => TP && byId.get(TP) && naCopa(byId.get(TP), S.copa) ? byId.get(TP) : null;
+  const sobrenomeCurto = n => { const t = n.trim().split(/\s+/); return t.length > 1 ? t.slice(-1)[0] : t[0]; };
+  function pkRender(){
+    const G = document.getElementById('gm-pk-g'); if (!G) return;
+    const todos = clubesDa(S.copa), atual = tpAtual(); if (atual) PKCL = atual.clube;
+    const paises = [...new Set(todos.map(c => c.c))].sort((a, b) => (PAISN[a] || a).localeCompare(PAISN[b] || b, 'pt'));
+    document.getElementById('gm-pk-f').innerHTML = [''].concat(paises).map(p => `<button type="button" class="gm-pk-p${PKC === p ? ' on' : ''}" data-pkc="${p}" aria-pressed="${PKC === p}">${p ? esc2(PAISN[p] || p) : 'Todos os países'}</button>`).join('');
+    const ach = PKQ && achaTime(PKQ, S.copa), q = normT(ach ? ach.clube : PKQ), filtrando = !!(q || PKC);
+    const L = todos.filter(c => (!PKC || c.c === PKC) && (!q || normT(c.n).includes(q))).sort((a, b) => b.anos.length - a.anos.length || a.n.localeCompare(b.n, 'pt'));
+    const lim = filtrando ? 40 : PKTODOS ? 999 : 12, mostra = L.slice(0, lim);
+    G.innerHTML = (mostra.length ? mostra.map(c => `<button type="button" class="gm-pk-c${PKCL === c.n ? ' on' : ''}" data-pkcl="${esc2(c.n)}" aria-pressed="${PKCL === c.n}">${crestOf(c.n, c.c)}<b>${esc2(c.n)}</b><small>${c.anos.length === 1 ? '1 elenco' : c.anos.length + ' elencos'}</small></button>`).join('') : '<p class="gm-dica">Nenhum clube encontrado. Tente outro nome ou outro país.</p>') +
+      (!filtrando && !PKTODOS && L.length > lim ? `<button type="button" class="gm-pk-mais" id="gm-pk-mais">${fmt('Ver todos os {n} clubes', {n: L.length})}</button>` : '');
+    const cl = todos.find(c => c.n === PKCL), A = document.getElementById('gm-pk-a');
+    A.innerHTML = cl ? `<h4 class="gm-pk-t">${crestOf(cl.n, cl.c)}<span>${fmt('{c}: escolha o ano', {c: esc2(cl.n)})}</span></h4><div class="gm-pk-ys">${cl.anos.slice().sort((a, b) => b.ano - a.ano).map(e => `<button type="button" class="gm-pk-y${atual && atual.id === e.id ? ' on' : ''}" data-tp="${esc2(e.id)}" aria-pressed="${!!atual && atual.id === e.id}"><b>${e.ano}</b><small>${esc2(e.titulo)}</small></button>`).join('')}</div>` : '';
+    const P = document.getElementById('gm-tp-p');
+    if (!atual) { P.innerHTML = ''; return; }
+    const top = atual.jog.slice().sort((a, b) => b.nota - a.nota), xi = top.slice(0, 11), med = xi.reduce((s, x) => s + x.nota, 0) / (xi.length || 1);
+    P.innerHTML = `<div class="gm-pv"><div class="gm-pv-h">${crestOf(atual.clube, atual.c)}<div><h4>${esc2(rotulo(atual))}</h4><small>${fmt('{t} · nota média do time {m}', {t: esc2(atual.titulo), m: med.toFixed(1)})}</small></div></div><div class="gm-pv-j">${top.slice(0, 8).map(j => `<div class="gm-pv-p ${tier(j.nota)}">${foto(urlFoto(j))}<b>${j.nota}</b><span>${esc2(sobrenomeCurto(j.n))}</span></div>`).join('')}</div><button type="button" class="btn pri" id="gm-pk-go">Montar com este elenco</button></div>`;
+  }
   document.addEventListener('input', ev => {
     if (ev.target.id !== 'gm-tp') return;
-    const ul = document.getElementById('gm-tp-s'), q = normT(ev.target.value), r = q ? timesDa(S.copa).filter(e => normT(rotulo(e)).includes(q)).slice(0, 8) : [];
-    ul.innerHTML = r.map(tpItem).join(''); ul.hidden = !r.length; ev.target.setAttribute('aria-expanded', String(!!r.length));
-    const exato = achaTime(ev.target.value, S.copa); document.getElementById('gm-tp-p').innerHTML = tpPrev(exato || (TP && byId.get(TP) && naCopa(byId.get(TP), S.copa) && !q ? byId.get(TP) : null));
+    PKQ = ev.target.value; const e = achaTime(PKQ, S.copa); if (e) { TP = e.id; PKCL = e.clube; }
+    pkRender();
   });
   document.addEventListener('click', ev => {
-    const b = ev.target.closest && ev.target.closest('.gm-tp-i'); if (!b) return;
-    const e = byId.get(b.dataset.tp); if (!e) return; TP = e.id;
-    const inp = document.getElementById('gm-tp'), ul = document.getElementById('gm-tp-s'); inp.value = rotulo(e); ul.hidden = true; inp.setAttribute('aria-expanded', 'false');
-    document.getElementById('gm-tp-p').innerHTML = tpPrev(e);
+    const t = ev.target.closest && ev.target.closest('#gm-body .gm-pk, #gm-pk-go'); if (!t) return;
+    const bt = ev.target.closest('button'); if (!bt) return;
+    if (bt.id === 'gm-pk-go') { const ini = document.getElementById('gm-ini'); if (ini) ini.click(); return; }
+    if (bt.dataset.pkc !== undefined) { PKC = bt.dataset.pkc; pkRender(); }
+    else if (bt.dataset.pkcl) { PKCL = bt.dataset.pkcl; const cl = clubesDa(S.copa).find(c => c.n === PKCL), at = tpAtual(); if (cl && (!at || at.clube !== PKCL)) TP = ''; pkRender(); const a = document.getElementById('gm-pk-a'); if (a && a.scrollIntoView) a.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+    else if (bt.dataset.tp) { TP = bt.dataset.tp; pkRender(); const p = document.getElementById('gm-tp-p'); if (p && p.scrollIntoView) p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+    else if (bt.id === 'gm-pk-mais') { PKTODOS = true; pkRender(); }
   });
   function painelCopa(){
     const T = S.T; if (!T || (!T.grupos && !T.r27)) return '';
@@ -562,31 +586,57 @@ window.jogoCopa = (() => {
     return 'https://1921riuler.github.io/guia-conmebol/' + lang + '?jogo=' + S.copa + (S.era === 'todas' ? 't' : 'h') + S.seed.toString(36) + (S.pronto ? '&tp=' + encodeURIComponent(S.pronto.id) : '') + (nome ? '&de=' + encodeURIComponent(nome) : '') + '&k=' + T.k + '&pts=' + T.pts + '&nota=' + (S.notaIni || mediaXI()).toFixed(1) + '#jogos';
   }
   function nomeInput(){ const nome = nomeLimpo((document.getElementById('gm-nome') || {}).value); try { localStorage.setItem('guia-conmebol-quiz-nome', nome); } catch (e) {} return nome; }
+  const carregaImg = (u, cors) => new Promise(res => { if (!u) return res(null); const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer'; const t = setTimeout(() => res(null), 6000); i.onload = () => { clearTimeout(t); res(i); }; i.onerror = () => { clearTimeout(t); res(null); }; i.src = u; });
+  const crestUrl = (n, c) => { const h = crestOf(n, c) || '', m = h.match(/<img[^>]+src="([^"]+)"/); if (m) return m[1]; const s = h.match(/<svg[\s\S]*<\/svg>/); return s ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s[0].replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="136" ')) : ''; };
   async function imagem(){
     const T = S.T, k = T.k, F = FORMS[S.form], W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const x = cv.getContext('2d'), cor = COPA[S.copa].cor;
+    const x = cv.getContext('2d'), cor = COPA[S.copa].cor, titulo = k === 6;
     try { await Promise.all(['800 90px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 28px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
-    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16231e'); g.addColorStop(.5, '#0e1613'); g.addColorStop(1, '#070b09'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const jogs = S.st.concat(S.bn).filter(Boolean), fotos = new Map();
+    const [esc, ...imgs] = await Promise.all([carregaImg(S.pronto ? crestUrl(S.pronto.clube, S.pronto.c) : ''), ...jogs.map(p => carregaImg(p.fu, true))]);
+    jogs.forEach((p, i) => fotos.set(p, imgs[i]));
+    const fundo = x.createLinearGradient(0, 0, 0, H); fundo.addColorStop(0, '#1a2a23'); fundo.addColorStop(.45, '#0e1613'); fundo.addColorStop(1, '#070b09'); x.fillStyle = fundo; x.fillRect(0, 0, W, H);
+    const brilho = x.createRadialGradient(540, 120, 20, 540, 120, 620); brilho.addColorStop(0, titulo ? 'rgba(229,184,71,.30)' : 'rgba(255,255,255,.08)'); brilho.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = brilho; x.fillRect(0, 0, W, 700);
     x.fillStyle = cor; x.fillRect(0, 0, W, 14);
     const T2 = (txt, X, Y, font, color, al, ls) => { x.font = font; x.fillStyle = color; x.textAlign = al || 'center'; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(txt, X, Y); };
-    T2('Guia Conmebol 2027 · Monte seu time'.toUpperCase(), 540, 84, '600 28px Inter, sans-serif', cor, 'center', '5px');
-    T2(COPA[S.copa].n.toUpperCase(), 540, 190, '800 110px "Barlow Condensed", Impact, sans-serif', '#ffffff');
-    T2(k === 6 ? 'Campeão!'.toUpperCase() : resTxt(k, T.elimPo).toUpperCase(), 540, 290, '800 ' + (k === 6 ? 120 : 70) + 'px "Barlow Condensed", Impact, sans-serif', k === 6 ? '#e5b847' : '#d8e0dc');
-    T2(fmt('Nota {nota} · {f} · {gp}×{gc} em {nj} jogos · {pts} pts', {nota: (S.notaIni || mediaXI()).toFixed(1), f: F.n, gp: T.golsP, gc: T.golsC, nj: T.nj, pts: T.pts}), 540, 345, '600 30px Inter, sans-serif', '#aab8b2');
-    const top = 400, alt = 640; x.fillStyle = '#12301f'; x.beginPath(); x.roundRect(60, top, 960, alt, 28); x.fill(); x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 3; x.stroke();
-    x.beginPath(); x.moveTo(60, top + alt / 2); x.lineTo(1020, top + alt / 2); x.stroke(); x.beginPath(); x.arc(540, top + alt / 2, 80, 0, 7); x.stroke();
-    const nm = n => { const t = n.trim(); return (t.length <= 13 ? t : t.split(/\s+/).slice(-1)[0]).slice(0, 13).toUpperCase(); };
-    F.rows.forEach((row, i) => { const cy = top + (i + .5) * alt / F.rows.length;
-      row.forEach((_, j) => { const p = S.st[LINHAS[i][j]]; if (!p) return; const cx = 60 + (j + .5) * 960 / row.length, ouro = p.nota >= 85, prata = p.nota >= 75;
-        x.beginPath(); x.arc(cx, cy - 12, 42, 0, 7); x.fillStyle = ouro ? '#e5b847' : prata ? '#c3ccd1' : '#cd8a4f'; x.fill();
-        if (LINHAS[i][j] === S.ncap) { x.lineWidth = 6; x.strokeStyle = '#ffffff'; x.stroke(); }
-        T2(String(p.nota), cx, cy - 1, '800 40px "Barlow Condensed", Impact, sans-serif', '#111111');
-        T2(nm(p.n), cx, cy + 58, '700 22px Inter, sans-serif', '#ffffff'); }); });
-    const banco = S.bn.filter(Boolean).map(p => nm(p.n)).join('  ·  ');
-    T2('Banco'.toUpperCase(), 540, 1090, '700 22px Inter, sans-serif', cor, 'center', '4px'); T2(banco, 540, 1128, '600 26px Inter, sans-serif', '#d8e0dc');
-    if ((T.conq || []).length) T2(T.conq.join('  ·  '), 540, 1190, '600 26px Inter, sans-serif', '#e5b847');
-    T2('Monte o seu em 1921riuler.github.io/guia-conmebol', 540, 1272, '700 30px Inter, sans-serif', '#ffffff');
-    T2('Criado por Riuler (@1921riuler) · projeção não oficial', 540, 1315, '500 22px Inter, sans-serif', '#93a39d');
+    const pill = (txt, cx, cy) => { x.font = '700 26px Inter, sans-serif'; try { x.letterSpacing = '0px'; } catch (e) {} const w = x.measureText(txt).width + 34; x.fillStyle = 'rgba(255,255,255,.10)'; x.beginPath(); x.roundRect(cx - w / 2, cy - 24, w, 48, 24); x.fill(); x.fillStyle = '#e8eeeb'; x.textAlign = 'center'; x.fillText(txt, cx, cy + 9); return w; };
+    T2('GUIA CONMEBOL 2027 · MONTE SEU TIME', 540, 66, '600 24px Inter, sans-serif', cor, 'center', '5px');
+    // cabeçalho: escudo + nome do time (ou só a copa)
+    const nome = S.pronto ? S.pronto.clube.toUpperCase() : 'MEU TIME DOS SONHOS', sub = S.pronto ? String(S.pronto.ano) : '';
+    if (esc) { const h = 150, w = esc.width / esc.height * h; x.drawImage(esc, 90, 100, Math.min(w, 170), h); }
+    const tx = esc ? 300 : 540, al = esc ? 'left' : 'center'; let fs = 104; x.font = '800 ' + fs + 'px "Barlow Condensed", Impact, sans-serif'; while (x.measureText(nome).width > (esc ? 700 : 940) && fs > 52) { fs -= 4; x.font = '800 ' + fs + 'px "Barlow Condensed", Impact, sans-serif'; }
+    T2(nome, tx, 190, '800 ' + fs + 'px "Barlow Condensed", Impact, sans-serif', '#ffffff', al); if (sub) T2(sub, tx, 252, '700 52px "Barlow Condensed", Impact, sans-serif', cor, al, '4px');
+    T2(COPA[S.copa].n.toUpperCase(), 540, 300, '700 32px "Barlow Condensed", Impact, sans-serif', '#aab8b2', 'center', '6px');
+    T2((titulo ? 'Campeão!' : resTxt(k, T.elimPo)).toUpperCase(), 540, 408, '800 ' + (titulo ? 96 : 62) + 'px "Barlow Condensed", Impact, sans-serif', titulo ? '#e5b847' : '#ffffff');
+    const chips = [fmt('Nota {n}', {n: (S.notaIni || mediaXI()).toFixed(1)}), F.n, fmt('{gp}×{gc} em {nj} jogos', {gp: T.golsP, gc: T.golsC, nj: T.nj}), fmt('{pts} pts', {pts: T.pts})];
+    const ws = chips.map(c => { x.font = '700 26px Inter, sans-serif'; return x.measureText(c).width + 34 + 14; }), tot = ws.reduce((a, b) => a + b, 0) - 14; let cxp = 540 - tot / 2;
+    chips.forEach((c, i) => { pill(c, cxp + (ws[i] - 14) / 2, 470); cxp += ws[i]; });
+    // campo
+    const top = 530, alt = 560; x.fillStyle = '#12301f'; x.beginPath(); x.roundRect(50, top, 980, alt, 28); x.fill();
+    const grama = x.createLinearGradient(0, top, 0, top + alt); grama.addColorStop(0, '#2c8a4c'); grama.addColorStop(1, '#1b6636'); x.fillStyle = grama; x.beginPath(); x.roundRect(50, top, 980, alt, 28); x.fill();
+    x.save(); x.beginPath(); x.roundRect(50, top, 980, alt, 28); x.clip(); for (let i = 0; i < 8; i += 2) { x.fillStyle = 'rgba(255,255,255,.045)'; x.fillRect(50, top + i * alt / 8, 980, alt / 8); } x.restore();
+    x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 3; x.beginPath(); x.roundRect(50, top, 980, alt, 28); x.stroke(); x.beginPath(); x.moveTo(50, top + alt / 2); x.lineTo(1030, top + alt / 2); x.stroke(); x.beginPath(); x.arc(540, top + alt / 2, 74, 0, 7); x.stroke();
+    x.strokeRect(330, top + alt - 100, 420, 100);
+    const TIER = n => n >= 88 ? '#e5b847' : n >= 78 ? '#c3ccd1' : '#cd8a4f';
+    const sobre = n => { const t = n.trim().split(/\s+/); return (t.length > 1 ? t[t.length - 1] : t[0]).slice(0, 12).toUpperCase(); };
+    const jog = (p, cx, cy, r, cap) => {
+      x.save(); x.beginPath(); x.arc(cx, cy, r + 5, 0, 7); x.fillStyle = TIER(p.nota); x.fill(); x.restore();
+      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); const im = fotos.get(p);
+      if (im) x.drawImage(im, cx - r, cy - r, r * 2, r * 2); else { x.fillStyle = '#b9c2cc'; x.fillRect(cx - r, cy - r, r * 2, r * 2); x.fillStyle = '#eef1f4'; x.beginPath(); x.arc(cx, cy - r * .18, r * .36, 0, 7); x.fill(); x.beginPath(); x.ellipse(cx, cy + r * 1.0, r * .8, r * .66, 0, 0, 7); x.fill(); }
+      x.restore();
+      if (cap) { x.lineWidth = 5; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(cx, cy, r + 7, 0, 7); x.stroke(); }
+      const br = r * .46; x.fillStyle = '#10171b'; x.beginPath(); x.arc(cx + r * .74, cy + r * .74, br + 3, 0, 7); x.fill(); x.fillStyle = TIER(p.nota); x.beginPath(); x.arc(cx + r * .74, cy + r * .74, br, 0, 7); x.fill();
+      T2(String(p.nota), cx + r * .74, cy + r * .74 + br * .36, '800 ' + Math.round(br * 1.15) + 'px "Barlow Condensed", Impact, sans-serif', '#111111');
+      if (cap) { x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx - r * .74, cy - r * .74, 17, 0, 7); x.fill(); T2('C', cx - r * .74, cy - r * .74 + 8, '800 22px Inter, sans-serif', '#111111'); }
+    };
+    F.rows.forEach((row, i) => { const cy = top + (i + .5) * alt / F.rows.length - 8;
+      row.forEach((_, j) => { const p = S.st[LINHAS[i][j]]; if (!p) return; const cx = 50 + (j + .5) * 980 / row.length;
+        jog(p, cx, cy, 43, LINHAS[i][j] === S.ncap); x.save(); x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 8; T2(sobre(p.n), cx, cy + 71, '700 22px Inter, sans-serif', '#ffffff'); x.restore(); }); });
+    // banco
+    T2('BANCO DE RESERVAS', 540, 1140, '700 22px Inter, sans-serif', cor, 'center', '5px');
+    const bn = S.bn.filter(Boolean); bn.forEach((p, i) => { const cx = 540 + (i - (bn.length - 1) / 2) * 190, cy = 1206; jog(p, cx, cy, 38, false); T2(sobre(p.n), cx, cy + 68, '600 20px Inter, sans-serif', '#d8e0dc'); });
+    if ((T.conq || []).length) T2(T.conq.join('  ·  '), 540, 1010 + 0, '600 1px Inter', 'rgba(0,0,0,0)');
+    T2('Monte o seu em 1921riuler.github.io/guia-conmebol', 540, 1324, '700 26px Inter, sans-serif', '#ffffff');
     return new Promise(res => cv.toBlob(res, 'image/png'));
   }
   function final(){
@@ -643,8 +693,8 @@ window.jogoCopa = (() => {
   }
   function comecar(){
     if (MODO === 'pronto') {
-      const inp = document.getElementById('gm-tp'), e = achaTime(inp ? inp.value : '', S.copa) || (TP && byId.get(TP) && naCopa(byId.get(TP), S.copa) ? byId.get(TP) : null);
-      if (!e) { if (window.avisar) window.avisar('Escolha um time da lista, por exemplo Boca Juniors 2002.'); return; }
+      const inp = document.getElementById('gm-tp'), e = tpAtual() || achaTime(inp ? inp.value : '', S.copa);
+      if (!e) { if (window.avisar) window.avisar('Escolha um clube e um ano, por exemplo Boca Juniors 2002.'); return; }
       TP = e.id; parar(); const c = S.copa, era = S.era, f = S.form, usa = DES && DES.copa === c && DES.era === era;
       S = novo(c, era, f); S.seed = usa ? DES.seed : Math.floor(Math.random() * 2147483646) + 1; S.des = usa && DES.tp === e.id ? DES : null;
       montaPronto(e); capDefault(); S.fase = 'pronto'; render(); return;
