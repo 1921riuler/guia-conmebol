@@ -132,3 +132,6 @@ div.gm-sl{cursor:default}
 .gm-tp-p:empty{display:none}
 .gm-tp-i .crest,.gm-tp-p .crest{width:32px;height:32px;object-fit:contain;flex:none}
 .gm-pl .gm-ft{width:24px;height:24px;margin:0 8px 0 0;flex:none}
+
+.gm-c .gm-cf{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;object-fit:cover;background:#0002;border:1px solid #fff9}
+@media(max-width:520px){.gm-c .gm-cf{width:22px;height:22px}}

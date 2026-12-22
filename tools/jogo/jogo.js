@@ -41,7 +41,7 @@ window.jogoCopa = (() => {
     const d = k.slice(-4).padStart(4, '0');
     return 'https://cdn-img.staticzz.com/img/jogadores/' + (v[0] === 'n' ? 'new/' + d.slice(0, 2) + '/' + d.slice(2) : d.slice(2)) + '/' + k + v.slice(1);
   };
-  const foto = u => u ? `<img class="gm-ft" src="${u}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  const foto = (u, cls) => u ? `<img class="${cls || 'gm-ft'}" src="${u}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
   const crestOf = (n, c) => (typeof crest === 'function' ? crest(n, c) : '');
   const sobrenome = n => { const p = String(n).trim().split(/\s+/); return p.length > 1 && p[p.length - 1].length > 2 ? p[p.length - 1] : p[0]; };
   const tier = v => v >= 88 ? 'ouro' : v >= 78 ? 'prata' : 'bronze';
@@ -223,14 +223,32 @@ window.jogoCopa = (() => {
     T.chave = X.idx.map(i => [preRes(X, X.ties[i].a), preRes(X, X.ties[i].b)]);
     T.fase = 'p' + p; T.homeSecond = Math.random() < 0.5; T.perna = 1; T.ida = null; T.k = 0;
   }
+  // Libertadores: um clube de cada pote por grupo e nunca dois do mesmo país nos potes 1 a 3 (o pote 4, que recebe os vindos da pré, é exceção)
+  function sorteiaGrupos(potes, regraPais){
+    const G = Array.from({length: 8}, () => []);
+    potes.forEach((pote, q) => {
+      const exige = regraPais && q < 3;
+      const poe = (rest, livres) => {                       // busca com retrocesso: coloca cada clube num grupo livre que aceite o país
+        if (!rest.length) return true;
+        const [t, ...resto] = rest;
+        for (const g of shuf(livres)) {
+          if (exige && t.c && G[g].some(u => u.c === t.c)) continue;
+          G[g].push(t); if (poe(resto, livres.filter(x => x !== g))) return true; G[g].pop();
+        }
+        return false;
+      };
+      if (!poe(shuf(pote), [0, 1, 2, 3, 4, 5, 6, 7])) shuf(pote).forEach((t, i) => G[i].push(t));   // sem solução: sorteio simples
+    });
+    return G;
+  }
+  // oitavas: cada primeiro enfrenta um segundo de outro grupo
+  function cruzaOitavas(dir, seg){
+    let idx; do { idx = shuf(dir.map((_, i) => i)); } while (idx.some((v, i) => v === i));
+    return dir.map((a, i) => [a, seg[idx[i]]]);
+  }
   function abreGrupos27(T){
     const X = T.r27, pots = R27.pots.map(p => p.map(x => preRes(X, x)));
-    let G = null;
-    for (let tent = 0; tent < 300 && !G; tent++) {                       // um clube de cada pote por grupo, sem dois do mesmo país (se der)
-      const g = Array.from({length: 8}, () => []); let ok = true;
-      pots.forEach(p => { const o = shuf(p.slice()); o.forEach((t, i) => { if (g[i].some(u => u.c === t.c && tent < 299)) ok = false; g[i].push(t); }); });
-      if (ok) G = g;
-    }
+    const G = sorteiaGrupos(pots, true);
     T.grupos = G.map(g => g.map(t => ({t, p: 0, sg: 0, gp: 0, j: 0, v: 0, e: 0, d: 0})));
     T.gi = G.findIndex(g => g.some(t => t.me)); T.fase = 'grupos'; T.rod = 0; T.k = 1; T.chave = null;
   }
@@ -262,8 +280,7 @@ window.jogoCopa = (() => {
     let base = (era ? rivaisEra(S.copa, 31, S.pronto ? [S.pronto.clube] : []).map(o => Object.assign(o, {s: o.s0 + PJ.sig * gauss() * 0.5})) : ELE.opp.slice(copa.lib ? 0 : 32, copa.lib ? 32 : 64).map(mk).sort((a, b) => a.s0 - b.s0)); if (!era) base.shift();
     const T = base.concat(me); T.forEach(t => { if (t.me) { t.s0 = forcaTime(); } });
     T.sort((a, b) => (b.s0 || 0) - (a.s0 || 0));
-    const G = Array.from({length: 8}, () => []);
-    for (let q = 0; q < 4; q++) shuf(T.slice(q * 8, q * 8 + 8)).forEach((t, i) => G[i].push(t));
+    const G = sorteiaGrupos([0, 1, 2, 3].map(q => T.slice(q * 8, q * 8 + 8)), !!copa.lib);
     const gi = G.findIndex(g => g.some(t => t.me));
     const grupos = G.map(g => g.map(t => ({t, p: 0, sg: 0, gp: 0, j: 0, v: 0, e: 0, d: 0})));
     const RODS = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
@@ -315,7 +332,7 @@ window.jogoCopa = (() => {
     const dir = tabs.map(t => t[0].t), seg = tabs.map(t => t[1].t);
     if (pos > 1) { T.vivo = false; T.k = 1; T.fase = 'fim'; return; }
     T.k = 2;
-    if (T.copa.lib) { const p = shuf(dir), q = shuf(seg); T.chave = p.map((a, i) => [a, q[i]]); T.fase = 'oit'; T.homeSecond = pos === 0; T.perna = 1; T.ida = null; return; }
+    if (T.copa.lib) { T.chave = cruzaOitavas(dir, seg); T.fase = 'oit'; T.homeSecond = pos === 0; T.perna = 1; T.ida = null; return; }
     // Sul-Americana: líderes direto às oitavas; vice enfrenta 3º da Libertadores no playoff
     T.chave = shuf(seg).map((a, i) => [a, T.terceiros[i]]); T.dir = dir; T.fase = 'po';
     if (pos === 0) { T.chave = null; avancaPlayoffSimulado(); } else { T.homeSecond = false; T.perna = 1; T.ida = null; }
@@ -391,7 +408,7 @@ window.jogoCopa = (() => {
     if (!pl) return `<div class="gm-c vazio"><span class="gm-pos">${slot}</span><span class="gm-nome">vazio</span></div>`;
     const v = Math.round(efetiva(pl, slot || pl.p)), fora = slot && pen(pl, slot) > 0;
     return `<div class="gm-c ${tier(pl.nota)}${pl.les || pl.lesM ? ' les' : ''}${pl.sus || pl.verm ? ' sus' : ''}${extra && extra.cap ? ' cap' : ''}${extra && extra.sel ? ' sel' : ''}">` +
-      `<span class="gm-n">${S.fase === 'inicio' || S.fase === 'draft' ? pl.nota : v}</span><span class="gm-pos">${slot || pl.p}${fora ? ' (' + pl.p + ')' : ''}</span>` +
+      `${foto(pl.fu, 'gm-cf')}<span class="gm-n">${S.fase === 'inicio' || S.fase === 'draft' ? pl.nota : v}</span><span class="gm-pos">${slot || pl.p}${fora ? ' (' + pl.p + ')' : ''}</span>` +
       `<span class="gm-nome">${esc2(sobrenome(pl.n))}</span><span class="gm-de">${esc2(pl.clube)} ${pl.ano}</span>` +
       (pl.en !== undefined && S.T ? `<span class="gm-en"><i style="width:${pl.en}%"></i></span>` : '') +
       (pl.les || pl.lesM ? ico('les', 'LES') : '') + (pl.sus || pl.verm ? ico('sus', 'SUS') : '') + (extra && extra.cap ? ico('cap', 'C') : '') + '</div>';
@@ -618,7 +635,7 @@ window.jogoCopa = (() => {
     const rest = e.jog.slice().sort((a, b) => b.nota - a.nota), ja = new Set();
     const tira = ps => { const j = rest.find(x => !ja.has(x) && ps.includes(x.p)); if (j) ja.add(j); return j || null; };
     const FALL = {GOL: [], ZAG: ['LAT', 'MEI'], LAT: ['ZAG', 'MEI'], MEI: ['LAT', 'ATA', 'ZAG'], ATA: ['MEI', 'LAT']};
-    const mkPl = j => ({n: j.n, p: j.p, k: chave(j), nota: j.nota, clube: e.clube, ano: e.ano, eid: e.id, en: 100, les: 0, sus: 0});
+    const mkPl = j => ({n: j.n, p: j.p, k: chave(j), nota: j.nota, clube: e.clube, ano: e.ano, eid: e.id, fu: urlFoto(j), en: 100, les: 0, sus: 0});
     S.st = SLOTS.map(sl => { const j = tira([sl]) || tira(FALL[sl]) || tira(['ZAG', 'LAT', 'MEI', 'ATA', 'GOL']); return j ? mkPl(j) : null; });
     const gk = tira(['GOL']) || tira(['ZAG', 'LAT', 'MEI', 'ATA']); S.bn[0] = gk ? mkPl(gk) : null;
     for (let i = 1; i < NB; i++) { const j = tira(['ZAG', 'LAT', 'MEI', 'ATA', 'GOL']); S.bn[i] = j ? mkPl(j) : null; }
@@ -675,7 +692,7 @@ window.jogoCopa = (() => {
         .catch(() => { msg.textContent = 'Não foi possível gerar a imagem neste navegador.'; }).finally(() => { b.disabled = false; }); return; }
     if (b.dataset.n !== undefined && S.fase === 'draft') {
       const j = S.atual.jog.find(x => x.n === b.dataset.n && x.p === b.dataset.p); if (!j || !podeEscolher(j.p) || jaTem(j)) return;
-      const pl = {n: j.n, p: j.p, k: chave(j), nota: j.nota, clube: S.atual.clube, ano: S.atual.ano, eid: S.atual.id, en: 100, les: 0, sus: 0};
+      const pl = {n: j.n, p: j.p, k: chave(j), nota: j.nota, clube: S.atual.clube, ano: S.atual.ano, eid: S.atual.id, fu: urlFoto(j), en: 100, les: 0, sus: 0};
       const i = vagaTit(j.p); if (i >= 0) S.st[i] = pl; else S.bn[vagaBan(j.p)] = pl;
       if (escolhidos().length === 16) { capDefault(); S.fase = 'pronto'; S.atual = null; } else S.atual = sortear();
       return render();
@@ -689,5 +706,5 @@ window.jogoCopa = (() => {
     }
   });
   render();
-  return {get S(){ return S; }, get DES(){ return DES; }, linkJogo, imagem, sequencia: (seed, copa) => shufS(pool.filter(e => e.copas.includes(copa)).map(e => e.id), mulb(seed)), comecar, forca: forcaTime, auto, jogar: iniciaLive, proxima, pool, render, set fase(v){ S.fase = v; }, criaTorneio: () => { S.T = criaTorneio(); S.fase = 'pre'; }, capDefault};
+  return {_regras: {sorteiaGrupos, cruzaOitavas}, get S(){ return S; }, get DES(){ return DES; }, linkJogo, imagem, sequencia: (seed, copa) => shufS(pool.filter(e => e.copas.includes(copa)).map(e => e.id), mulb(seed)), comecar, forca: forcaTime, auto, jogar: iniciaLive, proxima, pool, render, set fase(v){ S.fase = v; }, criaTorneio: () => { S.T = criaTorneio(); S.fase = 'pre'; }, capDefault};
 })();

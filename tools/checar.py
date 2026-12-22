@@ -140,6 +140,15 @@ setTimeout(() => {
         // sorteio só traz clubes que jogaram a copa escolhida naquele ano
         for (const c of [0, 1]) { const n = J.pool.filter(e => e.copas.includes(c)).length; if (n < 8) { bom = false; det += ' poucos elencos na copa ' + c; } }
         det += ' campanhas ' + JSON.stringify(fim); }
+      if (J && J._regras) { const P = ['BRA', 'ARG', 'URU', 'CHI', 'COL', 'PER', 'EQU', 'PAR']; let rb = '';
+        for (let n = 0; n < 150 && !rb; n++) {
+          const pots = [0, 1, 2, 3].map(q => P.map((c, i) => ({c: q === 3 && i < 2 ? 'BRA' : P[(i + q * 3) % 8], n: 'T' + q + i}))), G = J._regras.sorteiaGrupos(pots, true);
+          if (G.length !== 8 || G.some(g => g.length !== 4)) rb = 'grupos mal formados';
+          else if (G.some(g => g.slice().filter(t => !t.n.startsWith('T3')).some((t, i, a) => a.findIndex(u => u.c === t.c) !== i))) rb = 'mesmo país nos potes 1 a 3 do grupo';
+          const d = P.map((_, i) => ({i})), s = P.map((_, i) => ({i})), O = J._regras.cruzaOitavas(d, s);
+          if (O.some(([a, b]) => a.i === b.i) || new Set(O.map(p => p[1].i)).size !== 8) rb = rb || 'oitavas com times do mesmo grupo';
+        }
+        if (rb) { bom = false; det += ' regras da Libertadores: ' + rb; } }
       ok('jogo_copa', bom, det); }
     ok('imagem_sorteio', typeof window.imagemGrupos === 'object' && !!document.getElementById('sg-img') && !!document.getElementById('ss-img'), 'botões e módulo'); }
   ok('busca_clube', document.querySelectorAll('#busca-lista option').length > 200 && !!document.getElementById('busca-clube'), document.querySelectorAll('#busca-lista option').length + ' clubes');
