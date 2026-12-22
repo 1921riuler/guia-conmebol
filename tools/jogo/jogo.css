@@ -59,11 +59,11 @@ div.gm-sl{cursor:default}
 .gm-med div{display:flex;flex-direction:column;gap:2px}.gm-med span{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.gm-med b{font-size:1.35rem}
 .gm-med .gm-bar{margin-top:2px}.gm-dica{grid-column:1/-1;margin:2px 0 0;font-size:.8rem;color:var(--muted)}
 .gm-lab{display:block;margin:10px 0;font-size:.85rem;color:var(--muted)}.gm-lab select{display:block;width:100%;margin-top:4px;min-height:42px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
-.gm-tat{border:0;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gm-tat legend{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;padding:0}
-.gm-tat label{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;min-height:44px}
-.gm-tat label.on{border-color:#f0883e;background:color-mix(in srgb,#f0883e 14%,var(--surface))}
-.gm-tat input{position:absolute;opacity:0;inset:0;cursor:pointer}.gm-tat small{font-size:.72rem;color:var(--muted)}
+.gm-tat{border:0;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.gm-tat-t{grid-column:1/-1;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px;padding:0}
+.gm-tat label{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px;min-width:0;box-sizing:border-box;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;min-height:44px}
+.gm-tat label.on{border-color:#f0883e;background:#f0883e24;background:color-mix(in srgb,#f0883e 14%,var(--surface))}
+.gm-tat input{position:absolute;opacity:0;top:0;left:0;width:100%;height:100%;margin:0;cursor:pointer}.gm-tat small{font-size:.72rem;color:var(--muted)}
 .gm-alerta{margin:10px 0;padding:8px 12px;border-radius:10px;background:#d1242f22;border:1px solid #d1242f;font-size:.86rem}
 /* confronto */
 .gm-vs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#1c2733,#0f1720);color:#fff}
@@ -133,5 +133,5 @@ div.gm-sl{cursor:default}
 .gm-tp-i .crest,.gm-tp-p .crest{width:32px;height:32px;object-fit:contain;flex:none}
 .gm-pl .gm-ft{width:24px;height:24px;margin:0 8px 0 0;flex:none}
 
-.gm-c .gm-cf{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;object-fit:cover;background:#0002;border:1px solid #fff9}
-@media(max-width:520px){.gm-c .gm-cf{width:22px;height:22px}}
+.gm-c .gm-cf{display:block;flex:none;width:28px;height:28px;margin:0 auto 1px;border-radius:50%;object-fit:cover;background:#0002;border:1px solid #fff9}
+@media(max-width:520px){.gm-c .gm-cf{width:24px;height:24px}}

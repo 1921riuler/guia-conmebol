@@ -549,7 +549,7 @@ window.jogoCopa = (() => {
     S.st = novoSt; S.ncap = cap ? S.st.indexOf(cap) : S.ncap; S.sel = null;
   }
   function taticas(){
-    return `<fieldset class="gm-tat"><legend>Tática da partida</legend>` + TATICAS.map(t => `<label class="${S.tat === t.id ? 'on' : ''}"><input type="radio" name="gm-tat" value="${t.id}"${S.tat === t.id ? ' checked' : ''}><b>${t.n}</b><small>${t.d}</small></label>`).join('') + '</fieldset>';
+    return `<div class="gm-tat" role="radiogroup" aria-labelledby="gm-tat-t"><div class="gm-tat-t" id="gm-tat-t">Tática da partida</div>` + TATICAS.map(t => `<label class="${S.tat === t.id ? 'on' : ''}"><input type="radio" name="gm-tat" value="${t.id}"${S.tat === t.id ? ' checked' : ''}><b>${t.n}</b><small>${t.d}</small></label>`).join('') + '</div>';
   }
   const nomeLS = () => { try { return localStorage.getItem('guia-conmebol-quiz-nome') || ''; } catch (e) { return ''; } };
   function cmp(){
