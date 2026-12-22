@@ -205,3 +205,14 @@ div.gm-sl{cursor:default}
 .gm-banco .gm-de{display:none}
 .gm-sl:hover .gm-c{transform:translateY(-3px)}
 @container gm (max-width:560px){.gm-ph,.gm-c .gm-cf{width:44px;height:44px}.gm-c .gm-n{min-width:22px;height:22px;font-size:.74rem;line-height:18px;right:-8px}.gm-c:not(.vazio) .gm-nome{font-size:.64rem;padding:1px 5px}.gm-campo{gap:12px}.gm-c:not(.vazio) .gm-pos{font-size:.56rem}}
+
+/* tela inicial em passos (22/12) */
+.gm-steps{counter-reset:pas}
+.gm-pas{display:flex;align-items:center;gap:10px}
+.gm-pas::before{counter-increment:pas;content:counter(pas);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f0883e;color:#111;font:800 .85rem/1 Inter,sans-serif}
+.gm-steps .gm-hero,.gm-steps>.gm-copas,.gm-steps>.gm-pk{margin-bottom:6px}
+.gm-steps>h3.gm-h2{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.gm-steps .gm-frm{margin-top:18px}
+.gm-resumo{margin:16px 0 4px;padding:10px 14px;border-radius:12px;background:var(--surface-2,#0000000d);border:1px solid var(--line);font-size:.92rem;line-height:1.5}
+.gm-resumo b{white-space:normal}
+.gm-copas.gm-eras{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}

@@ -1095,5 +1095,19 @@
   "'Paraguai'": "'Paraguay'",
   "'Bolívia'": "'Bolivia'",
   "'México'": "'México'",
-  "'Brasil'": "'Brasil'"
+  "'Brasil'": "'Brasil'",
+  "Lendas do clube": "Leyendas del club",
+  "Sorteio só com jogadores de um clube, de todas as épocas": "Sorteo solo con jugadores de un club, de todas las épocas",
+  "Lendas do {c}": "Leyendas del {c}",
+  "LENDAS DO {c}": "LEYENDAS DEL {c}",
+  "TIME DOS SONHOS": "EQUIPO DE ENSUEÑO",
+  "Escolha o clube das lendas, por exemplo River Plate.": "Elige el club de las leyendas, por ejemplo River Plate.",
+  "A cada vez aparece o elenco de uma temporada do clube escolhido, e você pega só jogadores dele.": "Cada vez aparece el plantel de una temporada del club elegido, y solo puedes elegir jugadores suyos.",
+  "{n} elencos, de {a} a {b}. Estas são algumas das lendas que podem aparecer.": "{n} planteles, de {a} a {b}. Estas son algunas de las leyendas que pueden aparecer.",
+  "Começar com as lendas": "Empezar con las leyendas",
+  "time pronto": "equipo listo",
+  "lendas de um clube": "leyendas de un club",
+  "sorteio jogador a jogador": "sorteo jugador a jugador",
+  "adversários de todas as épocas": "rivales de todas las épocas",
+  "adversários de hoje": "rivales de hoy"
 }

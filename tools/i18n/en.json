@@ -1128,5 +1128,19 @@
   "'Paraguai'": "'Paraguay'",
   "'Bolívia'": "'Bolivia'",
   "'México'": "'Mexico'",
-  "'Brasil'": "'Brazil'"
+  "'Brasil'": "'Brazil'",
+  "Lendas do clube": "Club legends",
+  "Sorteio só com jogadores de um clube, de todas as épocas": "Draw with players from one club only, from every era",
+  "Lendas do {c}": "{c} legends",
+  "LENDAS DO {c}": "{c} LEGENDS",
+  "TIME DOS SONHOS": "DREAM TEAM",
+  "Escolha o clube das lendas, por exemplo River Plate.": "Pick the legends’ club, for example River Plate.",
+  "A cada vez aparece o elenco de uma temporada do clube escolhido, e você pega só jogadores dele.": "Each time you see a squad from one season of the chosen club, and you can only pick its players.",
+  "{n} elencos, de {a} a {b}. Estas são algumas das lendas que podem aparecer.": "{n} squads, from {a} to {b}. These are some of the legends who may show up.",
+  "Começar com as lendas": "Start with the legends",
+  "time pronto": "ready-made team",
+  "lendas de um clube": "legends of one club",
+  "sorteio jogador a jogador": "player-by-player draw",
+  "adversários de todas as épocas": "opponents from every era",
+  "adversários de hoje": "opponents of today"
 }

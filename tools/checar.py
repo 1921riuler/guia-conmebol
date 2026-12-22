@@ -99,19 +99,21 @@ setTimeout(() => {
     { const J = window.jogoCopa; let det = '', bom = !!J;
       if (J) { const body = document.getElementById('gm-body'), clk = id => { const e = document.getElementById(id); if (e && !e.disabled) { e.click(); return true; } return false; };
         const fim = {};
-        for (const [copa, modo, tm] of [[0, 'd'], [1, 'd'], [0, 'd'], [1, 'd'], [0, 'p'], [1, 'p'], [2, 'p', 'U. Católica (EQU) 2026'], [2, 'p', 'Flamengo 2026']]) {
-          document.querySelector('#gm-body [data-modo="' + (modo === 'p' ? 'pronto' : 'draft') + '"]').click(); document.querySelector('#gm-body [data-copa="' + copa + '"]').click();
+        for (const [copa, modo, tm] of [[0, 'd'], [1, 'd'], [0, 'd'], [1, 'd'], [0, 'p'], [1, 'p'], [2, 'p', 'U. Católica (EQU) 2026'], [2, 'p', 'Flamengo 2026'], [0, 'l', 'River Plate'], [1, 'l', 'Boca Juniors']]) {
+          document.querySelector('#gm-body [data-modo="' + (modo === 'p' ? 'pronto' : modo === 'l' ? 'lendas' : 'draft') + '"]').click(); document.querySelector('#gm-body [data-copa="' + copa + '"]').click();
+          if (modo === 'l') { const inp = document.getElementById('gm-tp'); inp.value = tm; inp.dispatchEvent(new Event('input', {bubbles: true})); const cd = [...document.querySelectorAll('#gm-pk-g .gm-pk-c')].find(x => x.dataset.pkcl === tm); if (!cd || !cd.querySelector('.crest, img')) { bom = false; det += ' lendas sem clube ' + tm; break; } cd.click(); if (!document.querySelector('#gm-tp-p .gm-pv-p')) { bom = false; det += ' lendas sem previa'; break; } }
           if (modo === 'p') { const inp = document.getElementById('gm-tp'); const alvo = tm || 'Boca Juniors 2002'; const clube = alvo.replace(/ \d{4}$/, ''), ano = (alvo.match(/(\d{4})$/) || [])[1]; inp.value = clube; inp.dispatchEvent(new Event('input', {bubbles: true})); const cards = [...document.querySelectorAll('#gm-pk-g .gm-pk-c')]; const cd = cards.find(x => x.dataset.pkcl === clube) || cards[0]; if (!cd || !cd.querySelector('.crest, img')) { bom = false; det += ' vitrine sem escudo'; break; } cd.click(); const yb = [...document.querySelectorAll('#gm-pk-a .gm-pk-y')].find(x => x.querySelector('b').textContent === ano); if (!yb) { bom = false; det += ' sem ano ' + alvo; break; } yb.click(); if (!document.querySelector('#gm-tp-p .gm-pv-p img') || !document.querySelector('#gm-tp-p b')) { bom = false; det += ' sem previa do time'; break; } }
           clk('gm-ini');
           let g = 0, mal = 0;
           while (J.S.fase === 'draft' && g++ < 80) {
             const bs = [...body.querySelectorAll('.gm-pl:not([disabled])')];
             if (!bs.length) { if (!clk('gm-pular')) { bom = false; det += ' travou no sorteio'; break; } continue; }
-            const t = J.S.atual; if (!t.copas.includes(copa)) mal++;
+            const t = J.S.atual; if (modo !== 'l' && !t.copas.includes(copa)) mal++;
             bs.sort((x, y) => +y.firstChild.textContent - +x.firstChild.textContent)[0].click(); }
           if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
           if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
           if (new Set(J.S.st.concat(J.S.bn).map(x => x.k)).size !== 16) { bom = false; det += ' jogador repetido no time'; break; }
+          if (modo === 'l') { if (!J.S.lenda || J.S.lenda.clube !== tm || J.S.st.concat(J.S.bn).some(x => x.clube !== tm)) { bom = false; det += ' lendas com jogador de outro clube'; break; } }
           if (modo === 'p') { if (!J.S.pronto || J.S.st.some(x => !x) || J.S.bn.some(x => !x) || (copa < 2 && !J.S.pronto.copas.includes(copa))) { bom = false; det += ' time pronto incompleto'; break; } }
           if (modo === 'd') { const sq = J.sequencia(J.S.seed, copa); if (J.S.ordem.join() !== sq.join()) { bom = false; det += ' sorteio fora da semente'; break; } }
           for (const f of ['352', '4231', '532', '433']) { const ch = body.querySelector('[data-form="' + f + '"]'); if (!ch) { bom = false; det += ' sem chip ' + f; break; } ch.click();
@@ -130,7 +132,7 @@ setTimeout(() => {
               window.__vivo = 0; }
             clk('gm-ate-fim'); }
           if (J.S.fase !== 'fim' || !body.querySelector('.gm-res2')) { bom = false; det += ' copa não terminou (' + J.S.fase + ',' + rod + ')'; break; }
-          { const lk = J.linkJogo('Ana'), m = lk.match(/\?jogo=([012])([th])([0-9a-z]+)(?:&tp=[^&]+)?&de=Ana&k=(\d)&pts=(\d+)&nota=[\d.]+#jogos$/); if (!m || +m[1] !== copa) { bom = false; det += ' link de desafio inválido'; }
+          { const lk = J.linkJogo('Ana'), m = lk.match(/\?jogo=([012])([th])([0-9a-z]+)(?:&tp=[^&]+)?(?:&ld=[^&]+)?&de=Ana&k=(\d)&pts=(\d+)&nota=[\d.]+#jogos$/); if (!m || +m[1] !== copa) { bom = false; det += ' link de desafio inválido'; }
             if (copa === 0 && !R.jogo_imagem) { J.imagem().then(bl => { ok('jogo_imagem', bl && bl.size > 3000, bl ? bl.size + ' bytes' : 'sem imagem'); document.title = 'RESULTADO ' + JSON.stringify(R); }, e => { ok('jogo_imagem', false, String(e)); document.title = 'RESULTADO ' + JSON.stringify(R); }); }
             if (!document.getElementById('gm-cop') || !document.getElementById('gm-img') || !document.getElementById('gm-nome')) { bom = false; det += ' botões de desafio ausentes'; } }
           { const nart = Object.keys(J.S.T.art || {}).length; if (nart < (copa === 2 ? 1 : 5)) { bom = false; det += ' artilharia vazia (' + nart + ')'; }
