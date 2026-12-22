@@ -1165,5 +1165,12 @@
   "Ainda não há cartões nos jogos do seu time.": "There are no cards in your team’s matches yet.",
   "Cartões dos jogos do seu time, nos dois lados.": "Cards from your team’s matches, for both sides.",
   "As assistências dos outros times também saem dos elencos, sorteadas pelo passe de cada jogador.": "Other teams’ assists also come from the squads, drawn by each player’s passing.",
-  "Participantes, artilharia, assistências e cartões": "Participants, top scorers, assists and cards"
+  "Participantes, artilharia, assistências e cartões": "Participants, top scorers, assists and cards",
+  "Monte um 4-3-3 com 11 titulares e 7 reservas.": "Build a 4-3-3 with 11 starters and 7 substitutes.",
+  "18 escolhas entre elencos sorteados, com 3 pulos": "18 picks from drawn squads, with 3 skips",
+  "Acabaram os elencos para completar o time ({n} de {t}).": "No squads left to complete the team ({n} of {t}).",
+  "Escolha <b>{n}</b> de {t}": "Pick <b>{n}</b> of {t}",
+  "Grupos {n}": "Group {n}",
+  "CAMPANHA": "CAMPAIGN",
+  " (pên.)": " (pens)"
 }

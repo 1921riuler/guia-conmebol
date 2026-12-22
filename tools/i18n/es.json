@@ -1132,5 +1132,12 @@
   "Ainda não há cartões nos jogos do seu time.": "Todavía no hay tarjetas en los partidos de tu equipo.",
   "Cartões dos jogos do seu time, nos dois lados.": "Tarjetas de los partidos de tu equipo, de los dos lados.",
   "As assistências dos outros times também saem dos elencos, sorteadas pelo passe de cada jogador.": "Las asistencias de los otros equipos también salen de los planteles, sorteadas por el pase de cada jugador.",
-  "Participantes, artilharia, assistências e cartões": "Participantes, goleadores, asistencias y tarjetas"
+  "Participantes, artilharia, assistências e cartões": "Participantes, goleadores, asistencias y tarjetas",
+  "Monte um 4-3-3 com 11 titulares e 7 reservas.": "Arma un 4-3-3 con 11 titulares y 7 suplentes.",
+  "18 escolhas entre elencos sorteados, com 3 pulos": "18 elecciones entre plantillas sorteadas, con 3 saltos",
+  "Acabaram os elencos para completar o time ({n} de {t}).": "Se acabaron los planteles para completar el equipo ({n} de {t}).",
+  "Escolha <b>{n}</b> de {t}": "Elige <b>{n}</b> de {t}",
+  "Grupos {n}": "Grupos {n}",
+  "CAMPANHA": "CAMPAÑA",
+  " (pên.)": " (pen.)"
 }

@@ -243,3 +243,7 @@ th .gm-cartao{margin:0}
 .gm-golpop.card{padding:10px 16px 10px 12px;gap:12px;background:linear-gradient(135deg,#1b2430,#2b3a4d);border-color:#f5c518}
 .gm-golpop.card.vm{border-color:#d62828;background:linear-gradient(135deg,#2a1010,#4d1d1d)}
 .gm-golpop.card .gm-gp-f{width:60px;height:60px}.gm-golpop.card .gm-gp-t b{font-size:1.4rem;color:#fff}
+
+/* banco com 7 reservas (22/12): quebra em duas linhas quando falta espaço */
+.gm-bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px 6px;justify-content:initial}
+.gm-bl .gm-sl{max-width:none}

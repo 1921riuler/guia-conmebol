@@ -112,7 +112,7 @@ setTimeout(() => {
             bs.sort((x, y) => +y.firstChild.textContent - +x.firstChild.textContent)[0].click(); }
           if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
           if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
-          if (new Set(J.S.st.concat(J.S.bn).map(x => x.k)).size !== 16) { bom = false; det += ' jogador repetido no time'; break; }
+          if (new Set(J.S.st.concat(J.S.bn).map(x => x.k)).size !== 18) { bom = false; det += ' jogador repetido no time'; break; }
           if (modo === 'l') { if (!J.S.lenda || J.S.lenda.clube !== tm || J.S.st.concat(J.S.bn).some(x => x.clube !== tm)) { bom = false; det += ' lendas com jogador de outro clube'; break; } }
           if (modo === 'p') { if (!J.S.pronto || J.S.st.some(x => !x) || J.S.bn.some(x => !x) || (copa < 2 && !J.S.pronto.copas.includes(copa))) { bom = false; det += ' time pronto incompleto'; break; } }
           if (modo === 'd') { const sq = J.sequencia(J.S.seed, copa); if (J.S.ordem.join() !== sq.join()) { bom = false; det += ' sorteio fora da semente'; break; } }
