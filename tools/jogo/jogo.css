@@ -216,3 +216,18 @@ div.gm-sl{cursor:default}
 .gm-resumo{margin:16px 0 4px;padding:10px 14px;border-radius:12px;background:var(--surface-2,#0000000d);border:1px solid var(--line);font-size:.92rem;line-height:1.5}
 .gm-resumo b{white-space:normal}
 .gm-copas.gm-eras{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+
+/* escudos no placar e pop-up de gol (22/12) */
+.gm-pl2>span{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0;text-align:center}
+.gm-pl2>span em{font-style:normal;overflow-wrap:anywhere;line-height:1.15}
+.gm-pl2 .crest{width:40px;height:40px;object-fit:contain}
+.gm-golpop{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;max-width:min(92vw,460px);padding:12px 18px 12px 12px;border-radius:20px;background:linear-gradient(135deg,#0f3d22,#1d7a42);color:#fff;border:3px solid #e5b847;box-shadow:0 12px 36px #000a;pointer-events:none;animation:gmgol .45s cubic-bezier(.2,1.4,.4,1) both}
+.gm-golpop.opp{background:linear-gradient(135deg,#4a1414,#8a2a2a);border-color:#f2a0a0}
+.gm-golpop .gm-gp-f{width:78px;height:78px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#b9c2cc;flex:none}
+.gm-gp-t{display:flex;flex-direction:column;min-width:0}
+.gm-gp-t b{font:800 2.2rem/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.04em;color:#ffd94a}
+.gm-golpop.opp .gm-gp-t b{font-size:1.3rem;color:#fff}
+.gm-gp-t span{font-weight:800;font-size:1.15rem;overflow-wrap:anywhere}.gm-gp-t small{opacity:.85}
+.gm-golpop .crest{width:46px;height:46px;object-fit:contain;flex:none}
+@keyframes gmgol{from{opacity:0;transform:translateX(-50%) translateY(-30px) scale(.7)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.gm-golpop{animation:none}}

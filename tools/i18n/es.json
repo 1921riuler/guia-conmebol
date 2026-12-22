@@ -1109,5 +1109,9 @@
   "lendas de um clube": "leyendas de un club",
   "sorteio jogador a jogador": "sorteo jugador a jugador",
   "adversários de todas as épocas": "rivales de todas las épocas",
-  "adversários de hoje": "rivales de hoy"
+  "adversários de hoje": "rivales de hoy",
+  "GOL!": "¡GOL!",
+  "GOL DO ADVERSÁRIO": "GOL DEL RIVAL",
+  "Acabaram os elencos para completar o time ({n} de 16).": "Se acabaron los planteles para completar el equipo ({n} de 16).",
+  "Este jogador já está no seu time, em outra temporada": "Este jugador ya está en tu equipo, en otra temporada"
 }

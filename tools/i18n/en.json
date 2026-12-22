@@ -1142,5 +1142,9 @@
   "lendas de um clube": "legends of one club",
   "sorteio jogador a jogador": "player-by-player draw",
   "adversários de todas as épocas": "opponents from every era",
-  "adversários de hoje": "opponents of today"
+  "adversários de hoje": "opponents of today",
+  "GOL!": "GOAL!",
+  "GOL DO ADVERSÁRIO": "OPPONENT GOAL",
+  "Acabaram os elencos para completar o time ({n} de 16).": "No squads left to complete the team ({n} of 16).",
+  "Este jogador já está no seu time, em outra temporada": "This player is already in your team, from another season"
 }
