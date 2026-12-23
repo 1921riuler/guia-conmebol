@@ -687,7 +687,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 <aside class="sidebar" id="side">
   <button type="button" class="sug-open sug-side" hidden>Suggestions</button>
   <nav class="lang-sw" aria-label="Idioma"><a href="https://1921riuler.github.io/guia-conmebol/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="https://1921riuler.github.io/guia-conmebol/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="https://1921riuler.github.io/guia-conmebol/en/" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav>
-  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Unofficial projection · 22/12/2026</small></div></div>
+  <div class="logo"><i></i><div>Guia Conmebol 2027<small>Unofficial projection · 23/12/2026</small></div></div>
   <form class="busca" role="search"><input id="busca-clube" class="busca-in" type="search" list="busca-lista" placeholder="Search club…" aria-label="Search a club: opens its page, with both cups" autocomplete="off" enterkeyhint="go"><datalist id="busca-lista"></datalist></form>
   <nav class="comps" aria-label="Competitions">
     <button type="button" class="comp" data-go="lib" style="--c:#d4a62a"><span class="dot ic ic-lib"></span><b>Libertadores</b><small>Pots, draws and projection</small></button>
@@ -704,7 +704,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 </aside>
 <main class="content">
 <div class="sitebar"><span><b>Guia Conmebol 2027</b> · Libertadores, Sudamericana and club ranking</span><span style="display:flex;gap:8px"><a class="pill pj-go2" href="#libertadores/projecao" data-proj="lib">Projection to the final →</a><span class="pill">Created by Riuler (@1921riuler)</span></span></div>
-<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Last update: <time id="last-upd" datetime="2026-12-22T15:00-03:00"><b>Tuesday, 22/12/2026, at 15:00</b></time> <span class="upd-tz">(Brasília time)</span></div>
+<div class="upd" role="status"><span class="upd-dot" aria-hidden="true"></span>Last update: <time id="last-upd" datetime="2026-12-23T10:27-03:00"><b>Wednesday, 23/12/2026, at 10:27</b></time> <span class="upd-tz">(Brasília time)</span></div>
 <div class="view" data-view="lib" id="v-lib">
 <section class="start" id="comece" aria-label="Comece por aqui">
   <form class="busca busca-topo" role="search"><label for="busca-topo">Find a club</label><div class="bt-row"><input id="busca-topo" class="busca-in" type="search" list="busca-lista" placeholder="E.g. Cruzeiro, Boca" aria-label="Search a club: opens its page, with both cups" autocomplete="off" enterkeyhint="go"><button type="submit" class="btn pri">Search</button></div></form>
@@ -1328,6 +1328,7 @@ window.liveDraw=function(cfg){
 <section id="log-lista" data-toc="Updates and sources">
   <div class="sh"><div><span class="tag">Transparência</span><h2>Updates and sources</h2></div><p>O histórico de cada atualização, as premissas usadas e os links das fontes.</p></div>
   <div class="panel log"><p class="small muted" lang="en">This changelog is kept in Portuguese.</p><ul lang="pt-BR">
+    <li><b>Atualização de 23/12/2026, 10h27 (cartões e lesões mais realistas no jogo).</b> Conferi a frequência no simulador: havia cerca de 0,35 expulsões e 0,21 lesões por time a cada jogo, bem acima do normal. Agora são cerca de 0,12 expulsões e 0,12 lesões, com uns 2 amarelos por time, como numa partida de Libertadores. Quem já levou amarelo se poupa, e o time rival segue o mesmo padrão.</li>
     <li><b>Atualização de 22/12/2026, 15h00 (fotos de todos os elencos de hoje).</b> Os 38 clubes que faltavam, como Alianza Lima, Argentinos Juniors, Santa Fe, Independiente Medellín, Tigre, Platense, Melgar, Cienciano, Mirassol e os de Venezuela, Chile, Equador e Uruguai, ganharam fotos dos jogadores. Agora os 73 clubes de hoje têm foto: 98% dos jogadores (1.278 de 1.302). Fonte: Sofascore.</li>
     <li><b>Atualização de 22/12/2026, 13h24 (fotos dos elencos de hoje).</b> Mais 22 clubes ganharam fotos dos jogadores do elenco atual, entre eles River Plate, Boca Juniors, Peñarol, Estudiantes, LDU, Racing, Libertad, Cerro Porteño, Atlético Nacional, San Lorenzo, Olimpia, Barcelona de Guayaquil, América de Cali, Lanús, Independiente del Valle, Millonarios, Junior, Sporting Cristal, Rosario Central, Tolima, Universidad de Chile e Nacional. Agora são 35 clubes de hoje com foto (eram 13), cerca de metade dos jogadores atuais. Fonte: Sofascore.</li>
     <li><b>Atualização de 22/12/2026, 12h36 (mais fotos de jogadores).</b> Refiz a coleta das fotos dos jogadores históricos: a primeira rodada trouxe páginas trocadas do ogol, e por isso muitos ficavam só com a silhueta. Agora <b>94% dos jogadores históricos têm foto</b> (eram 66%), todas conferidas pelo arquivo do próprio jogador. Quem continua sem foto, como alguns elencos de hoje e jogadores muito antigos, aparece com a silhueta.</li>
@@ -5627,24 +5628,24 @@ window.jogoCopa = (() => {
     const CW = {ZAG: 1.5, LAT: 1.3, MEI: 1.2, ATA: 0.8, GOL: 0.3};
     presentes().forEach(({p, i}) => {
       if (p.fora) return; const w = CW[SLOTS[i]] || 1;
-      if (Math.random() < 0.0022 * w) {
+      if (Math.random() < 0.00206 * w * (p.am ? 0.25 : 1)) {   // quem já tem amarelo se poupa
         if (p.am) { p.am = 2; p.fora = true; p.verm = true; M.forcada = true; const ev = {m: M.min, t: 'verm', n: p.n, fu: p.fu, seg: 1}; M.ev.push(ev); cartaoPop(ev); }
         else { p.am = 1; const ev = {m: M.min, t: 'am', n: p.n, fu: p.fu}; M.ev.push(ev); cartaoPop(ev); }
       }
     });
     if (M.opp.jog && M.opp.jog.length) {
       const OA = M.oa || (M.oa = {}), L = M.opp.jog.filter(x => !(OA[x.n] === 9));
-      if (L.length && Math.random() < 0.0165) {
-        const w = L.map(x => CW[x.p] || 1), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= w[k]) > 0) k++; const x = L[k];
+      if (L.length && Math.random() < 0.0235) {
+        const w = L.map(x => (CW[x.p] || 1) * (OA[x.n] === 1 ? 0.25 : 1)), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= w[k]) > 0) k++; const x = L[k];
         if (OA[x.n] === 1) { OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x), seg: 1}; M.ev.push(ev); cartaoPop(ev); }
         else { OA[x.n] = 1; const ev = {m: M.min, t: 'amo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev); }
-      } else if (L.length > 6 && Math.random() < 0.00085) {
+      } else if (L.length > 6 && Math.random() < 0.0007) {
         const x = L[Math.floor(Math.random() * L.length)]; OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev);
       }
     }
     presentes().forEach(({p}) => {
-      if (Math.random() < 0.02 / 90) { p.fora = true; p.lesM = true; M.ev.push({m: M.min, t: 'les', n: p.n}); M.forcada = true; }
-      else if (Math.random() < 0.012 / 90) { p.fora = true; p.verm = true; M.ev.push({m: M.min, t: 'verm', n: p.n}); }
+      if (Math.random() < 0.012 / 90) { p.fora = true; p.lesM = true; M.ev.push({m: M.min, t: 'les', n: p.n}); M.forcada = true; }
+      else if (Math.random() < 0.006 / 90) { p.fora = true; p.verm = true; M.ev.push({m: M.min, t: 'verm', n: p.n}); }
     });
     atualizaLive();
     const novo = M.ev.length && M.ev[M.ev.length - 1].m === M.min && ['les', 'verm'].includes(M.ev[M.ev.length - 1].t);

@@ -193,24 +193,24 @@ window.jogoCopa = (() => {
     const CW = {ZAG: 1.5, LAT: 1.3, MEI: 1.2, ATA: 0.8, GOL: 0.3};
     presentes().forEach(({p, i}) => {
       if (p.fora) return; const w = CW[SLOTS[i]] || 1;
-      if (Math.random() < 0.0022 * w) {
+      if (Math.random() < 0.00206 * w * (p.am ? 0.25 : 1)) {   // quem já tem amarelo se poupa
         if (p.am) { p.am = 2; p.fora = true; p.verm = true; M.forcada = true; const ev = {m: M.min, t: 'verm', n: p.n, fu: p.fu, seg: 1}; M.ev.push(ev); cartaoPop(ev); }
         else { p.am = 1; const ev = {m: M.min, t: 'am', n: p.n, fu: p.fu}; M.ev.push(ev); cartaoPop(ev); }
       }
     });
     if (M.opp.jog && M.opp.jog.length) {
       const OA = M.oa || (M.oa = {}), L = M.opp.jog.filter(x => !(OA[x.n] === 9));
-      if (L.length && Math.random() < 0.0165) {
-        const w = L.map(x => CW[x.p] || 1), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= w[k]) > 0) k++; const x = L[k];
+      if (L.length && Math.random() < 0.0235) {
+        const w = L.map(x => (CW[x.p] || 1) * (OA[x.n] === 1 ? 0.25 : 1)), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= w[k]) > 0) k++; const x = L[k];
         if (OA[x.n] === 1) { OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x), seg: 1}; M.ev.push(ev); cartaoPop(ev); }
         else { OA[x.n] = 1; const ev = {m: M.min, t: 'amo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev); }
-      } else if (L.length > 6 && Math.random() < 0.00085) {
+      } else if (L.length > 6 && Math.random() < 0.0007) {
         const x = L[Math.floor(Math.random() * L.length)]; OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev);
       }
     }
     presentes().forEach(({p}) => {
-      if (Math.random() < 0.02 / 90) { p.fora = true; p.lesM = true; M.ev.push({m: M.min, t: 'les', n: p.n}); M.forcada = true; }
-      else if (Math.random() < 0.012 / 90) { p.fora = true; p.verm = true; M.ev.push({m: M.min, t: 'verm', n: p.n}); }
+      if (Math.random() < 0.012 / 90) { p.fora = true; p.lesM = true; M.ev.push({m: M.min, t: 'les', n: p.n}); M.forcada = true; }
+      else if (Math.random() < 0.006 / 90) { p.fora = true; p.verm = true; M.ev.push({m: M.min, t: 'verm', n: p.n}); }
     });
     atualizaLive();
     const novo = M.ev.length && M.ev[M.ev.length - 1].m === M.min && ['les', 'verm'].includes(M.ev[M.ev.length - 1].t);
