@@ -113,6 +113,33 @@ def nota_hoje(r):
     """Nota média ajustada por liga (6,3 a 7,5) -> escala 55 a 95 dos elencos históricos."""
     return max(55, min(95, 55 + (r / 100 - 6.3) / (7.5 - 6.3) * 42))
 
+_NS = None
+def notas_hoje_prep(PL, PJ):
+    """Referências para a nota dos elencos de hoje: média e desvio por posição (nota da liga e gols+assistências por 90) e força do clube."""
+    import statistics as st
+    rows = [(c, POS[p[1]], p) for c, pl in PL.items() for p in pl if isinstance(p, list) and len(p) >= 8 and p[1] in POS and p[5] >= 900]
+    ref = {}
+    for pos in set(r[1] for r in rows):
+        l = [r[2] for r in rows if r[1] == pos]
+        rt = [p[2] for p in l]; ct = [(p[3] + p[4]) * 90 / p[5] for p in l]
+        ref[pos] = (st.mean(rt), st.pstdev(rt), st.mean(ct), st.pstdev(ct) or 1)
+    s0 = {c: v[0] for c, v in PJ['t'].items()}
+    return {'ref': ref, 'm0': st.mean(s0.values()), 's0': st.pstdev(s0.values()), 'S0': s0}
+
+MU = {'GOL': 71, 'ZAG': 71, 'LAT': 71, 'MEI': 72, 'ATA': 73}
+SD = {'GOL': 4.2, 'ZAG': 4.2, 'LAT': 4.2, 'MEI': 5.2, 'ATA': 5.4}
+def nota_hoje2(N, clube, pos, p):
+    """Nota 55-95 do jogador de hoje: nota média da liga comparada com a da posição (goleiro e zagueiro não se comparam com atacante),
+    25% de gols+assistências por 90 (meias, atacantes e laterais), encolhida para a média com poucos minutos (<2000), com teto suave
+    e um ajuste de 1,8 ponto por desvio da força do clube (um 7,1 na Venezuela vale menos que um 7,1 no Flamengo)."""
+    m, s, cm, cs = N['ref'][pos]
+    zr = (p[2] - m) / s
+    zc = ((p[3] + p[4]) * 90 / p[5] - cm) / cs if pos in ('MEI', 'ATA', 'LAT') else zr
+    z = (0.75 * zr + 0.25 * zc) * min(1, p[5] / 2000) ** 0.5
+    if z > 1.5: z = 1.5 + 0.6 * (z - 1.5)
+    zcl = (N['S0'].get(clube, N['m0']) - N['m0']) / N['s0']
+    return max(55, min(95, MU[pos] + SD[pos] * z + 1.8 * zcl))
+
 def dados_do_guia():
     import re
     src = (RAIZ / 'index.html').read_text(encoding='utf8')
@@ -151,6 +178,8 @@ def historicos():
     og = json.load(open(f, encoding='utf8'))['elencos'] if f.exists() else []
     man = {(e['clube'], e['ano']): e for e in E}
     for e in og:
+        for j in e['jogadores']:
+            if j['p'] == 'ATA': j['nota'] = max(55, j['nota'] - 2)   # o bônus de gols deixava os atacantes ~4 pontos acima dos meias
         m = man.get((e['clube'], e['ano']))
         if m:
             nm = {_norm(j['n']).split()[-1]: j for j in m['jogadores']}
@@ -244,6 +273,7 @@ def libertadores2027():
 def montar():
     import numpy as np
     PL, PJ, DATA = dados_do_guia(); S = participacao()
+    NH = notas_hoje_prep(PL, PJ)
     hoje, X, Y = [], [], []
     nomes = {}
     for el in historicos():
@@ -251,7 +281,7 @@ def montar():
             if j.get('id'): nomes.setdefault(_norm(j['n']), set()).add(j['id'])
     idde = lambda n: (lambda c: next(iter(c)) if c and len(c) == 1 and len(_norm(n).split()) >= 2 else 0)(nomes.get(_norm(n)))
     for clube, pl in PL.items():
-        lista = [(p[0], POS[p[1]], int(round(nota_hoje(p[2])))) for p in pl
+        lista = [(p[0], POS[p[1]], int(round(nota_hoje2(NH, clube, POS[p[1]], p)))) for p in pl
                  if isinstance(p, list) and len(p) >= 8 and p[1] in POS and p[5] >= 900]
         v = xi_medio(lista)
         if v is None: continue
