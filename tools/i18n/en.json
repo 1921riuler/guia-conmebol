@@ -1172,5 +1172,13 @@
   "Escolha <b>{n}</b> de {t}": "Pick <b>{n}</b> of {t}",
   "Grupos {n}": "Group {n}",
   "CAMPANHA": "CAMPAIGN",
-  " (pên.)": " (pens)"
+  " (pên.)": " (pens)",
+  "Disputa de pênaltis": "Penalty shoot-out",
+  "Converteu": "Scored",
+  "Perdeu": "Missed",
+  "Pênalti perdido: {j}": "Penalty missed: {j}",
+  "Pênalti perdido: {j} ({t})": "Penalty missed: {j} ({t})",
+  "(pênalti)": "(penalty)",
+  "Monte um 4-3-3 com 11 titulares e 9 reservas.": "Build a 4-3-3 with 11 starters and 9 substitutes.",
+  "20 escolhas entre elencos sorteados, com 3 pulos": "20 picks from drawn squads, with 3 skips"
 }

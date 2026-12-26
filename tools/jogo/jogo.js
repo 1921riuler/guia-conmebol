@@ -14,7 +14,13 @@ window.jogoCopa = (() => {
   let SLOTS = [], LINHAS = [];
   function aplicaForm(id){ const F = FORMS[id] || FORMS['433']; SLOTS = F.rows.flat(); let k = 0; LINHAS = F.rows.map(r => r.map(() => k++)); }
   aplicaForm('433');
-  const NB = 7, PICKS = 11 + NB;                          // banco: 1 goleiro + 6 livres; 18 escolhas no total
+  const NB = 9, PICKS = 11 + NB;                          // banco: 1 goleiro + 8 livres (a Conmebol permite 9 suplentes); 20 escolhas no total
+  // Realismo: distribuição por minuto de gols, amarelos e vermelhos nos 2.660 jogos da Série A 2020-2026 (Sofascore, minuto de cada lance), em faixas de 15 minutos (acréscimos nas faixas 3 e 6).
+  // Vermelhos: média entre o dado e o uniforme, pois são poucos (800). Pênaltis: 0,30 marcados por jogo, 78,6% convertidos (629 gols e 171 perdidos), 10% dos gols.
+  const binM = m => m <= 45 ? Math.min(2, Math.floor((m - 1) / 15)) : 3 + Math.min(2, Math.floor((m - 46) / 15));
+  const pesoMin = sh => m => m > 90 ? 1 : sh[binM(Math.max(1, m))] * 6 / 100;
+  const WG = pesoMin([12.7, 13.8, 18.8, 15.3, 15.9, 23.6]), WY = pesoMin([10.5, 9.8, 19.7, 12.9, 16.1, 30.9]), WR = pesoMin([20.5, 4.8, 11.6, 9.0, 13.8, 40.4].map(x => (x + 100 / 6) / 2));
+  const PEN_OK = 0.786;
   const PS = {GOL: 'Goleiro', ZAG: 'Zagueiro', LAT: 'Lateral', MEI: 'Meia', ATA: 'Atacante'};
   const PN = {GOL: 'Goleiros', ZAG: 'Zagueiros', LAT: 'Laterais', MEI: 'Meias', ATA: 'Atacantes'};
   const ORD = ['GOL', 'ZAG', 'LAT', 'MEI', 'ATA'];
@@ -187,30 +193,33 @@ window.jogoCopa = (() => {
   function tick(){
     const M = S.M; if (!M || M.pausa || M.fim) return parar();
     M.min++; const [lm, ld] = taxas(), fim = M.et ? 120 : 90;
-    if (Math.random() < lm / 90) { M.gm++; const a = escolheArtilheiro(), s = assistMeu(a), ev = {m: M.min, t: 'me', n: a.n, fu: a.fu}; if (s) { ev.as = s.n; ev.asfu = s.fu; } M.ev.push(ev); golPop(ev); }
-    if (Math.random() < ld / 90) { M.gd++; const a = artilheiroOpp(M.opp), s = a ? sorteiaPasse(M.opp.jog, a, x => PASSE[x.p]) : null, ev = {m: M.min, t: 'opp', n: M.opp.n, jn: a ? a.n : '', fu: a ? urlFoto(a) : ''}; if (s) { ev.as = s.n; ev.asfu = urlFoto(s); } M.ev.push(ev); golPop(ev); }
+    if (Math.random() < lm * 0.9 / 90 * WG(M.min)) { M.gm++; const a = escolheArtilheiro(), s = assistMeu(a), ev = {m: M.min, t: 'me', n: a.n, fu: a.fu}; if (s) { ev.as = s.n; ev.asfu = s.fu; } M.ev.push(ev); golPop(ev); }
+    if (Math.random() < ld * 0.9 / 90 * WG(M.min)) { M.gd++; const a = artilheiroOpp(M.opp), s = a ? sorteiaPasse(M.opp.jog, a, x => PASSE[x.p]) : null, ev = {m: M.min, t: 'opp', n: M.opp.n, jn: a ? a.n : '', fu: a ? urlFoto(a) : ''}; if (s) { ev.as = s.n; ev.asfu = urlFoto(s); } M.ev.push(ev); golPop(ev); }
+    // pênaltis: 0,18 por jogo para o mandante e 0,12 para o visitante (dados da Série A)
+    { const pm = M.neutro ? 0.15 : M.casa ? 0.179 : 0.121, po = M.neutro ? 0.15 : M.casa ? 0.121 : 0.179;
+      if (Math.random() < pm / 90) penalti(true); if (Math.random() < po / 90) penalti(false); }
     // cartões: amarelo (dois viram vermelho) e vermelho direto, nos dois times
     const CW = {ZAG: 1.5, LAT: 1.3, MEI: 1.2, ATA: 0.8, GOL: 0.3};
     presentes().forEach(({p, i}) => {
       if (p.fora) return; const w = CW[SLOTS[i]] || 1;
-      if (Math.random() < 0.00206 * w * (p.am ? 0.25 : 1)) {   // quem já tem amarelo se poupa
+      if (Math.random() < 0.00245 * w * (p.am ? 0.25 : 1) * WY(M.min)) {   // quem já tem amarelo se poupa
         if (p.am) { p.am = 2; p.fora = true; p.verm = true; M.forcada = true; const ev = {m: M.min, t: 'verm', n: p.n, fu: p.fu, seg: 1}; M.ev.push(ev); cartaoPop(ev); }
         else { p.am = 1; const ev = {m: M.min, t: 'am', n: p.n, fu: p.fu}; M.ev.push(ev); cartaoPop(ev); }
       }
     });
     if (M.opp.jog && M.opp.jog.length) {
       const OA = M.oa || (M.oa = {}), L = M.opp.jog.filter(x => !(OA[x.n] === 9));
-      if (L.length && Math.random() < 0.0235) {
+      if (L.length && Math.random() < 0.0265 * WY(M.min)) {
         const w = L.map(x => (CW[x.p] || 1) * (OA[x.n] === 1 ? 0.25 : 1)), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, k = 0; while (k < L.length - 1 && (r -= w[k]) > 0) k++; const x = L[k];
         if (OA[x.n] === 1) { OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x), seg: 1}; M.ev.push(ev); cartaoPop(ev); }
         else { OA[x.n] = 1; const ev = {m: M.min, t: 'amo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev); }
-      } else if (L.length > 6 && Math.random() < 0.0007) {
+      } else if (L.length > 6 && Math.random() < 0.0009 * WR(M.min)) {
         const x = L[Math.floor(Math.random() * L.length)]; OA[x.n] = 9; M.oppV = (M.oppV || 0) + 1; const ev = {m: M.min, t: 'vermo', n: M.opp.n, jn: x.n, fu: urlFoto(x)}; M.ev.push(ev); cartaoPop(ev);
       }
     }
     presentes().forEach(({p}) => {
       if (Math.random() < 0.012 / 90) { p.fora = true; p.lesM = true; M.ev.push({m: M.min, t: 'les', n: p.n}); M.forcada = true; }
-      else if (Math.random() < 0.006 / 90) { p.fora = true; p.verm = true; M.ev.push({m: M.min, t: 'verm', n: p.n}); }
+      else if (Math.random() < 0.0079 / 90 * WR(M.min)) { p.fora = true; p.verm = true; M.ev.push({m: M.min, t: 'verm', n: p.n}); }
     });
     atualizaLive();
     const novo = M.ev.length && M.ev[M.ev.length - 1].m === M.min && ['les', 'verm'].includes(M.ev[M.ev.length - 1].t);
@@ -228,11 +237,44 @@ window.jogoCopa = (() => {
     const pl = document.getElementById('gm-liveplacar'); if (pl) pl.innerHTML = placarLive();
     const ul = document.getElementById('gm-evl'); if (ul) ul.innerHTML = eventosLive();
   }
+  // disputa de pênaltis: cobradores de cada lado (ataque e meio primeiro, goleiro por último), 5 cobranças alternadas e depois morte súbita
+  function cobrancas(meus, opp, dif){
+    const ordem = {ATA: 0, MEI: 1, LAT: 2, ZAG: 3, GOL: 4}, lim = x => Math.min(0.9, Math.max(0.55, x));
+    const ord = l => l.slice().sort((a, b) => (ordem[a.p] ?? 2) - (ordem[b.p] ?? 2) || (b.nota || 0) - (a.nota || 0)).slice(0, 11);
+    const mk = (l, t, bonus) => { const o = ord(l).map(p => ({t, n: p.n, fu: p.fu || urlFoto(p), q: lim(0.70 + bonus + 0.003 * ((p.nota || 72) - 72) - (p.p === 'GOL' ? 0.1 : 0))})); return o.length ? o : Array.from({length: 11}, (_, i) => ({t, n: 'Cobrador ' + (i + 1), fu: '', q: lim(0.70 + bonus)})); };
+    const L = {me: mk(meus, 'me', 0.025 * dif), opp: mk(opp || [], 'opp', -0.025 * dif)};
+    const ks = [], g = {me: 0, opp: 0}, n = {me: 0, opp: 0}, ordemLados = Math.random() < 0.5 ? ['me', 'opp'] : ['opp', 'me'];
+    const decidido = (reg) => { const rest = s => Math.max(0, 5 - n[s]); return reg ? (g.me > g.opp + rest('opp') || g.opp > g.me + rest('me')) : (n.me === n.opp && g.me !== g.opp); };
+    outer: for (let rod = 0; rod < 40; rod++) {
+      for (const s of ordemLados) {
+        const k = L[s][n[s] % L[s].length], ok = Math.random() < k.q; n[s]++; if (ok) g[s]++;
+        ks.push({t: s, n: k.n, fu: k.fu, ok});
+        if (rod < 5 && decidido(true)) break outer;
+      }
+      if (rod >= 4 && g.me !== g.opp) break;
+    }
+    if (g.me === g.opp) g[Math.random() < 0.5 ? 'me' : 'opp']++;   // não deve ocorrer
+    return {ks, me: g.me, opp: g.opp, venceu: g.me > g.opp ? 'me' : 'opp'};
+  }
+  const meusCobradores = () => S.st.filter(p => p && !p.fora);
+  // pênalti no jogo: cobra quem tem a melhor nota entre atacantes e meias (o goleiro nunca); converte 78,6%, perde por defesa ou para fora
+  function penalti(meu){
+    const M = S.M;
+    if (meu) {
+      const L = presentes().filter(x => SLOTS[x.i] !== 'GOL').map(x => ({p: x.p, v: x.p.nota + (SLOTS[x.i] === 'ATA' ? 4 : SLOTS[x.i] === 'MEI' ? 2 : 0)})).sort((a, b) => b.v - a.v);
+      if (!L.length) return; const k = L[0].p, ok = Math.random() < Math.min(0.92, Math.max(0.6, PEN_OK + 0.003 * (k.nota - 72)));
+      if (ok) { M.gm++; const ev = {m: M.min, t: 'me', n: k.n, fu: k.fu, pen: 1}; M.ev.push(ev); golPop(ev); } else M.ev.push({m: M.min, t: 'penp', n: k.n, fu: k.fu});
+    } else {
+      const L = (M.opp.jog || []).filter(x => x.p !== 'GOL').sort((a, b) => ((PESO[b.p] || 1) * b.nota) - ((PESO[a.p] || 1) * a.nota)), k = L[0], ok = Math.random() < PEN_OK;
+      const jn = k ? k.n : '', fu = k ? urlFoto(k) : '';
+      if (ok) { M.gd++; const ev = {m: M.min, t: 'opp', n: M.opp.n, jn, fu, pen: 1}; M.ev.push(ev); golPop(ev); } else M.ev.push({m: M.min, t: 'penpo', n: M.opp.n, jn, fu});
+    }
+  }
   function terminaLive(){
     const M = S.M; parar(); M.fim = true;
     // fim de jogo: terminar o jogo (para o relógio) e fechar o resultado
-    if (M.decide && M.gm === M.gd) M.penal = Math.random() < Math.min(0.7, Math.max(0.3, 0.5 + (forcaTime() - M.opp.s) * 0.04)) ? 'me' : 'opp';
-    const r = {meus: M.gm, deles: M.gd, ev: M.ev, et: M.et, penal: M.penal, casa: M.casa, opp: M.opp, neutro: M.neutro, aviso: [], subs: M.subs};
+    if (M.decide && M.gm === M.gd) { M.cobr = cobrancas(meusCobradores(), M.opp.jog, forcaTime() - M.opp.s); M.penal = M.cobr.venceu; }
+    const r = {meus: M.gm, deles: M.gd, ev: M.ev, et: M.et, penal: M.penal, cobr: M.cobr, casa: M.casa, opp: M.opp, neutro: M.neutro, aviso: [], subs: M.subs};
     concluir(M.n, r); render();
   }
   function aposPartida(r){
@@ -434,7 +476,7 @@ window.jogoCopa = (() => {
       const venceu = r.meus > r.deles || (r.meus === r.deles && r.penal === 'me'); r.venceu = venceu;
       T.pts += liga.grupos && 0; fechaConfronto(venceu);
     } else if (n.leg === 1) { T.ida = {meus: r.meus, deles: r.deles}; T.perna = 2; }
-    else { const ga = T.ida.meus + r.meus, gb = T.ida.deles + r.deles; let venceu = ga > gb; if (ga === gb) { r.penal = Math.random() < Math.min(0.7, Math.max(0.3, 0.5 + (meuObj().s - n.opp.s) * 0.04)) ? 'me' : 'opp'; venceu = r.penal === 'me'; } r.agg = [ga, gb]; r.venceu = venceu; fechaConfronto(venceu); }
+    else { const ga = T.ida.meus + r.meus, gb = T.ida.deles + r.deles; let venceu = ga > gb; if (ga === gb) { r.cobr = cobrancas(meusCobradores(), n.opp.jog, meuObj().s - n.opp.s); r.penal = r.cobr.venceu; venceu = r.penal === 'me'; } r.agg = [ga, gb]; r.venceu = venceu; fechaConfronto(venceu); }
     // pontos por fase concluída
     if (T.fase !== 'grupos' && T.fase !== 'fim') { /* pontos de fase somados no final */ }
     r.aviso = aposPartida(r);
@@ -521,15 +563,20 @@ window.jogoCopa = (() => {
     const eu = escudoMeu(), el = escudoOpp(r.opp), em = r.casa ? eu : el, ev = r.casa ? el : eu;
     return `<div class="gm-pl2"><span class="${r.casa ? 'eu' : ''}">${em}<em>${esc2(m)}</em></span><b>${gm}</b><i>×</i><b>${gv}</b><span class="${r.casa ? '' : 'eu'}">${ev}<em>${esc2(v)}</em></span></div>`;
   };
+  function penaisHTML(r){
+    const c = r.cobr; if (!c) return '';
+    const col = (s, nome) => `<div><h4>${esc2(nome)} <b>${c[s]}</b></h4><ol>${c.ks.filter(k => k.t === s).map(k => `<li class="${k.ok ? 'ok' : 'x'}">${foto(k.fu)}<span>${esc2(k.n)}</span><b aria-hidden="true">${k.ok ? '✓' : '✗'}</b><small>${k.ok ? 'Converteu' : 'Perdeu'}</small></li>`).join('')}</ol></div>`;
+    return `<section class="gm-pens"><h3 class="gm-h2">Disputa de pênaltis · ${c.me}×${c.opp}</h3><div class="gm-pens-c">${col('me', nomeMeu())}${col('opp', r.opp.cn || r.opp.n)}</div></section>`;
+  }
   function textoJogo(r){
     const L = r.ev.map(linhaEv).join('');
-    return `<ol class="gm-ev">${L || '<li class="nada">Sem gols.</li>'}</ol>`;
+    return penaisHTML(r) + `<ol class="gm-ev">${L || '<li class="nada">Sem gols.</li>'}</ol>`;
   }
 
   const placarLive = () => placar({casa: S.M.casa, opp: S.M.opp, meus: S.M.gm, deles: S.M.gd});
   function linhaEv(e){
     const ass = e.as ? ' <small>' + fmt('assistência de {a}', {a: esc2(e.as)}) + '</small>' : '', cd = k => `<i class="gm-cartao ${k}" aria-hidden="true"></i>`;
-    const t = {me: () => `Gol de <b>${esc2(e.n)}</b>${ass}`, opp: () => `Gol do ${esc2(e.n)}${e.jn ? ' (' + esc2(e.jn) + ')' : ''}${ass}`, am: () => `${cd('am')}${fmt('Cartão amarelo: {j}', {j: esc2(e.n)})}`, verm: () => `${cd('vm')}${e.seg ? fmt('{j} levou o segundo amarelo e foi expulso', {j: esc2(e.n)}) : fmt('{j} foi expulso', {j: esc2(e.n)})}`, amo: () => `${cd('am')}${fmt('Cartão amarelo: {j} ({t})', {j: esc2(e.jn), t: esc2(e.n)})}`, vermo: () => `${cd('vm')}${e.seg ? fmt('{j} ({t}) levou o segundo amarelo e foi expulso', {j: esc2(e.jn), t: esc2(e.n)}) : fmt('{j} ({t}) foi expulso', {j: esc2(e.jn), t: esc2(e.n)})}`, les: () => `${esc2(e.n)} se machucou`, sub: () => `Sai ${esc2(e.out)}, entra ${esc2(e.n)}`, pos: () => `Troca de posição: ${esc2(e.n)} ↔ ${esc2(e.out)}`}[e.t];
+    const t = {me: () => `Gol de <b>${esc2(e.n)}</b>${e.pen ? ' <small>(pênalti)</small>' : ''}${ass}`, opp: () => `Gol do ${esc2(e.n)}${e.jn ? ' (' + esc2(e.jn) + ')' : ''}${e.pen ? ' <small>(pênalti)</small>' : ''}${ass}`, penp: () => fmt('Pênalti perdido: {j}', {j: esc2(e.n)}), penpo: () => fmt('Pênalti perdido: {j} ({t})', {j: esc2(e.jn || e.n), t: esc2(e.n)}), am: () => `${cd('am')}${fmt('Cartão amarelo: {j}', {j: esc2(e.n)})}`, verm: () => `${cd('vm')}${e.seg ? fmt('{j} levou o segundo amarelo e foi expulso', {j: esc2(e.n)}) : fmt('{j} foi expulso', {j: esc2(e.n)})}`, amo: () => `${cd('am')}${fmt('Cartão amarelo: {j} ({t})', {j: esc2(e.jn), t: esc2(e.n)})}`, vermo: () => `${cd('vm')}${e.seg ? fmt('{j} ({t}) levou o segundo amarelo e foi expulso', {j: esc2(e.jn), t: esc2(e.n)}) : fmt('{j} ({t}) foi expulso', {j: esc2(e.jn), t: esc2(e.n)})}`, les: () => `${esc2(e.n)} se machucou`, sub: () => `Sai ${esc2(e.out)}, entra ${esc2(e.n)}`, pos: () => `Troca de posição: ${esc2(e.n)} ↔ ${esc2(e.out)}`}[e.t];
     return `<li class="${e.t === 'vermo' ? 'verm' : e.t === 'amo' ? 'am' : e.t}">${e.m}’ ${t ? t() : ''}</li>`;
   }
   const eventosLive = () => S.M.ev.slice().reverse().map(linhaEv).join('') || '<li class="nada">A bola vai rolar.</li>';
@@ -575,12 +622,12 @@ window.jogoCopa = (() => {
       body.innerHTML = telaLive();
     } else if (f === 'pos' || f === 'fim') {
       const r = S.ult, T = S.T, resu = r.meus > r.deles ? 'Vitória do seu time' : r.meus === r.deles && !r.penal ? 'Empate' : r.penal ? (r.penal === 'me' ? 'Vitória nos pênaltis' : 'Derrota nos pênaltis') : 'Derrota do seu time';
-      const extras = (r.et ? ' · prorrogação' : '') + (r.penal ? ' · pênaltis' : '') + (r.agg ? ` · agregado ${r.agg[0]}×${r.agg[1]}` : '');
+      const extras = (r.et ? ' · prorrogação' : '') + (r.penal ? ' · pênaltis' + (r.cobr ? ` ${r.cobr.me}×${r.cobr.opp}` : '') : '') + (r.agg ? ` · agregado ${r.agg[0]}×${r.agg[1]}` : '');
       const av = r.aviso.length ? `<ul class="gm-av">${r.aviso.map(a => `<li>${esc2(a)}</li>`).join('')}</ul>` : '';
       let rodape;
       if (f === 'fim') rodape = '';
       else { const n = proxima(); rodape = `<div class="qz-f"><button type="button" class="btn pri" id="gm-prox">${n.tipo === 'grupo' ? 'Próxima rodada' : 'Preparar o próximo jogo'}</button></div>`; }
-      body.innerHTML = faixa() + `<div class="gm-fim ${r.meus > r.deles ? 'v' : r.meus < r.deles ? 'd' : 'e'}"><small>${esc2(r.fase)}${extras}</small>${placar(r)}<b class="gm-res">${resu}</b></div><div class="gm-cols"><div>${textoJogo(r)}${av}</div><div>${r.tipo === 'grupo' ? tabelaGrupo() : ''}${f === 'pos' ? campo(false) : ''}</div></div>${rodape}` + (f === 'fim' ? final() : '');
+      body.innerHTML = faixa() + `<div class="gm-fim ${r.meus > r.deles || (r.meus === r.deles && r.penal === 'me') ? 'v' : r.meus < r.deles || (r.meus === r.deles && r.penal === 'opp') ? 'd' : 'e'}"><small>${esc2(r.fase)}${extras}</small>${placar(r)}<b class="gm-res">${resu}</b></div><div class="gm-cols"><div>${textoJogo(r)}${av}</div><div>${r.tipo === 'grupo' ? tabelaGrupo() : ''}${f === 'pos' ? campo(false) : ''}</div></div>${rodape}` + (f === 'fim' ? final() : '');
     }
     if (S.T && ['pre', 'pos', 'fim'].includes(f)) body.insertAdjacentHTML('beforeend', painelCopa());
   }
@@ -877,5 +924,5 @@ window.jogoCopa = (() => {
     }
   });
   render();
-  return {_regras: {sorteiaGrupos, cruzaOitavas}, get S(){ return S; }, get DES(){ return DES; }, linkJogo, imagem, sequencia: (seed, copa) => shufS(pool.filter(e => e.copas.includes(copa)).map(e => e.id), mulb(seed)), comecar, forca: forcaTime, auto, jogar: iniciaLive, proxima, pool, render, set fase(v){ S.fase = v; }, criaTorneio: () => { S.T = criaTorneio(); S.fase = 'pre'; }, capDefault};
+  return {_regras: {sorteiaGrupos, cruzaOitavas}, cobrancas, penaisHTML, get S(){ return S; }, get DES(){ return DES; }, linkJogo, imagem, sequencia: (seed, copa) => shufS(pool.filter(e => e.copas.includes(copa)).map(e => e.id), mulb(seed)), comecar, forca: forcaTime, auto, jogar: iniciaLive, proxima, pool, render, set fase(v){ S.fase = v; }, criaTorneio: () => { S.T = criaTorneio(); S.fase = 'pre'; }, capDefault};
 })();

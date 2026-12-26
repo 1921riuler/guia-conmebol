@@ -247,3 +247,6 @@ th .gm-cartao{margin:0}
 /* banco com 7 reservas (22/12): quebra em duas linhas quando falta espaço */
 .gm-bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px 6px;justify-content:initial}
 .gm-bl .gm-sl{max-width:none}
+
+.gm-pens{margin:0 0 12px}.gm-pens-c{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gm-pens h4{margin:0 0 6px;font-size:.9rem;display:flex;justify-content:space-between;gap:6px}.gm-pens ol{list-style:none;margin:0;padding:0}.gm-pens li{display:flex;align-items:center;gap:6px;padding:4px 8px;margin:3px 0;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--line);font-size:.86rem}.gm-pens li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gm-pens li img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}.gm-pens li.ok{border-left-color:#1a7f37}.gm-pens li.ok b{color:#1a7f37}.gm-pens li.x{border-left-color:#cf222e}.gm-pens li.x b{color:#cf222e}.gm-pens li small{color:var(--muted);font-size:.72rem}@container gm (max-width:520px){.gm-pens li small{display:none}}
+.gm-ev li.penp,.gm-ev li.penpo{border-left-color:#cf222e;color:var(--muted)}

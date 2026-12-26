@@ -1139,5 +1139,13 @@
   "Escolha <b>{n}</b> de {t}": "Elige <b>{n}</b> de {t}",
   "Grupos {n}": "Grupos {n}",
   "CAMPANHA": "CAMPAÑA",
-  " (pên.)": " (pen.)"
+  " (pên.)": " (pen.)",
+  "Disputa de pênaltis": "Definición por penales",
+  "Converteu": "Convirtió",
+  "Perdeu": "Falló",
+  "Pênalti perdido: {j}": "Penal fallado: {j}",
+  "Pênalti perdido: {j} ({t})": "Penal fallado: {j} ({t})",
+  "(pênalti)": "(penal)",
+  "Monte um 4-3-3 com 11 titulares e 9 reservas.": "Arma un 4-3-3 con 11 titulares y 9 suplentes.",
+  "20 escolhas entre elencos sorteados, com 3 pulos": "20 elecciones entre plantillas sorteadas, con 3 saltos"
 }

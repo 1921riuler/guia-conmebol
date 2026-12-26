@@ -111,10 +111,10 @@ setTimeout(() => {
             const t = J.S.atual; if (modo !== 'l' && !t.copas.includes(copa)) mal++;
             bs.sort((x, y) => +y.firstChild.textContent - +x.firstChild.textContent)[0].click(); }
           if (mal) { bom = false; det += ' ' + mal + ' elencos fora da copa'; }
-          if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || J.S.bn.some(x => !x)) { bom = false; det += ' draft incompleto'; break; }
-          if (new Set(J.S.st.concat(J.S.bn).map(x => x.k)).size !== 18) { bom = false; det += ' jogador repetido no time'; break; }
+          if (J.S.fase !== 'pronto' || J.S.st.some(x => !x) || (J.S.bn.some(x => !x) && !(J.S.pronto && J.S.pronto.jog.length < 20))) { bom = false; det += ' draft incompleto'; break; }
+          if (new Set(J.S.st.concat(J.S.bn).filter(Boolean).map(x => x.k)).size !== (J.S.pronto ? Math.min(20, J.S.pronto.jog.length) : 20)) { bom = false; det += ' jogador repetido no time'; break; }
           if (modo === 'l') { if (!J.S.lenda || J.S.lenda.clube !== tm || J.S.st.concat(J.S.bn).some(x => x.clube !== tm)) { bom = false; det += ' lendas com jogador de outro clube'; break; } }
-          if (modo === 'p') { if (!J.S.pronto || J.S.st.some(x => !x) || J.S.bn.some(x => !x) || (copa < 2 && !J.S.pronto.copas.includes(copa))) { bom = false; det += ' time pronto incompleto'; break; } }
+          if (modo === 'p') { if (!J.S.pronto || J.S.st.some(x => !x) || (J.S.bn.some(x => !x) && !(J.S.pronto && J.S.pronto.jog.length < 20)) || (copa < 2 && !J.S.pronto.copas.includes(copa))) { bom = false; det += ' time pronto incompleto'; break; } }
           if (modo === 'd') { const sq = J.sequencia(J.S.seed, copa); if (J.S.ordem.join() !== sq.join()) { bom = false; det += ' sorteio fora da semente'; break; } }
           for (const f of ['352', '4231', '532', '433']) { const ch = body.querySelector('[data-form="' + f + '"]'); if (!ch) { bom = false; det += ' sem chip ' + f; break; } ch.click();
             const sl = J.S.st; if (sl.some(x => !x) || new Set(sl).size !== 11) { bom = false; det += ' formação ' + f + ' perdeu jogador'; break; } }
@@ -137,6 +137,10 @@ setTimeout(() => {
             if (!document.getElementById('gm-cop') || !document.getElementById('gm-img') || !document.getElementById('gm-nome')) { bom = false; det += ' botões de desafio ausentes'; } }
           { const nart = Object.keys(J.S.T.art || {}).length; if (nart < (copa === 2 ? 1 : 5)) { bom = false; det += ' artilharia vazia (' + nart + ')'; }
             const pa = body.querySelector('[data-pn="art"]'), pp = body.querySelector('[data-pn="part"]'); if (!pa || !pp) { bom = false; det += ' sem painel da copa'; } else { pp.click(); const ng = body.querySelectorAll('.gm-pn-g .tbl').length; if (J.S.T.grupos && ng !== 8) { bom = false; det += ' participantes: ' + ng + ' grupos'; } body.querySelector('[data-pn="art"]').click(); if (!body.querySelector('.gm-pn tbody tr')) { bom = false; det += ' tabela de artilheiros vazia'; } } }
+          if (!window.__pens) { window.__pens = 1; let mal = 0; const meus = J.S.st.filter(x => x && !x.fora), opp = J.pool[0].jog;
+            for (let i = 0; i < 300; i++) { const c = J.cobrancas(meus, opp, 0), a = c.ks.filter(k => k.t === 'me' && k.ok).length, b = c.ks.filter(k => k.t === 'opp' && k.ok).length; if (a !== c.me || b !== c.opp || a === b || c.venceu !== (a > b ? 'me' : 'opp') || c.ks.length < 6) mal++; }
+            const h = J.penaisHTML({cobr: J.cobrancas(meus, opp, 0), opp: {n: 'Rival', cn: 'Rival'}});
+            if (mal || !/gm-pens/.test(h) || !/Converteu|Perdeu|Scored|Missed|Convirtió|Falló/.test(h)) { bom = false; det += ' pênaltis inconsistentes (' + mal + ')'; } }
           (fim[copa] = fim[copa] || []).push(J.S.T.k); clk('gm-rejogar'); }
         { const dd = document.querySelector('#gm-body [data-modo="draft"]'); if (dd) dd.click(); }
         // sorteio só traz clubes que jogaram a copa escolhida naquele ano
