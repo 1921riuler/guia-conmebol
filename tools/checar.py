@@ -94,6 +94,13 @@ setTimeout(() => {
     { const sg = window.sugestoes, bs = [...document.querySelectorAll('.sug-open')], off = bs.length === 2 && bs.every(b => b.hidden);
       let rej = false, acc = false; if (sg) { const f = document.getElementById('sug-f'); f.nome.value = 'Ana'; f.mensagem.value = 'Uma sugestão com texto suficiente.'; f.email.value = 'sem-arroba'; rej = !!sg.valida(); f.email.value = 'ana@exemplo.com'; acc = !sg.valida(); f.reset(); }
       ok('sugestoes_form', !!sg && off && !sg.ativo && rej && acc, 'escondido sem endereço; e-mail inválido barrado'); }
+    { let det = '', bom = true;
+      ['lib', 'sul'].forEach((v, i) => { const sec = document.getElementById(v + '-mercado'); if (!sec) { bom = false; return; } sec.hidden = false; document.dispatchEvent(new Event('guia:tab'));
+        const cl = sec.querySelectorAll('.mk-cl').length, ent = sec.querySelectorAll('.mk-tiles b')[0], b27 = sec.querySelector('button[data-ano="2027"]');
+        if (b27) b27.click(); const t27 = sec.querySelectorAll('.mk-tiles b')[0];
+        det += v + ' ' + cl + ' clubes, ' + (ent ? ent.textContent : '?') + ' chegadas; ';
+        if (cl < 35 || !ent || +ent.textContent < 300 || !t27 || +t27.textContent >= +ent.textContent || /NaN|undefined/.test(sec.innerText)) bom = false; sec.hidden = true; });
+      ok('mercado_aba', bom, det); }
     { const nav = document.querySelector('.comp[data-go="jogos"]'), vw = document.getElementById('v-jogos'), r = window.recordes, qz = r && r.quiz;
       ok('jogos_view', !!nav && !!vw && !!vw.querySelector('#jg-quiz') && !document.querySelector('#v-clube #jg-quiz') && !!qz && qz.seed > 0 && qz.seed < 2147483647 && qz.qs.length === 10, 'aba Game e Quiz, semente ' + (qz ? qz.seed : '–')); }
     { const J = window.jogoCopa; let det = '', bom = !!J;
