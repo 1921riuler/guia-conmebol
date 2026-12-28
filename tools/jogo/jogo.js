@@ -35,6 +35,10 @@ window.jogoCopa = (() => {
   const pais = new Map(DATA.ranking.map(r => [r.n, r.c]));
   const pool = ELE.hist.map(e => ({id: e.id, clube: e.clube, ano: e.ano, c: e.pais, titulo: e.campanha, copas: e.copas || [0], jog: e.jogadores, hoje: false}))
     .concat(ELE.hoje.map(e => ({id: 'h-' + e.clube, clube: e.clube, ano: 2026, c: pais.get(e.clube) || 'BRA', titulo: 'Elenco de hoje', copas: e.copas || [], jog: e.jogadores.map(([n, p, v, id, sf]) => ({n, p, nota: v, id, sf})), hoje: true})));
+  // Duração de uma lesão: 4.067 afastamentos da Série A e B 2022-2026 (API-Football /sidelined, sem cartões e suspensões). Dias parado nos percentis de 5 em 5%:
+  // mediana de 17 dias, média de 33, 90% até 73. Um jogo da campanha vale cerca de 6 dias (o clube joga ~60 vezes por ano); teto de 20 jogos.
+  const LES_DIAS = [1, 2, 4, 5, 6, 7, 9, 11, 13, 15, 17, 20, 23, 26, 30, 36, 44, 53, 72, 115, 364];
+  const jogosFora = () => { const u = Math.random() * 20, i = Math.floor(u), d = LES_DIAS[i] + (LES_DIAS[Math.min(20, i + 1)] - LES_DIAS[i]) * (u - i); return Math.min(20, Math.max(1, Math.ceil(d / 6))); };
   const rnd = n => Math.floor(Math.random() * n), shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const pois = l => { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; };
@@ -282,7 +286,7 @@ window.jogoCopa = (() => {
     const aviso = [];
     S.st.concat(S.bn).forEach(p => { if (!p) return; if (!p.lesM && !p.verm) { if (p.les > 0) p.les--; if (p.sus > 0) p.sus--; } });
     S.st.concat(S.bn).forEach(p => { if (!p) return;
-      if (p.lesM) { p.les = 2 + rnd(2); aviso.push(p.n + ' se lesionou e desfalca os próximos jogos.'); }
+      if (p.lesM) { p.les = jogosFora(); aviso.push(p.les === 1 ? fmt('{j} se lesionou e perde o próximo jogo.', {j: p.n}) : fmt('{j} se lesionou e deve ficar fora por cerca de {n} jogos.', {j: p.n, n: p.les})); }
       if (p.verm) { p.sus = 1; aviso.push(p.n + ' foi expulso e cumpre suspensão no próximo jogo.'); }
       if (p.jogou) p.en = Math.max(35, (p.en === undefined ? 100 : p.en) - (r.et ? 17 : 10) - (S.tat === 'atq' ? 3 : 0)); else p.en = Math.min(100, (p.en === undefined ? 100 : p.en) + 30);
       p.jogou = false; p.fora = false; p.lesM = false; p.verm = false; p.am = 0; });

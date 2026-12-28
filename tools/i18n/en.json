@@ -1180,5 +1180,7 @@
   "Pênalti perdido: {j} ({t})": "Penalty missed: {j} ({t})",
   "(pênalti)": "(penalty)",
   "Monte um 4-3-3 com 11 titulares e 9 reservas.": "Build a 4-3-3 with 11 starters and 9 substitutes.",
-  "20 escolhas entre elencos sorteados, com 3 pulos": "20 picks from drawn squads, with 3 skips"
+  "20 escolhas entre elencos sorteados, com 3 pulos": "20 picks from drawn squads, with 3 skips",
+  "{j} se lesionou e perde o próximo jogo.": "{j} was injured and will miss the next game.",
+  "{j} se lesionou e deve ficar fora por cerca de {n} jogos.": "{j} was injured and will be out for about {n} games."
 }
