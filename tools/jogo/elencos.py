@@ -388,7 +388,7 @@ def main():
         if not pat.search(src): sys.exit('marcador /*ELE*/ não encontrado em index.html')
         (RAIZ / 'index.html').write_text(pat.sub(lambda m: blob, src, count=1), encoding='utf8')
         print('gravado em index.html (%d KB)' % (len(blob) // 1024))
-        bj = '<script type="application/json" id="hj-dados">' + json.dumps(HJ_ULTIMO, ensure_ascii=True, separators=(',', ':')) + '</script>\n'
+        bj = '<script type="application/json" id="hj-dados">' + json.dumps(HJ_ULTIMO, ensure_ascii=True, allow_nan=False, separators=(',', ':')) + '</script>\n'
         src = (RAIZ / 'index.html').read_text(encoding='utf8')
         if 'id="hj-dados"' in src: src = re.sub(r'<script type="application/json" id="hj-dados">.*?</script>\n', lambda m: bj, src, count=1, flags=re.S)
         else:
