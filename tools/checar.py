@@ -101,6 +101,18 @@ setTimeout(() => {
         det += v + ' ' + cl + ' clubes, ' + (ent ? ent.textContent : '?') + ' chegadas; ';
         if (cl < 35 || !ent || +ent.textContent < 300 || !t27 || +t27.textContent >= +ent.textContent || /NaN|undefined/.test(sec.innerText)) bom = false; sec.hidden = true; });
       ok('mercado_aba', bom, det); }
+    { const J = window.jogoCopa; let det = '', bom = !!(J && J.ficha);
+      if (bom) {
+        const P = J.perfis(), perfis = new Set(P.map(x => x.perfil)), ap = ELE.hoje.reduce((n, e) => n + e.jogadores.filter(j => j[5] === 1).length, 0);
+        J.ficha('Flamengo', 'Samuel Lino', 'ATA', 93, ''); const m1 = document.querySelector('.gm-modal'), linhas = m1 ? m1.querySelectorAll('.gm-tb tbody tr').length : 0, barras = m1 ? m1.querySelectorAll('.gm-xb').length : 0;
+        if (m1) m1.querySelector('[data-cmpj]').click(); const m2 = document.querySelector('.gm-modal'), A = m2 && m2.querySelector('.gm-cc b');
+        if (m2) { m2.querySelector('[data-troca="b"]').click(); const li = m2.querySelector('.gm-li'); if (li) li.click(); const g = m2.querySelector('[data-grp="Ponta"]'); if (g) g.click(); }
+        const cr = document.querySelectorAll('.gm-modal .gm-cr').length, txt = (document.querySelector('.gm-modal') || {innerText: ''}).innerText;
+        document.querySelector('.gm-modal') && document.querySelector('.gm-mx').click();
+        det = P.length + ' perfis (' + perfis.size + ' tipos), ' + ap + ' apostas, ficha ' + linhas + ' temporadas, ' + barras + ' barras, comparação ' + cr + ' linhas';
+        if (P.length < 900 || perfis.size < 7 || ap < 20 || linhas < 5 || barras < 6 || !A || cr !== 8 || /NaN|undefined/.test(txt) || document.querySelector('.gm-modal')) bom = false;
+      }
+      ok('ficha_comparador', bom, det); }
     { const nav = document.querySelector('.comp[data-go="jogos"]'), vw = document.getElementById('v-jogos'), r = window.recordes, qz = r && r.quiz;
       ok('jogos_view', !!nav && !!vw && !!vw.querySelector('#jg-quiz') && !document.querySelector('#v-clube #jg-quiz') && !!qz && qz.seed > 0 && qz.seed < 2147483647 && qz.qs.length === 10, 'aba Game e Quiz, semente ' + (qz ? qz.seed : '–')); }
     { const J = window.jogoCopa; let det = '', bom = !!J;

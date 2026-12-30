@@ -140,6 +140,36 @@ def nota_hoje2(N, clube, pos, p):
     zcl = (N['S0'].get(clube, N['m0']) - N['m0']) / N['s0']
     return max(55, min(95, MU[pos] + SD[pos] * z + 1.8 * zcl))
 
+# Ajuste (em desvios) da nota da liga de um campeonato anterior, pelo nível da liga: a nota da API é relativa à própria liga.
+LIGA_ADJ = {39: .3, 140: .3, 135: .3, 78: .3, 61: .3, 94: .15, 88: .15, 144: .15, 203: .15, 72: -.25, 265: -.1, 239: -.1, 242: -.1, 268: -.1, 270: -.1, 250: -.2, 252: -.2, 281: -.2, 344: -.3, 299: -.3}
+PESO_ANO = {2025: 1.0, 2024: 0.6, 2023: 0.35, 2022: 0.2}   # anos mais velhos: 0,1
+OFFSET_H = 0.4   # o histórico vem de quem ainda joga (viés de sobrevivência): sem isto a nota média de todos sobe ~0,4 ponto
+
+def hist_z(N, pos, rows):
+    """Nota média das temporadas anteriores (peso por recência e minutos, ajustada pela liga) em desvios da posição. Devolve (z, minutos ponderados)."""
+    m, s = N['ref'][pos][:2]; num = den = 0
+    for r in rows or []:
+        ano, mn, rt = r[0], r[4], r[5]
+        if ano >= 2026 or rt is None or mn < 300: continue
+        w = PESO_ANO.get(ano, 0.1) * mn
+        num += w * ((rt * 100 - m) / s + LIGA_ADJ.get(r[15], 0)); den += w
+    return (max(-1.5, min(1.0, num / den)), den) if den > 0 else (None, 0)
+
+def nota_hoje3(N, clube, pos, p, rows):
+    """Como nota_hoje2, mas quem jogou pouco em 2026 é avaliado também pelas temporadas anteriores (até 3 anos, com peso menor para as mais velhas).
+    Peso do ano atual = minutos/2000 (máx. 1); o histórico entra com 0,15 para todos e até 1,05 para quem quase não jogou, vezes a confiança (minutos ponderados/3000).
+    Devolve (nota, z do histórico ou None, confiança)."""
+    m, s, cm, cs = N['ref'][pos]
+    z26 = 0.75 * (p[2] - m) / s + 0.25 * (((p[3] + p[4]) * 90 / p[5] - cm) / cs if pos in ('MEI', 'ATA', 'LAT') and p[5] else (p[2] - m) / s)
+    w26 = min(1, p[5] / 2000)
+    zh, den = hist_z(N, pos, rows); conf = min(1, den / 3000)
+    wh = (0.15 + 0.9 * (1 - w26)) * conf if zh is not None else 0
+    tw = w26 + wh
+    z = (w26 * z26 + wh * (zh or 0)) / tw * min(1, tw) ** 0.5 if tw > 0 else 0
+    if z > 1.5: z = 1.5 + 0.6 * (z - 1.5)
+    zcl = (N['S0'].get(clube, N['m0']) - N['m0']) / N['s0']
+    return max(55, min(95, MU[pos] + SD[pos] * z + 1.8 * zcl - OFFSET_H)), zh, conf
+
 def dados_do_guia():
     import re
     src = (RAIZ / 'index.html').read_text(encoding='utf8')
@@ -270,6 +300,21 @@ def libertadores2027():
     paises.update({n: c for n, c, st in d['pre']})
     return {'pre': ties, 'pots': pots, 'paises': paises}
 
+HJ_ULTIMO = None
+def historico_compacto(hoje, DATA):
+    """Temporadas anteriores de cada jogador de hoje (tools/jogo/historico.py), compactas: strings numa tabela e notas em centésimos."""
+    global HJ_ULTIMO
+    import historico as hs
+    out, falta = hs.ligar({'hoje': hoje}, DATA, hs.carregar())
+    tab, ix = [], {}
+    def i(x):
+        if x not in ix: ix[x] = len(tab); tab.append(x)
+        return ix[x]
+    j = {c: {n: [[r[0], i(r[1]), i(r[2]), r[3], r[4], None if r[5] is None else int(round(r[5] * 100))] + r[6:] for r in rows] for n, rows in d.items()} for c, d in out.items()}
+    HJ_ULTIMO = {'s': tab, 'j': j}
+    print('histórico: %d jogadores ligados, %d sem ligação' % (sum(len(d) for d in out.values()), len(falta)))
+    return HJ_ULTIMO
+
 def montar():
     import numpy as np
     PL, PJ, DATA = dados_do_guia(); S = participacao()
@@ -280,16 +325,28 @@ def montar():
         for j in el['jogadores']:
             if j.get('id'): nomes.setdefault(_norm(j['n']), set()).add(j['id'])
     idde = lambda n: (lambda c: next(iter(c)) if c and len(c) == 1 and len(_norm(n).split()) >= 2 else 0)(nomes.get(_norm(n)))
+    import historico as hs
+    Hh = hs.carregar()
+    cand = {clube: [p for p in pl if isinstance(p, list) and len(p) >= 8 and p[1] in POS and p[5] >= 90] for clube, pl in PL.items()}
+    hist_all, _ = hs.ligar({'hoje': [{'clube': c, 'jogadores': [[p[0], POS[p[1]]] for p in L]} for c, L in cand.items()]}, DATA, Hh)
+    APOSTAS = {}
     for clube, pl in PL.items():
-        lista = [(p[0], POS[p[1]], int(round(nota_hoje2(NH, clube, POS[p[1]], p)))) for p in pl
-                 if isinstance(p, list) and len(p) >= 8 and p[1] in POS and p[5] >= 900]
+        rows = hist_all.get(clube, {})
+        lista, ap = [], []
+        for p in cand[clube]:
+            pos = POS[p[1]]; nota, zh, conf = nota_hoje3(NH, clube, pos, p, rows.get(p[0]))
+            if p[5] >= 900: lista.append((p[0], pos, int(round(nota))))
+            elif zh is not None and conf >= 0.5 and zh >= 0.35: ap.append((p[0], pos, int(round(nota))))
         v = xi_medio(lista)
         if v is None: continue
-        lista.sort(key=lambda x: -x[2])
+        lista.sort(key=lambda x: -x[2]); ap.sort(key=lambda x: -x[2])
+        top = lista[:20]; extra = [x for x in ap if x not in top][:2]
+        if extra: APOSTAS[clube] = [x[0] for x in extra]; lista = top[:20 - len(extra)] + extra
+        lista_final = lista
         copas = [c for c in (0, 1) if clube in S.get((c, 2026), ())]
         s = PJ['t'].get(clube)
         if s: X.append(v); Y.append(s[0])
-        if copas: hoje.append({'clube': clube, 'copas': copas, 'jogadores': [list(x) + [idde(x[0]), sfid(clube, x[0])] for x in lista[:20]]})
+        if copas: hoje.append({'clube': clube, 'copas': copas, 'jogadores': [list(x) + [idde(x[0]), sfid(clube, x[0])] + ([1] if x[0] in APOSTAS.get(clube, ()) else []) for x in lista[:20]]})
     b, a = np.polyfit(np.array(X), np.array(Y), 1)
     rk = {}
     for r in DATA['ranking']:
@@ -302,6 +359,7 @@ def montar():
     for e in H:
         for p in e['jogadores']:
             if p.get('id'): nomes.setdefault(str(p['id']), set()).add(p['n'])
+    hj = historico_compacto(hoje, DATA)
     return {'alt': alt, 'hist': H, 'hoje': hoje, 'ab': [round(float(a), 4), round(float(b), 5)], 'opp': opp, 'pj': pj, 'r27': libertadores2027(), 'fo': fotos_ogol(nomes), 'ex': json.load(open(pathlib.Path(__file__).with_name('sofa_elencos.json'), encoding='utf8'))}
 
 def main():
@@ -330,6 +388,15 @@ def main():
         if not pat.search(src): sys.exit('marcador /*ELE*/ não encontrado em index.html')
         (RAIZ / 'index.html').write_text(pat.sub(lambda m: blob, src, count=1), encoding='utf8')
         print('gravado em index.html (%d KB)' % (len(blob) // 1024))
+        bj = '<script type="application/json" id="hj-dados">' + json.dumps(HJ_ULTIMO, ensure_ascii=True, separators=(',', ':')) + '</script>\n'
+        src = (RAIZ / 'index.html').read_text(encoding='utf8')
+        if 'id="hj-dados"' in src: src = re.sub(r'<script type="application/json" id="hj-dados">.*?</script>\n', lambda m: bj, src, count=1, flags=re.S)
+        else:
+            alvo = '<script type="application/json" id="mercado-dados">'
+            if alvo not in src: sys.exit('rode tools/mercado/mercado.py antes (âncora do histórico)')
+            src = src.replace(alvo, bj + alvo, 1)
+        (RAIZ / 'index.html').write_text(src, encoding='utf8')
+        print('histórico dos jogadores gravado (%d KB)' % (len(bj) // 1024))
 
 if __name__ == '__main__':
     main()
