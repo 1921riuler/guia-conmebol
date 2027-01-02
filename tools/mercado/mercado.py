@@ -41,6 +41,7 @@ def linha(x):
 
 
 PAISES = {  # português do Transfermarkt -> [português do Brasil, espanhol, inglês]
+    'Lituânia': ['Lituânia', 'Lituania', 'Lithuania'], 'Porto Rico': ['Porto Rico', 'Puerto Rico', 'Puerto Rico'], 'África do Sul': ['África do Sul', 'Sudáfrica', 'South Africa'],
     'Alemanha': ['Alemanha', 'Alemania', 'Germany'], 'Angola': ['Angola', 'Angola', 'Angola'], 'Argentina': ['Argentina', 'Argentina', 'Argentina'],
     'Argélia': ['Argélia', 'Argelia', 'Algeria'], 'Arménia': ['Armênia', 'Armenia', 'Armenia'], 'Arábia Saudita': ['Arábia Saudita', 'Arabia Saudita', 'Saudi Arabia'],
     'Bolívia': ['Bolívia', 'Bolivia', 'Bolivia'], 'Brasil': ['Brasil', 'Brasil', 'Brazil'], 'Brunei Darussalam': ['Brunei', 'Brunéi', 'Brunei'],
@@ -110,7 +111,7 @@ def main():
             H = H.replace(alvo, sec + alvo, 1)
     # 3) abas
     nova = "['mercado', 'Mercado da bola', 'Chegadas e saídas dos clubes']"
-    if nova not in H:
+    if "['mercado'," not in H:
         for ult in ("['projecao', 'Projeção', 'Chances até a final e Monte sua Libertadores']", "['projecao', 'Projeção', 'Chances até a final e Monte sua Sul-Americana']"):
             assert ult in H, ult
             H = H.replace(ult, ult + ', ' + nova, 1)
